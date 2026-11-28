@@ -1,0 +1,71 @@
+{
+  "id": "m1",
+  "number": 1,
+  "title": "Nature and practice of science",
+  "titleNote": "Short version of the topic list in BRIEF.md section 6.4. Team to confirm or rename.",
+  "theme": "TODO one sentence",
+  "owner": "",
+  "status": "draft",
+  "topics": [
+    "Nature and practice of science",
+    "Science and technology in the Philippines",
+    "Intellectual property rights",
+    "Universities and national development",
+    "Technology and the rise of civilizations"
+  ],
+  "whyItMatters": [
+    "TODO paragraph",
+    "TODO paragraph"
+  ],
+  "concepts": [
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    },
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    },
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    }
+  ],
+  "example": {
+    "title": "",
+    "story": "",
+    "image": "",
+    "imageAlt": "",
+    "caption": "",
+    "source": ""
+  },
+  "helixLens": {
+    "academia": "",
+    "industry": "",
+    "government": ""
+  },
+  "work": [
+    {
+      "title": "",
+      "type": "group",
+      "authors": [
+        ""
+      ],
+      "blurb": "",
+      "file": ""
+    }
+  ],
+  "game": "game1",
+  "rafa": {
+    "title": "Team contribution: Rafa",
+    "items": []
+  },
+  "bridge": "",
+  "blocks": []
+}

@@ -1,0 +1,145 @@
+/**
+ * main.js: runs on every page.
+ * 1. Sets up GSAP plugins.  2. Builds header, nav, progress meter and footer from content/site.json.
+ * 3. Loads the page's own script from js/pages/<data-page>.js.
+ */
+import { CONFIG } from "./config.js";
+import { h, s, $ } from "./dom.js";
+import { tryJSON, url, warn, getSources } from "./content-loader.js";
+import { progress } from "./progress.js";
+import { initMotion } from "./motion.js";
+import { initTransitions } from "./router-transitions.js";
+
+const FALLBACK_SITE = {
+  title: "Who Decides?",
+  nav: [
+    { id: "home", label: "Home", href: "index.html" },
+    { id: "journey", label: "Journey", href: "journey.html" },
+    { id: "integration", label: "Integration", href: "integration.html" },
+    { id: "reflections", label: "Reflections", href: "reflections.html" },
+    { id: "sources", label: "Sources", href: "sources.html" },
+    { id: "about", label: "About", href: "about.html" },
+  ],
+  pages: [],
+};
+
+/** Small three-strand helix mark, sector colored. */
+export function helixMark(size = 22) {
+  const strands = [
+    ["var(--academia)", 0],
+    ["var(--industry-strand)", (2 * Math.PI) / 3],
+    ["var(--government)", (4 * Math.PI) / 3],
+  ];
+  const path = (ph) => {
+    let d = "";
+    for (let x = 0; x <= 24; x += 1) {
+      const y = 12 + 7 * Math.sin((x / 24) * 2 * Math.PI + ph);
+      d += `${x ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(2)}`;
+    }
+    return d;
+  };
+  return s(
+    "svg",
+    { viewBox: "0 0 24 24", width: size, height: size, "aria-hidden": "true", focusable: "false" },
+    strands.map(([c, ph]) => s("path", { d: path(ph), fill: "none", stroke: c, "stroke-width": 2, "stroke-linecap": "round" }))
+  );
+}
+
+function renderHeader(site, pageNavId) {
+  const host = $("#site-header");
+  if (!host) return;
+  const navId = "site-nav";
+  const toggle = h("button", { class: "nav-toggle", "aria-expanded": "false", "aria-controls": navId }, "Menu");
+  const nav = h(
+    "nav",
+    { class: "site-nav", id: navId, "aria-label": "Main" },
+    h(
+      "ul",
+      {},
+      site.nav.map((n) =>
+        h("li", {}, h("a", { href: url(n.href), "aria-current": n.id === pageNavId ? "page" : null }, n.label))
+      )
+    )
+  );
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }
+  });
+
+  const pips = CONFIG.MODULES.map((m) => h("span", { class: "progress-meter__pip", "data-m": m }));
+  const meterText = h("span", { class: "progress-meter__text" });
+  const meter = h(
+    "a",
+    { class: "progress-meter", href: url("journey.html"), "aria-live": "polite" },
+    h("span", { class: "progress-meter__pips", "aria-hidden": "true" }, pips),
+    meterText
+  );
+  const updateMeter = () => {
+    const done = CONFIG.MODULES.map((m) => !!progress.gameFor(m));
+    pips.forEach((p, i) => p.classList.toggle("is-done", done[i]));
+    const n = done.filter(Boolean).length;
+    meterText.textContent = `${n} of 4 games`;
+    meter.setAttribute("aria-label", `Games played: ${n} of 4. Open the journey map.`);
+  };
+  updateMeter();
+  window.addEventListener("progress:change", updateMeter);
+
+  host.replaceChildren(
+    h(
+      "div",
+      { class: "site-header__inner" },
+      h("a", { class: "site-title", href: url("index.html") }, helixMark(), site.shortTitle || site.title),
+      meter,
+      toggle,
+      nav
+    )
+  );
+}
+
+function renderFooter(site) {
+  const host = $("#site-footer");
+  if (!host) return;
+  host.replaceChildren(
+    h(
+      "div",
+      { class: "site-footer__inner" },
+      h("p", {}, site.footer || "A creative output for STS 10, Ateneo de Manila University."),
+      h(
+        "ul",
+        {},
+        (site.footerLinks || site.nav).map((n) => h("li", {}, h("a", { href: url(n.href) }, n.label)))
+      )
+    )
+  );
+}
+
+async function boot() {
+  initMotion();
+  const site = (await tryJSON("content/site.json", null)) || FALLBACK_SITE;
+  const page = document.body.dataset.page || "home";
+  renderHeader(site, document.body.dataset.nav || page);
+  renderFooter(site);
+  initTransitions();
+  await getSources();
+
+  try {
+    const mod = await import(`./pages/${page}.js`);
+    await mod.default({ site, page });
+  } catch (e) {
+    warn(`Page script for "${page}" failed.`, e);
+    if (CONFIG.DEBUG) console.error(e);
+  }
+
+  if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  document.documentElement.classList.add("is-ready");
+}
+
+boot();

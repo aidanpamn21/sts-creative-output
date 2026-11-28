@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-root="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who Decides? A Journey Through STS 10</title>
+  <meta name="description" content="Who decides how science and technology shape society? A scroll-through journey across STS 10 with four short games and a profile of the sector you lean on.">
+  <meta name="theme-color" content="#F7F4EE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Who Decides? A Journey Through STS 10">
+  <meta property="og:description" content="Who decides how science and technology shape society? A scroll-through journey across STS 10 with four short games and a profile of the sector you lean on.">
+  <meta property="og:image" content="assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/atkinson-next-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+  <main id="main" class="page page--home" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__helix" id="hero-helix" aria-hidden="true"></canvas>
+      <div class="hero__text">
+        <h1 class="hero__title" id="hero-title">Who Decides?</h1>
+        <p class="hero__subtitle">A Journey Through STS 10</p>
+        <p class="hero__question" id="hero-question">Who decides how science and technology shape society, and where do we fit in?</p>
+        <p class="hero__desc" id="hero-desc"></p>
+        <div class="btn-row">
+          <a class="btn" href="journey.html">Begin the journey</a>
+          <button class="text-btn" id="skip-anim" type="button">Skip animation</button>
+        </div>
+      </div>
+    </section>
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How this works</h2>
+      <ol class="how__steps" id="how-steps"></ol>
+    </section>
+    <section class="team-strip" aria-labelledby="team-title">
+      <h2 id="team-title">Made by</h2>
+      <ul class="team-strip__list" id="team-list"></ul>
+    </section>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

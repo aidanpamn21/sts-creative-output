@@ -1,0 +1,71 @@
+{
+  "id": "m4",
+  "number": 4,
+  "title": "Evolution, life, and the cosmos",
+  "titleNote": "Short version of the topic list in BRIEF.md section 6.4. Team to confirm or rename.",
+  "theme": "TODO one sentence",
+  "owner": "",
+  "status": "draft",
+  "topics": [
+    "Evolution",
+    "Origins of life",
+    "Biodiversity",
+    "Cosmology",
+    "Space exploration"
+  ],
+  "whyItMatters": [
+    "TODO paragraph",
+    "TODO paragraph"
+  ],
+  "concepts": [
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    },
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    },
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    }
+  ],
+  "example": {
+    "title": "",
+    "story": "",
+    "image": "",
+    "imageAlt": "",
+    "caption": "",
+    "source": ""
+  },
+  "helixLens": {
+    "academia": "",
+    "industry": "",
+    "government": ""
+  },
+  "work": [
+    {
+      "title": "",
+      "type": "group",
+      "authors": [
+        ""
+      ],
+      "blurb": "",
+      "file": ""
+    }
+  ],
+  "game": "game4",
+  "rafa": {
+    "title": "Team contribution: Rafa",
+    "items": []
+  },
+  "bridge": "",
+  "blocks": []
+}

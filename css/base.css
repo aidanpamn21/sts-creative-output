@@ -1,0 +1,123 @@
+/* ==========================================================================
+   base.css: reset, page layout, typography, focus, reduced motion.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + var(--s-4));
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+}
+
+img, svg, canvas, video { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* ---- Headings: serif, optical sizing does the work ---- */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--s-4);
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); margin-top: var(--s-7); }
+h3 { font-size: var(--fs-lead); font-weight: 600; }
+h4 { font-size: var(--fs-body); font-weight: 600; }
+
+p { margin: 0 0 var(--s-4); max-width: var(--measure); text-wrap: pretty; }
+.lead { font-size: var(--fs-lead); line-height: 1.4; color: var(--ink); }
+small, .small { font-size: var(--fs-small); }
+.muted { color: var(--ink-soft); }
+.label { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.01em; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+[data-module] a { color: var(--accent); }
+
+ul, ol { padding-left: 1.25em; margin: 0 0 var(--s-4); }
+li { margin-bottom: var(--s-2); max-width: var(--measure); }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: var(--s-7) 0; }
+
+/* ---- Focus: always visible for keyboard users ---- */
+:focus-visible { outline: var(--focus); outline-offset: 3px; border-radius: var(--radius-s); }
+:focus:not(:focus-visible) { outline: none; }
+
+.skip-link {
+  position: absolute; left: var(--s-4); top: -100px; z-index: 100;
+  background: var(--ink); color: var(--paper); padding: var(--s-2) var(--s-4);
+  border-radius: var(--radius-s); text-decoration: none;
+}
+.skip-link:focus { top: var(--s-2); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---- Page frame: helix spine | content ---- */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--s-9);
+  padding-left: calc(var(--gutter) + var(--spine-w));
+  position: relative;
+}
+
+/* Text column + margin-note column. Notes stack under on narrow screens. */
+.annot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2) var(--s-6);
+}
+@media (min-width: 72rem) {
+  .annot { grid-template-columns: minmax(0, var(--measure)) var(--margin-w); }
+  .annot > .note { grid-column: 2; }
+  .annot > :not(.note) { grid-column: 1; }
+}
+
+.section { margin-top: var(--s-8); }
+.section:first-child { margin-top: 0; }
+
+/* ---- Reduced motion: no transitions beyond simple state changes ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- Cross-document page transition (browsers that support it) ---- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 180ms var(--ease-inout) both; }
+::view-transition-new(root) { animation: vt-in 260ms var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

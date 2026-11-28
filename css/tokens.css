@@ -1,0 +1,156 @@
+/* ==========================================================================
+   tokens.css: the whole design system as CSS custom properties.
+   Change a value here and it changes everywhere.
+   ========================================================================== */
+
+/* ---- Self-hosted fonts (Latin subset, see assets/fonts/) ---- */
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-normal-400-700.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-italic-400-600.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/atkinson-next-normal-400-700.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/atkinson-next-italic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+/* Atkinson Hyperlegible Next only has a slashed zero ("1Ø"), which reads like code.
+   Digits 0 to 9 come from Hanken Grotesk instead (5 KB subset, matching weight). */
+@font-face {
+  font-family: "Body Digits";
+  src: url("../assets/fonts/hanken-digits-400-700.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/plex-mono-normal-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/plex-mono-normal-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Paper and ink ---- */
+  --paper: #F7F4EE;
+  --paper-raised: #FFFDF8;     /* panels, game area */
+  --paper-sunk: #EFEBE2;       /* wells, code, inputs */
+  --ink: #14213D;              /* 14.6:1 on paper */
+  --ink-soft: #4A5570;         /* 6.8:1 on paper */
+  --rule: #D9D3C7;             /* lines only, never text */
+  --rule-strong: #B9B1A2;      /* input borders, 3:1+ UI lines */
+
+  /* ---- Triple helix: the same three colors mean the same three sectors everywhere ---- */
+  --academia: #1E56A0;         /* text-safe, 6.6:1 */
+  --industry: #9A5B00;         /* text-safe, 4.9:1 */
+  --industry-strand: #B87A10;  /* graphics only, 3.3:1 */
+  --government: #0E7C6B;       /* text-safe, 4.7:1 */
+  --academia-tint: #E3EAF4;
+  --industry-tint: #F4E9D6;
+  --government-tint: #DDEEEA;
+
+  /* ---- Module accents (distinct from the helix colors) ---- */
+  --m1: #9C2B3C;   /* knowledge and institutions: oxblood, 6.8:1 */
+  --m2: #A3266F;   /* networks and signals: magenta, 6.2:1 */
+  --m3: #5A6B12;   /* climate and terrain: moss, 5.4:1 */
+  --m4: #4433A0;   /* cosmos: deep indigo, 8.6:1 */
+  --accent: var(--ink); /* set per page by data-module */
+
+  /* ---- Placeholder system ---- */
+  --ph-bg: #FFF3C4;
+  --ph-ink: #5C4400;
+  --ph-line: #C9A227;
+
+  /* ---- Type ---- */
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Body Digits", "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Classic book scale (Bringhurst): phone value first, desktop in media query below */
+  --fs-hero: 3rem;        /* 48 -> 72 */
+  --fs-h1: 2.25rem;       /* 36 -> 48 */
+  --fs-h2: 1.5rem;        /* 24 -> 36 */
+  --fs-lead: 1.3125rem;   /* 21 -> 24 */
+  --fs-body: 1.125rem;    /* 18 -> 19 */
+  --fs-small: 1rem;       /* 16 */
+  --fs-label: 0.875rem;   /* 14 */
+
+  --lh-body: 1.55;
+  --lh-tight: 1.1;
+  --measure: 66ch;
+
+  /* ---- Space (8px base) ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 6rem;
+  --gutter: 16px;
+
+  /* ---- Layout ---- */
+  --spine-w: 0px;          /* helix spine column, desktop only */
+  --margin-w: 15rem;       /* margin-note column */
+  --header-h: 3.75rem;
+  --page-max: 78rem;
+
+  /* ---- Shape ---- */
+  --radius-s: 3px;
+  --radius-m: 6px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ---- */
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-reveal: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---- Focus ---- */
+  --focus: 3px solid var(--academia);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --fs-hero: 4.5rem;
+    --fs-h1: 3rem;
+    --fs-h2: 2.25rem;
+    --fs-lead: 1.5rem;
+    --fs-body: 1.1875rem;
+    --gutter: 32px;
+    --spine-w: 56px;
+  }
+}
+
+/* Module accent switch */
+[data-module="m1"] { --accent: var(--m1); }
+[data-module="m2"] { --accent: var(--m2); }
+[data-module="m3"] { --accent: var(--m3); }
+[data-module="m4"] { --accent: var(--m4); }

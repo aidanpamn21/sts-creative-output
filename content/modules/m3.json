@@ -1,0 +1,80 @@
+{
+  "id": "m3",
+  "number": 3,
+  "title": "Disaster, climate, and the good life",
+  "titleNote": "Short version of the topic list in BRIEF.md section 6.4. Team to confirm or rename.",
+  "theme": "TODO one sentence",
+  "owner": "",
+  "status": "draft",
+  "topics": [
+    "Disaster science, technology, and society",
+    "Climate change and the Holocene",
+    "The good life"
+  ],
+  "whyItMatters": [
+    "TODO paragraph",
+    "TODO paragraph"
+  ],
+  "concepts": [
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    },
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    },
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    }
+  ],
+  "example": {
+    "title": "",
+    "story": "",
+    "image": "",
+    "imageAlt": "",
+    "caption": "",
+    "source": ""
+  },
+  "helixLens": {
+    "academia": "",
+    "industry": "",
+    "government": ""
+  },
+  "work": [
+    {
+      "title": "",
+      "type": "group",
+      "authors": [
+        ""
+      ],
+      "blurb": "",
+      "file": ""
+    }
+  ],
+  "game": "game3",
+  "rafa": {
+    "title": "Team contribution: Rafa",
+    "items": []
+  },
+  "bridge": "",
+  "blocks": [
+    {
+      "type": "callout",
+      "owner": "",
+      "status": "draft",
+      "data": {
+        "title": "Case: the Montreal Protocol",
+        "text": "TODO short case card from the team's Montreal Protocol example",
+        "source": ""
+      }
+    }
+  ]
+}

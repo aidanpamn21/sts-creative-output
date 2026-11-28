@@ -1,0 +1,71 @@
+{
+  "id": "m2",
+  "number": 2,
+  "title": "Social perspectives on science and technology",
+  "titleNote": "Short version of the topic list in BRIEF.md section 6.4. Team to confirm or rename.",
+  "theme": "TODO one sentence",
+  "owner": "",
+  "status": "draft",
+  "topics": [
+    "Social shaping of technology",
+    "Technology push and demand pull",
+    "Functionalist and conflict views",
+    "Longevity and modern medicine",
+    "ICT and AI, the internet, smartphones, and social media logic"
+  ],
+  "whyItMatters": [
+    "TODO paragraph",
+    "TODO paragraph"
+  ],
+  "concepts": [
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    },
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    },
+    {
+      "term": "",
+      "definition": "",
+      "source": "",
+      "page": ""
+    }
+  ],
+  "example": {
+    "title": "",
+    "story": "",
+    "image": "",
+    "imageAlt": "",
+    "caption": "",
+    "source": ""
+  },
+  "helixLens": {
+    "academia": "",
+    "industry": "",
+    "government": ""
+  },
+  "work": [
+    {
+      "title": "",
+      "type": "group",
+      "authors": [
+        ""
+      ],
+      "blurb": "",
+      "file": ""
+    }
+  ],
+  "game": "game2",
+  "rafa": {
+    "title": "Team contribution: Rafa",
+    "items": []
+  },
+  "bridge": "",
+  "blocks": []
+}

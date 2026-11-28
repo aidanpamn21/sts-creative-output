@@ -1,0 +1,36 @@
+{
+  "title": "Who Decides? A Journey Through STS 10",
+  "shortTitle": "Who Decides?",
+  "guidingQuestion": "Who decides how science and technology shape society, and where do we fit in?",
+  "description": "A scroll-through journey across the four modules of STS 10. Explore each module, play four short games, and see which sector you lean on: academia, industry, or government.",
+  "team": ["Aidan", "Jayden", "Rafa"],
+  "footer": "A creative output for STS 10 (Science, Technology, and Society), Ateneo de Manila University, 2026.",
+  "howItWorks": [
+    { "title": "Explore the map", "text": "Scroll through Modules 1 to 4. Each one is a room with key ideas, a real case, and our own papers." },
+    { "title": "Play four short games", "text": "Each room has a 3 to 5 minute game. Your choices show which sector you rely on." },
+    { "title": "Get your helix profile", "text": "At the end, see whether you leaned on academia, industry, or government, and what you can do next." }
+  ],
+  "nav": [
+    { "id": "home", "label": "Home", "href": "index.html" },
+    { "id": "journey", "label": "Journey", "href": "journey.html" },
+    { "id": "integration", "label": "Integration", "href": "integration.html" },
+    { "id": "reflections", "label": "Reflections", "href": "reflections.html" },
+    { "id": "sources", "label": "Sources", "href": "sources.html" },
+    { "id": "about", "label": "About", "href": "about.html" }
+  ],
+  "pages": [
+    { "id": "home", "title": "Home", "href": "index.html" },
+    { "id": "journey", "title": "Journey map", "href": "journey.html" },
+    { "id": "module-1", "title": "Module 1", "href": "module-1.html" },
+    { "id": "module-2", "title": "Module 2", "href": "module-2.html" },
+    { "id": "module-3", "title": "Module 3", "href": "module-3.html" },
+    { "id": "module-4", "title": "Module 4", "href": "module-4.html" },
+    { "id": "integration", "title": "Integration Lab", "href": "integration.html" },
+    { "id": "profile", "title": "Your Helix Profile", "href": "profile.html" },
+    { "id": "reflections", "title": "Team reflections", "href": "reflections.html" },
+    { "id": "sources", "title": "Sources", "href": "sources.html" },
+    { "id": "about", "title": "About the project", "href": "about.html" },
+    { "id": "rafa", "title": "Rafa's contribution", "href": "extras/rafa.html" }
+  ],
+  "extras": []
+}
