@@ -29,11 +29,21 @@ export default async function home({ site }) {
   $("#how-steps").replaceChildren(
     ...(site.howItWorks || []).map((step) => h("li", {}, h("h3", {}, step.title), h("p", {}, step.text)))
   );
-  $("#team-list").replaceChildren(...(site.team || []).map((n) => h("li", {}, n)));
+  // Team names, large, in the first screen: "Aidan, Jayden and Rafa"
+  const team = (site.team || []).filter(Boolean);
+  if (team.length) {
+    const parts = [];
+    team.forEach((n, i) => {
+      if (i > 0) parts.push(h("span", { class: "hero__sep" }, i === team.length - 1 ? " and " : ", "));
+      parts.push(h("span", { class: "hero__name" }, n));
+    });
+    $("#hero-names").replaceChildren(...parts);
+  }
 
   const hero = $(".hero");
   const phone = window.innerWidth < 640;
-  createStarfield(hero, { pointer: true });
+  // One sky behind the whole home page, so the space theme continues below the hero
+  createStarfield($("#main"), { fixed: true, pointer: true });
   const echo = createHelix($("#hero-echo"), {
     palette: "night", res: 0.3, alpha: 0.55, simple: true, turns: phone ? 1.1 : 1.7, amplitude: 0.42,
     lineWidth: 10, nodes: false, speed: -(2 * Math.PI) / 70, tilt: 0.6,
@@ -61,6 +71,8 @@ export default async function home({ site }) {
     if (hasGSAP()) {
       const { gsap } = window;
       gsap.from(".hero__subtitle", { autoAlpha: 0, y: 10, duration: 0.5, delay: 0.1 });
+      gsap.from(".hero__team-label", { autoAlpha: 0, duration: 0.5, delay: 0.55 });
+      gsap.from(".hero__name", { autoAlpha: 0, y: 24, duration: 0.7, stagger: 0.12, delay: 0.6, ease: "power3.out" });
       gsap.from(["#hero-desc", ".hero .btn-row", ".figkey"], { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.1, delay: 1.25 });
       gsap.from(".figkey__swatch", { scaleX: 0, transformOrigin: "left", duration: 0.6, stagger: 0.12, delay: 1.6, ease: "power2.out" });
     }
@@ -70,5 +82,5 @@ export default async function home({ site }) {
       skip.hidden = true;
     });
   }
-  reveal(".how__steps li, .team-strip");
+  reveal(".how__steps li");
 }

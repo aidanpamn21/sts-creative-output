@@ -27,8 +27,7 @@
   content: ""; position: absolute; z-index: -3; top: 0; bottom: 0; left: -100vw; right: -100vw;
   background:
     radial-gradient(ellipse 60% 70% at 78% 30%, rgba(82, 220, 193, 0.10), transparent 60%),
-    radial-gradient(ellipse 70% 80% at 20% 10%, rgba(140, 185, 255, 0.16), transparent 62%),
-    linear-gradient(180deg, var(--night) 0%, #0E1740 70%, var(--night-2) 100%);
+    radial-gradient(ellipse 70% 80% at 20% 10%, rgba(140, 185, 255, 0.16), transparent 62%);
 }
 .hero .starfield { z-index: -2; }
 .hero__echo, .hero__helix {
@@ -415,3 +414,40 @@
 .room-jump a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
 .room-jump li:last-child a { background: var(--accent); border-color: var(--accent); color: #fff; }
 .room-jump li:last-child a:hover { color: #fff; }
+
+/* ---------- Team names in the first screen ---------- */
+.hero__team { margin: 0 0 var(--s-5); display: grid; gap: var(--s-1); }
+.hero__team-label { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--government-glow); }
+.hero__names {
+  font-family: var(--font-display); font-weight: 400; color: var(--night-ink);
+  font-size: clamp(1.9rem, 8.4vw, 2.6rem); line-height: 1.05; letter-spacing: -0.015em;
+  text-shadow: 0 0 14px var(--night), 0 0 28px var(--night);
+}
+.hero__name { display: inline-block; }
+/* Laptop and up: the names stack large on the right, in the open space beside "Who" */
+@media (min-width: 60rem) {
+  .hero__text { position: relative; }
+  .hero__team { position: absolute; right: 0; top: 2.4rem; text-align: right; margin: 0; }
+  .hero__names { font-size: clamp(2.75rem, 4.6vw, 4.25rem); line-height: 1; }
+  .hero__name { display: block; }
+  /* Stacked names read as a list, so the commas are hidden visually (screen readers still hear them) */
+  .hero__sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ---------- Home: the night sky continues down the whole page ---------- */
+[data-page="home"] { background: var(--night); color: var(--night-ink); }
+[data-page="home"] .page { isolation: isolate; }
+[data-page="home"] .how { border-top-color: var(--night-line); }
+[data-page="home"] .how h2 { color: var(--night-ink); font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 400; letter-spacing: -0.03em; }
+[data-page="home"] .how__steps h3 { color: var(--night-ink); font-size: var(--fs-h2); font-weight: 400; }
+[data-page="home"] .how__steps p { color: var(--night-soft); font-size: var(--fs-body); }
+[data-page="home"] .how__steps li { padding: var(--s-5); border: 1px solid var(--night-line); border-radius: var(--radius-m); background: color-mix(in srgb, var(--night-2) 55%, transparent); backdrop-filter: blur(2px); transition: border-color var(--dur-base), transform var(--dur-base) var(--ease-out); }
+[data-page="home"] .how__steps li:hover { border-color: var(--night-soft); transform: translateY(-3px); }
+[data-page="home"] .how__steps li::before {
+  font-size: clamp(3.5rem, 6vw, 5rem); color: transparent; -webkit-text-stroke: 1.5px var(--night-soft);
+  filter: drop-shadow(0 0 12px rgba(140, 185, 255, 0.35)); margin-bottom: var(--s-2);
+}
+[data-page="home"] .how { padding-bottom: var(--s-9); }
+[data-page="home"] .site-footer, [data-page="journey"] .site-footer { background: transparent; border-top-color: var(--night-line); color: var(--night-soft); }
+[data-page="home"] .site-footer a { color: var(--night-soft); }
+[data-page="home"] .site-footer a:hover, [data-page="journey"] .site-footer a:hover { color: var(--night-ink); }
