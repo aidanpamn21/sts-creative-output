@@ -41,7 +41,8 @@ export function createJourneyMap(section) {
 
   function layout() {
     const rect = section.getBoundingClientRect();
-    const desktop = window.matchMedia("(min-width: 48rem)").matches;
+    // Two-sided layout only from 960px; tablets and phones keep the thread on the left
+    const desktop = window.matchMedia("(min-width: 60rem)").matches;
     // Node y positions (center of each stop's node). The thread ends at the last node,
     // so it never runs through the final stop's title and text.
     stops.forEach((st) => {

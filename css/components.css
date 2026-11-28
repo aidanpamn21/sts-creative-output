@@ -528,3 +528,16 @@ a.btn--glow:hover { color: var(--night); box-shadow: 0 0 0 4px rgba(246, 195, 94
   .rank-item__btns { flex-direction: row; gap: var(--s-2); margin-top: var(--s-2); }
   .rank-btn { flex: 1; min-height: 44px; }
 }
+
+/* ==========================================================================
+   Review round 4 polish (components)
+   ========================================================================== */
+/* Small laptops: the game counter keeps a short label instead of bare dashes */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .progress-meter__text { display: inline; }
+  .progress-meter__text .pm-long { display: none; }
+  .progress-meter__text .pm-short { display: inline; }
+  .progress-meter__pips { display: none; }
+}
+/* Footer links are comfortable to tap on phones */
+.site-footer a { display: inline-block; padding-block: 6px; }

@@ -119,7 +119,7 @@
 .stop__lock { font-size: var(--fs-small); color: var(--ink-soft); border-left: 2px solid var(--rule-strong); padding-left: var(--s-3); }
 .stop__foot { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; }
 
-@media (min-width: 48rem) {
+@media (min-width: 60rem) {
   .stop { width: 50%; padding-left: 0; padding-right: 64px; }
   .stop .stop__card { margin-left: auto; }
   .stop .stop__node { left: auto; right: -10px; }
@@ -310,11 +310,11 @@
 [data-page="journey"] .btn { background: var(--night-ink); color: var(--night); border-color: var(--night-ink); }
 [data-page="journey"] .btn--ghost, [data-page="journey"] a.btn--ghost { background: transparent; color: var(--night-ink); border-color: var(--night-ink); }
 [data-page="journey"] .stop--final { --accent-bright: var(--night-ink); }
-@media (min-width: 48rem) {
+@media (min-width: 60rem) {
   .stop:nth-child(even) .stop__bignum { left: auto; right: 0; }
   .stop--final .stop__bignum { display: none; }
 }
-@media (max-width: 47.99rem) {
+@media (max-width: 59.99rem) {
   .stop__bignum { font-size: 8rem; opacity: 0.5; left: auto; right: 0; }
 }
 
@@ -580,11 +580,11 @@ body:is([data-page="integration"], [data-page="reflections"], [data-page="source
 }
 
 /* Journey: each big number sits on the empty side of the thread, across from its card */
-@media (min-width: 48rem) {
+@media (min-width: 60rem) {
   .stop .stop__bignum { left: calc(100% + 40px); right: auto; }
   .stop:nth-child(even) .stop__bignum { left: auto; right: calc(100% + 40px); }
 }
-@media (max-width: 47.99rem) {
+@media (max-width: 59.99rem) {
   .stop__bignum { font-size: 6.5rem; opacity: 0.35; top: -0.15em; }
 }
 
@@ -653,7 +653,7 @@ body:is([data-page="integration"], [data-page="reflections"], [data-page="source
 }
 
 /* One heading rule: title pages centre their title (the journey thread is centred on wide screens too) */
-@media (min-width: 48rem) {
+@media (min-width: 60rem) {
   [data-page="journey"] .page-head { text-align: center; }
   [data-page="journey"] .page-head :is(h1, .lead) { margin-inline: auto; }
 }
@@ -665,3 +665,43 @@ body:is([data-page="integration"], [data-page="reflections"], [data-page="source
 /* Spacing slips */
 .how__steps li { max-width: none; }
 .explorer__out > p.small { margin-top: var(--s-5); }
+
+/* ==========================================================================
+   Review round 4 polish
+   ========================================================================== */
+/* Module pages: reading sheets, helix lens and game share one right edge */
+@media (min-width: 48rem) {
+  .room-main > .room-sheet,
+  .room-main > .room-section.band--night,
+  .room-main > .room-game { max-width: 52rem; }
+  .room-main > .room-game .game { max-width: none; }
+}
+/* Tablets: "In this room" stays one row (label inline, chips scroll sideways) */
+@media (min-width: 48rem) and (max-width: 71.99rem) {
+  .room-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .room-jump ul { flex-wrap: nowrap; }
+  .room-jump a, .room-jump__label { white-space: nowrap; }
+}
+/* Home "How this works" on tablets: number on the left, words on the right */
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+  .how__steps li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: var(--s-4); align-items: start; }
+  .how__steps li::before { grid-row: 1 / span 2; margin-bottom: 0; }
+  .how__steps li > * { grid-column: 2; }
+}
+/* "Made by" stays readable where it crosses a bright strand */
+.hero__team-label { text-shadow: 0 0 3px var(--night), 0 0 10px var(--night), 0 0 18px var(--night); }
+/* Only links react to hover: steps and topic tags are plain information */
+[data-page="home"] .how__steps li:hover { border-color: var(--night-line); transform: none; }
+.room-head__topics li, .room-head__topics li:hover { border-color: transparent; background: color-mix(in srgb, var(--accent) 80%, #000); }
+.stop__topics li { border-color: transparent; background: var(--night-2); }
+/* Side menu: "Play the game" looks like the other items; only the current part is highlighted */
+@media (min-width: 72rem) {
+  .room-body > .room-jump li:last-child a { color: var(--night-soft); }
+  .room-body > .room-jump li:last-child a:hover,
+  .room-body > .room-jump li:last-child a[aria-current="location"] { color: var(--night-ink); }
+}
+/* Integration: stacked placeholder tags keep apart */
+.thread__detail > .ph { display: flex; width: fit-content; margin-bottom: var(--s-2); }
+
+/* Tablets and phones: journey cards use the width beside the thread */
+@media (max-width: 59.99rem) { .stop__card { max-width: 38rem; } }

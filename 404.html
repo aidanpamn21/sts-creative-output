@@ -19,7 +19,9 @@
       font: 18px/1.55 "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
     }
     main { max-width: 36rem; }
-    h1 { font: 400 clamp(2.75rem, 9vw, 4.5rem)/0.95 "Newsreader", Georgia, serif; letter-spacing: -0.03em; margin: 0 0 1rem; }
+    h1 { font: 400 clamp(2.75rem, 9vw, 4.5rem)/0.95 "Newsreader", Georgia, serif; letter-spacing: -0.03em; margin: 0 0 1rem; text-wrap: balance; }
+    .mark { position: fixed; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 0; background: none; box-shadow: none; color: var(--ink); font: 500 1.25rem "Newsreader", Georgia, serif; }
+    .mark svg { width: 22px; height: 22px; margin: 0; filter: none; }
     p { color: var(--soft); margin: 0 0 1.75rem; }
     a { display: inline-block; padding: 0.65rem 1.5rem; border-radius: 999px; background: var(--ink); color: var(--night); text-decoration: none; font-weight: 700; box-shadow: 0 0 30px -6px rgba(140,185,255,.55); }
     .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -29,6 +31,7 @@
   </style>
 </head>
 <body>
+  <a class="mark" href="./" id="mark-link"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M2 12c3-7 6-7 10 0s7 7 10 0" stroke="#8CB9FF"/><path d="M2 17c3-1 6-8 10-8s7 7 10 3" stroke="#F6C35E"/><path d="M2 7c3 1 6 9 10 9s7-9 10-6" stroke="#52DCC1"/></g></svg>Who Decides?</a>
   <main>
     <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 12c3-7 6-7 10 0s7 7 10 0" stroke="#8CB9FF"/><path d="M2 17c3-1 6-8 10-8s7 7 10 3" stroke="#F6C35E"/><path d="M2 7c3 1 6 9 10 9s7-9 10-6" stroke="#52DCC1"/></g></svg>
     <h1>This page does not exist</h1>
@@ -45,6 +48,7 @@
       var parts = location.pathname.split("/").filter(Boolean);
       if (location.hostname.endsWith("github.io") && parts.length) {
         document.getElementById("home-link").href = "/" + parts[0] + "/";
+        document.getElementById("mark-link").href = "/" + parts[0] + "/";
         document.getElementById("journey-link").href = "/" + parts[0] + "/journey.html";
       }
     })();
