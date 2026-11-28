@@ -38,12 +38,12 @@ export function reveal(targets) {
   const { gsap, ScrollTrigger } = window;
   const els = gsap.utils.toArray(targets).filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9);
   if (!els.length) return;
-  gsap.set(els, { autoAlpha: 0, y: 20 });
-  ScrollTrigger.batch(els, {
-    start: "top 90%",
-    once: true,
-    onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06, overwrite: true }),
-  });
+  // Opacity only (not visibility): hidden-by-visibility content would drop out of the
+  // keyboard Tab order. Focusing anything inside reveals it at once.
+  gsap.set(els, { opacity: 0, y: 20 });
+  const show = (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, overwrite: true });
+  ScrollTrigger.batch(els, { start: "top 90%", once: true, onEnter: show });
+  els.forEach((el) => el.addEventListener("focusin", () => show([el]), { once: true }));
 }
 
 /** Headline reveal line by line (SplitText). Waits for fonts so lines are measured correctly. */

@@ -1,0 +1,275 @@
+{
+  "status": "draft",
+  "draftedBy": "builder",
+  "owner": "",
+  "id": "game2",
+  "module": "m2",
+  "title": "Who Gets a Say",
+  "intro": {
+    "text": [
+      "A school is deciding how students may use AI tools. This is a made-up situation.",
+      "You pick a role, then make three decisions. After each one, the other groups react. Different roles push the same technology in different directions."
+    ],
+    "howToPlay": "Pick one answer for each question. You cannot change an answer once it is chosen.",
+    "time": "About 4 minutes"
+  },
+  "steps": [
+    {
+      "type": "choices",
+      "setsRole": true,
+      "title": "Choose your role",
+      "prompt": "Who are you in this story?",
+      "weight": 0.5,
+      "options": [
+        {
+          "id": "school",
+          "label": "A student or teacher",
+          "lean": {
+            "academia": 1
+          },
+          "feedback": "You care most about learning, fairness in grading, and what the tool does to studying.",
+          "reactions": []
+        },
+        {
+          "id": "company",
+          "label": "A company that makes the AI tool",
+          "lean": {
+            "industry": 1
+          },
+          "feedback": "You care about users, growth, and making the product work well.",
+          "reactions": []
+        },
+        {
+          "id": "government",
+          "label": "A government education office",
+          "lean": {
+            "government": 1
+          },
+          "feedback": "You care about rules that apply to every school, safety, and equal access.",
+          "reactions": []
+        },
+        {
+          "id": "parents",
+          "label": "A parents' group",
+          "lean": {
+            "academia": 0.4,
+            "government": 0.6
+          },
+          "feedback": "You care about your children's privacy, wellbeing, and what they actually learn.",
+          "reactions": []
+        }
+      ]
+    },
+    {
+      "type": "choices",
+      "title": "Decision 1: Homework",
+      "prompt": "Should students be allowed to use AI tools for homework?",
+      "options": [
+        {
+          "id": "free",
+          "label": "Yes, freely",
+          "lean": {
+            "industry": 2
+          },
+          "feedback": "Students use the tool for everything. Usage grows fast.",
+          "reactions": [
+            {
+              "group": "Teachers",
+              "text": "We can no longer tell what students did themselves."
+            },
+            {
+              "group": "Company",
+              "text": "Great, more students means a better product."
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "label": "Yes, but with school rules",
+          "lean": {
+            "academia": 2
+          },
+          "feedback": "Each school sets its own limits, like asking students to show their drafts.",
+          "reactions": [
+            {
+              "group": "Students",
+              "text": "Fair, as long as the rules are clear."
+            },
+            {
+              "group": "Government office",
+              "text": "Rules will be different in every school."
+            }
+          ]
+        },
+        {
+          "id": "wait",
+          "label": "Not until there is a national policy",
+          "lean": {
+            "government": 2
+          },
+          "feedback": "The tool is paused while officials write one rule for everyone.",
+          "reactions": [
+            {
+              "group": "Company",
+              "text": "This slows us down for months."
+            },
+            {
+              "group": "Parents",
+              "text": "Good. We want someone to check it first."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "choices",
+      "title": "Decision 2: Checking the tool",
+      "prompt": "Who checks whether the AI tool is safe and fair?",
+      "options": [
+        {
+          "id": "researchers",
+          "label": "Teachers and university researchers test it",
+          "lean": {
+            "academia": 2
+          },
+          "feedback": "Testing is careful and public, but slow.",
+          "reactions": [
+            {
+              "group": "Company",
+              "text": "We will wait for their results."
+            },
+            {
+              "group": "Students",
+              "text": "We trust our teachers more than an ad."
+            }
+          ]
+        },
+        {
+          "id": "self",
+          "label": "The company checks its own tool",
+          "lean": {
+            "industry": 2
+          },
+          "feedback": "Checks are fast, but the company decides what counts as safe.",
+          "reactions": [
+            {
+              "group": "Parents",
+              "text": "Who checks the checker?"
+            },
+            {
+              "group": "Government office",
+              "text": "We may need to step in later."
+            }
+          ]
+        },
+        {
+          "id": "agency",
+          "label": "A government office reviews it",
+          "lean": {
+            "government": 2
+          },
+          "feedback": "Every school gets the same standard, though the review takes time.",
+          "reactions": [
+            {
+              "group": "Company",
+              "text": "Clear rules help, if they are reasonable."
+            },
+            {
+              "group": "Teachers",
+              "text": "Will they ask us what happens in class?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "choices",
+      "title": "Decision 3: Student data",
+      "prompt": "What happens to what students type into the tool?",
+      "options": [
+        {
+          "id": "school",
+          "label": "It stays with the school",
+          "lean": {
+            "academia": 2
+          },
+          "feedback": "Student work stays private, but the tool improves more slowly.",
+          "reactions": [
+            {
+              "group": "Parents",
+              "text": "This is what we wanted."
+            },
+            {
+              "group": "Company",
+              "text": "Our tool will improve more slowly."
+            }
+          ]
+        },
+        {
+          "id": "company",
+          "label": "The company uses it to improve the tool",
+          "lean": {
+            "industry": 2
+          },
+          "feedback": "The tool gets better quickly, using students' work.",
+          "reactions": [
+            {
+              "group": "Parents",
+              "text": "Did anyone ask the students?"
+            },
+            {
+              "group": "Students",
+              "text": "Better answers, but where does my work go?"
+            }
+          ]
+        },
+        {
+          "id": "law",
+          "label": "A law sets strict limits",
+          "lean": {
+            "government": 2
+          },
+          "feedback": "Everyone follows the same limits on data.",
+          "reactions": [
+            {
+              "group": "Company",
+              "text": "We will adjust, but it costs us."
+            },
+            {
+              "group": "Teachers",
+              "text": "One less thing for schools to decide alone."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "outcomes": {
+    "academia": {
+      "title": "A school-led path",
+      "text": "Teachers, students, and researchers shaped how the tool is used. It fits learning well, but rules differ from school to school."
+    },
+    "industry": {
+      "title": "A company-led path",
+      "text": "The tool spread quickly and improved fast. The company made many of the choices that affect students."
+    },
+    "government": {
+      "title": "A rule-led path",
+      "text": "One set of rules now covers every school. It is fairer across schools, but slower to change."
+    },
+    "balanced": {
+      "title": "A shared path",
+      "text": "No group got everything it wanted. The result is a compromise that several groups shaped."
+    }
+  },
+  "debrief": {
+    "status": "draft",
+    "draftedBy": "builder",
+    "owner": "",
+    "text": [
+      "The same AI tool ended up in very different places depending on whose priorities won. The technology did not decide this on its own. People did, through choices, rules, and pressure from different groups.",
+      "Your role changed what you noticed and what you wanted. That is part of why different groups see the same technology so differently."
+    ],
+    "concepts": []
+  }
+}

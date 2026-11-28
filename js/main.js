@@ -142,6 +142,12 @@ async function boot() {
 
   if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   document.documentElement.classList.add("is-ready");
+
+  // Content is built by script, so the browser's own jump to #anchor happens too early. Redo it.
+  if (location.hash.length > 1) {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ block: "start" });
+  }
 }
 
 boot();
