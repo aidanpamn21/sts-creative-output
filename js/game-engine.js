@@ -85,7 +85,7 @@ class Game {
   }
 
   /* ---------------- Intro ---------------- */
-  intro() {
+  intro(takeFocus = false) {
     this.reset();
     this.leanBar.set(this.lean);
     this.stepLabel.textContent = "Before you start";
@@ -104,7 +104,8 @@ class Game {
       prev ? h("p", { class: "game__prev" }, `You finished this game before and leaned toward ${LABEL[prev.dominant].toLowerCase()}. Playing again replaces that result.`) : null,
       h("div", { class: "btn-row" }, start)
     );
-    this.show(screen);
+    // On first load the game must not grab focus; after "Play again" focus goes to its title.
+    this.show(screen, takeFocus ? title : null);
   }
 
   next() {
@@ -148,6 +149,7 @@ class Game {
     feedbackEl.replaceChildren(...nodes.filter(Boolean));
     enter(feedbackEl, { y: 8 });
     cont.hidden = false;
+    cont.focus({ preventScroll: true });
     if (announce) this.say(announce);
     // On phones the feedback can land below the screen: bring it and Continue into view.
     requestAnimationFrame(() => {
@@ -361,7 +363,7 @@ class Game {
         );
 
     const replay = h("button", { class: "btn btn--ghost", type: "button" }, "Play again");
-    replay.addEventListener("click", () => this.intro());
+    replay.addEventListener("click", () => this.intro(true));
     const screen = h(
       "div",
       { class: "game__screen game__outcome" },

@@ -199,10 +199,12 @@ export default async function modulePage() {
     { class: "room", "aria-labelledby": "room-title" },
     header(mod),
     CONFIG.SHOW_PLACEHOLDERS && !isMissing(mod.titleNote) ? h("p", { class: "ph ph--draft", role: "note" }, `Title: ${mod.titleNote}`) : null,
-    sheet(why(mod), concepts(mod), example(mod), blocks(mod)),
-    lens(mod),
-    sheet(work(mod)),
-    game(mod),
+    h("div", { class: "room-body" },
+      h("div", { class: "room-main" },
+        sheet(why(mod), concepts(mod), example(mod), blocks(mod)),
+        lens(mod),
+        sheet(work(mod)),
+        game(mod))),
     bridge(mod, nextMod)
   );
   root.replaceChildren(article);
@@ -214,7 +216,18 @@ export default async function modulePage() {
     const jump = h("nav", { class: "room-jump", "aria-label": "In this room" },
       h("span", { class: "room-jump__label" }, "In this room"),
       h("ul", {}, parts.map(([id, label]) => h("li", {}, h("a", { href: `#${id}` }, label)))));
-    article.querySelector(".room-head").after(jump);
+    // First in the body: a pinned bar at the top on phones and tablets, a pinned side column on laptops.
+    article.querySelector(".room-body").prepend(jump);
+    // Highlight the part of the room you are reading
+    const links = Object.fromEntries(parts.map(([pid]) => [pid, jump.querySelector(`a[href="#${pid}"]`)]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        Object.values(links).forEach((a) => a.removeAttribute("aria-current"));
+        links[e.target.id]?.setAttribute("aria-current", "location");
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    parts.forEach(([pid]) => spy.observe(article.querySelector(`#${pid}`)));
   }
 
   // Games are mounted by the shared engine (phase 5). Missing engine or game file never breaks the room.

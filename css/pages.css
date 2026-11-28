@@ -612,3 +612,56 @@ body:is([data-page="integration"], [data-page="reflections"], [data-page="source
   .hero__team { margin-bottom: var(--s-3); }
   .hero__question { margin-bottom: var(--s-3); }
 }
+
+/* ==========================================================================
+   Review round 3 fixes
+   ========================================================================== */
+/* Glows fade out at the top and bottom of their band, so no edge can cut them */
+.band--night::before, .band--tint::before {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+}
+.band--night::before { background: radial-gradient(ellipse 55% 45% at 82% 45%, color-mix(in srgb, var(--accent-bright) 16%, transparent), transparent 70%); }
+.band--tint::before { background: radial-gradient(ellipse 70% 45% at 40% 50%, color-mix(in srgb, var(--accent-bright) 14%, transparent), transparent 72%); }
+
+/* Module rooms on laptops: reading column + a pinned "In this room" column on the right */
+@media (min-width: 72rem) {
+  .room-body { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; column-gap: var(--s-7); align-items: start; }
+  .room-main { grid-column: 1; grid-row: 1; min-width: 0; }
+  .room-body > .room-jump {
+    grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-h) + var(--s-6));
+    display: block; margin: var(--s-6) 0 0; padding: var(--s-2) 0 var(--s-2) var(--s-4);
+    background: none; backdrop-filter: none; border-left: 1px solid var(--night-line); overflow: visible;
+  }
+  .room-body > .room-jump .room-jump__label { display: block; font-family: var(--font-mono); font-size: var(--fs-label); color: var(--night-soft); margin-bottom: var(--s-3); }
+  .room-body > .room-jump ul { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .room-body > .room-jump a, .room-body > .room-jump li:last-child a {
+    position: relative; display: block; padding: 7px 0; border: 0; border-radius: 0; background: none;
+    font-family: var(--font-display); font-size: 1.0625rem; color: var(--night-soft); transform: none;
+  }
+  .room-body > .room-jump a:hover { color: var(--night-ink); transform: none; }
+  .room-body > .room-jump li:last-child a { color: var(--accent-bright); }
+  .room-body > .room-jump a[aria-current="location"] { color: var(--night-ink); }
+  .room-body > .room-jump a[aria-current="location"]::before {
+    content: ""; position: absolute; left: calc(-1 * var(--s-4) - 1px); top: 22%; bottom: 22%; width: 2px; border-radius: 1px;
+    background: var(--accent-bright); box-shadow: 0 0 10px var(--accent-bright);
+  }
+}
+/* Phones and tablets: the current part is shown in the pinned bar too */
+@media (max-width: 71.99rem) {
+  .room-jump a[aria-current="location"] { border-color: var(--accent-bright); color: var(--night-ink); }
+}
+
+/* One heading rule: title pages centre their title (the journey thread is centred on wide screens too) */
+@media (min-width: 48rem) {
+  [data-page="journey"] .page-head { text-align: center; }
+  [data-page="journey"] .page-head :is(h1, .lead) { margin-inline: auto; }
+}
+
+/* Journey topics as chips, like the module headers */
+.stop__topics { list-style: none; padding: 0; margin: 0 0 var(--s-4); display: flex; flex-wrap: wrap; gap: 6px; }
+.stop__topics li { margin: 0; font-size: var(--fs-label); padding: 2px var(--s-3); border: 1px solid var(--night-line); border-radius: var(--radius-pill); color: var(--night-soft); }
+
+/* Spacing slips */
+.how__steps li { max-width: none; }
+.explorer__out > p.small { margin-top: var(--s-5); }

@@ -37,6 +37,7 @@ function locked() {
 }
 
 let helix = null;
+let focusAfterRender = false;
 
 async function render(site) {
   const root = $("#page-root");
@@ -44,10 +45,9 @@ async function render(site) {
   const state = progress.get();
   const games = Object.entries(state.games);
   if (!games.length) {
-    root.replaceChildren(
-      h("h2", { class: "profile-locked__title" }, "Your profile is waiting"),
-      h("div", { class: "sheet sheet--text" }, locked())
-    );
+    const title = h("h2", { class: "profile-locked__title", tabindex: "-1" }, "Your profile is waiting");
+    root.replaceChildren(title, h("div", { class: "sheet sheet--text" }, locked()));
+    if (focusAfterRender) { focusAfterRender = false; title.focus(); }
     return;
   }
 
@@ -119,6 +119,7 @@ async function render(site) {
       return;
     }
     clearTimeout(timer);
+    focusAfterRender = true;
     progress.clear();
   });
 

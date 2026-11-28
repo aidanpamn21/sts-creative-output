@@ -66,6 +66,7 @@ function renderHeader(site, pageNavId) {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "Close" : "Menu";
     nav.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
   };
   toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   document.addEventListener("keydown", (e) => {
@@ -137,7 +138,8 @@ function renderFooter(site) {
 function updateScrollOffset() {
   const header = document.querySelector(".site-header");
   const bar = document.querySelector(".room-jump");
-  const offset = (header ? header.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 16;
+  const barOnTop = bar && bar.getBoundingClientRect().width > window.innerWidth * 0.6;
+  const offset = (header ? header.offsetHeight : 0) + (barOnTop ? bar.offsetHeight : 0) + 16;
   document.documentElement.style.scrollPaddingTop = `${offset}px`;
 }
 

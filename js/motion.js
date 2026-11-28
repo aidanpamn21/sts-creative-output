@@ -92,7 +92,8 @@ export function pulse(el) {
 /** Fade/rise a freshly inserted element (used for game feedback and outcomes). */
 export function enter(el, { y = 12, delay = 0 } = {}) {
   if (!el || reducedMotion() || !hasGSAP()) return;
-  window.gsap.from(el, { autoAlpha: 0, y, duration: 0.4, delay });
+  // Opacity only (not visibility): an element hidden by visibility cannot take keyboard focus.
+  window.gsap.from(el, { opacity: 0, y, duration: 0.4, delay });
 }
 
 /** Re-run when the user turns reduced motion on/off mid-visit. */

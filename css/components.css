@@ -507,3 +507,24 @@ a.btn--glow:hover { color: var(--night); box-shadow: 0 0 0 4px rgba(246, 195, 94
 /* Center the serif label inside the Menu/Close button */
 .nav-toggle { display: none; align-items: center; justify-content: center; min-height: 40px; line-height: 1; }
 @media (max-width: 63.99rem) { .nav-toggle { display: inline-flex; } }
+
+/* ==========================================================================
+   Review round 3 fixes (components)
+   ========================================================================== */
+/* Draft tags keep a little air above the text they label */
+.ph--draft { margin-bottom: var(--s-3); }
+
+/* Phone menu: the page behind is dimmed while the menu is open */
+@media (max-width: 63.99rem) {
+  body.menu-open::after { content: ""; position: fixed; inset: 0; z-index: 40; background: rgba(5, 8, 25, 0.65); }
+  .site-header { z-index: 50; }
+  /* The game counter is a comfortable tap target */
+  .progress-meter { min-height: 40px; padding: 0 var(--s-1); }
+}
+
+/* Ranking on phones: full-width item text, Up and Down side by side underneath */
+@media (max-width: 30rem) {
+  .rank-item { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "pos text" "pos tag" "btns btns"; }
+  .rank-item__btns { flex-direction: row; gap: var(--s-2); margin-top: var(--s-2); }
+  .rank-btn { flex: 1; min-height: 44px; }
+}

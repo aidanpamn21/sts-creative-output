@@ -31,7 +31,7 @@ function moduleStop(mod, i) {
       h("p", { class: "stop__num" }, `Module ${mod.number || i + 1}`),
       h("h2", { class: "stop__title" }, h("a", { href: `module-${mod.number || i + 1}.html` }, mod.title || `Module ${i + 1}`)),
       h("p", { class: "stop__theme" }, field(mod.theme, mod.owner, "one-sentence theme")),
-      !isMissing(mod.topics) ? h("p", { class: "stop__topics" }, mod.topics.join(" / ")) : null,
+      !isMissing(mod.topics) ? h("ul", { class: "stop__topics", "aria-label": "Topics" }, mod.topics.map((t) => h("li", {}, t))) : null,
       h(
         "div",
         { class: "stop__foot" },
