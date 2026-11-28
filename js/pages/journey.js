@@ -8,6 +8,8 @@ import { h, $ } from "../dom.js";
 import { tryJSON, field, isMissing, placeholder } from "../content-loader.js";
 import { progress } from "../progress.js";
 import { createJourneyMap } from "../journey-map.js";
+import { createStarfield } from "../starfield.js";
+import { reducedMotion, hasGSAP } from "../motion.js";
 
 function statusOf(m) {
   if (progress.gameFor(m)) return { cls: "badge--done", text: "Game completed" };
@@ -21,6 +23,8 @@ function moduleStop(mod, i) {
   return h(
     "li",
     { class: "stop", "data-module": mod.id },
+    h("span", { class: "stop__glow", "aria-hidden": "true" }),
+    h("span", { class: "stop__bignum", "aria-hidden": "true" }, String(mod.number || i + 1)),
     h("span", { class: "stop__node", "aria-hidden": "true" }),
     h(
       "article",
@@ -81,7 +85,16 @@ export default async function journey() {
 
   const section = h("section", { class: "journey", "aria-label": "Journey map" }, list);
   $("#page-root").replaceChildren(section);
+  createStarfield($("#main"), { fixed: true });
   createJourneyMap(section);
+
+  // Parallax: the giant module numbers drift at a different speed from the cards
+  if (!reducedMotion() && hasGSAP() && window.ScrollTrigger) {
+    section.querySelectorAll(".stop").forEach((stop) => {
+      const num = stop.querySelector(".stop__bignum");
+      if (num) window.gsap.fromTo(num, { yPercent: 35 }, { yPercent: -35, ease: "none", scrollTrigger: { trigger: stop, start: "top bottom", end: "bottom top", scrub: true } });
+    });
+  }
 
   // Live status updates (e.g. progress cleared in another tab)
   window.addEventListener("progress:change", () => {

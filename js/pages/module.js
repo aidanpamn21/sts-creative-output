@@ -38,6 +38,7 @@ function header(mod) {
     "header",
     { class: "room-head" },
     motif(mod.id),
+    h("span", { class: "room-num", "aria-hidden": "true" }, String(n)),
     h("p", { class: "room-head__num" }, `Module ${n} of 4`),
     h("h1", { class: "room-head__title", id: "room-title" }, mod.title || placeholder(mod.owner, "module title")),
     h("p", { class: "lead room-head__theme" }, field(mod.theme, mod.owner, "one-sentence theme")),
@@ -100,12 +101,14 @@ function lens(mod) {
     return h("div", { class: `lens__item lens__item--${k}` }, h("h3", {}, SECTOR_LABEL[k]), body);
   }).filter(Boolean);
   if (!items.length) return null;
-  return section(
+  const el = section(
     "lens",
     "The triple helix lens",
     h("p", { class: "section-intro" }, "Academia, industry, and government each play a part. Here is where each one shows up in this module."),
     h("div", { class: "lens" }, items)
   );
+  el.classList.add("band", "band--night");
+  return el;
 }
 
 function work(mod) {
@@ -149,7 +152,7 @@ function work(mod) {
 
 function game(mod) {
   if (isMissing(mod.game)) return null;
-  return h("section", { class: "room-section room-game", id: "game", "aria-labelledby": "game-h" },
+  return h("section", { class: "room-section room-game band band--tint", id: "game", "aria-labelledby": "game-h" },
     h("h2", { id: "game-h" }, "Play"),
     h("div", { class: "game-mount", "data-game": mod.game, "data-module": mod.id })
   );
@@ -160,9 +163,10 @@ function bridge(mod) {
   const next = n < 4 ? { href: `module-${n + 1}.html`, label: `Next: Module ${n + 1}` } : { href: "integration.html", label: "Next: the Integration Lab" };
   return h(
     "nav",
-    { class: "room-bridge", "aria-label": "Next room" },
+    { class: "room-bridge band band--accent", "aria-label": "Next room" },
     h("p", { class: "room-bridge__text" }, field(mod.bridge, mod.owner, "one sentence linking this module to the next")),
-    h("div", { class: "btn-row" }, h("a", { class: "btn btn--accent", href: next.href }, next.label), h("a", { class: "btn btn--ghost", href: "journey.html" }, "Back to the map"))
+    h("a", { class: "room-bridge__next", href: next.href }, h("span", { class: "room-bridge__label" }, next.label.split(": ")[0]), h("span", { class: "room-bridge__dest" }, next.label.split(": ")[1])),
+    h("a", { class: "room-bridge__back", href: "journey.html" }, "Back to the map")
   );
 }
 
@@ -192,6 +196,16 @@ export default async function modulePage() {
     bridge(mod)
   );
   root.replaceChildren(article);
+
+  // "In this room": a short list of the room's parts, so visitors see the structure and can jump.
+  const parts = [["why", "Why it matters"], ["concepts", "Key concepts"], ["example", "A real case"], ["lens", "Helix lens"], ["work", "Our work"], ["game", "Play the game"]]
+    .filter(([id]) => article.querySelector(`#${id}`));
+  if (parts.length > 1) {
+    const jump = h("nav", { class: "room-jump", "aria-label": "In this room" },
+      h("span", { class: "room-jump__label" }, "In this room"),
+      h("ul", {}, parts.map(([id, label]) => h("li", {}, h("a", { href: `#${id}` }, label)))));
+    article.querySelector(".room-head").after(jump);
+  }
 
   // Games are mounted by the shared engine (phase 5). Missing engine or game file never breaks the room.
   const mounts = article.querySelectorAll(".game-mount");

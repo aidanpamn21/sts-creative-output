@@ -334,3 +334,84 @@ figcaption { font-size: var(--fs-small); color: var(--ink-soft); margin-top: var
   .result-bar { grid-template-columns: 6rem minmax(0, 1fr) 3rem; }
   .game { padding: var(--s-4); }
 }
+
+/* ==========================================================================
+   Bold layer: night sky, glow, micro-interactions
+   ========================================================================== */
+
+/* ---------- Starfield (js/starfield.js) ---------- */
+.starfield { position: absolute; top: 0; bottom: 0; left: -100vw; right: -100vw; overflow: hidden; pointer-events: none; }
+.starfield--fixed { position: fixed; inset: 0; z-index: -1; }
+.starfield__layer { position: absolute; left: -60px; right: -60px; top: -60px; height: calc(100% + 540px); background-repeat: repeat; will-change: transform; }
+.starfield__layer--3 { animation: twinkle 5.5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* ---------- Night header (home, journey, profile) ---------- */
+[data-page="home"] .site-header, [data-page="journey"] .site-header {
+  background: color-mix(in srgb, var(--night) 86%, transparent); border-bottom-color: var(--night-line);
+}
+[data-page="home"] .site-title, [data-page="journey"] .site-title,
+[data-page="home"] .site-nav a, [data-page="journey"] .site-nav a { color: var(--night-ink); }
+[data-page="home"] .site-nav a:hover, [data-page="journey"] .site-nav a:hover { background: var(--night-2); }
+[data-page="home"] .site-nav a[aria-current="page"], [data-page="journey"] .site-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--night-ink); }
+[data-page="home"] .progress-meter, [data-page="journey"] .progress-meter { color: var(--night-soft); }
+[data-page="home"] .progress-meter__pip, [data-page="journey"] .progress-meter__pip { background: var(--night-line); }
+[data-page="home"] .nav-toggle, [data-page="journey"] .nav-toggle { color: var(--night-ink); border-color: var(--night-line); }
+@media (max-width: 63.99rem) {
+  [data-page="home"] .site-nav, [data-page="journey"] .site-nav { background: var(--night); border-bottom-color: var(--night-line); }
+}
+
+/* ---------- Buttons: lift, glow, press ---------- */
+.btn { position: relative; transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), background var(--dur-fast), color var(--dur-fast); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
+.btn:active { transform: translateY(0) scale(0.97); }
+.btn--glow, a.btn--glow {
+  background: var(--night-ink); color: var(--night); border-color: var(--night-ink);
+  box-shadow: 0 0 0 0 rgba(246, 195, 94, 0), 0 0 30px -6px rgba(140, 185, 255, 0.55);
+}
+a.btn--glow:hover { color: var(--night); box-shadow: 0 0 0 4px rgba(246, 195, 94, 0.35), 0 0 40px -4px rgba(140, 185, 255, 0.7); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn--glow { animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes breathe { 50% { box-shadow: 0 0 0 6px rgba(246, 195, 94, 0.12), 0 0 44px -4px rgba(140, 185, 255, 0.65); } }
+}
+
+/* ---------- Nav underline grows from the left ---------- */
+@media (min-width: 64rem) {
+  .site-nav a { position: relative; }
+  .site-nav a::after {
+    content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: 4px; height: 2px;
+    background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-base) var(--ease-out);
+  }
+  .site-nav a:hover::after { transform: scaleX(1); }
+}
+
+/* ---------- Concepts: tint on hover, icon turns ---------- */
+.concept__toggle { transition: background var(--dur-fast), padding var(--dur-base) var(--ease-out); border-radius: var(--radius-s); }
+.concept__toggle:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); padding-left: var(--s-2); }
+.concept__icon { transition: transform var(--dur-base) var(--ease-out); display: inline-block; }
+.concept__toggle[aria-expanded="true"] .concept__icon { transform: rotate(180deg); }
+
+/* ---------- Papers: the document icon tilts ---------- */
+.work-item__doc { transition: transform var(--dur-base) var(--ease-out); }
+.work-item:hover .work-item__doc { transform: rotate(-6deg) translateY(-3px); }
+
+/* ---------- Game feedback ---------- */
+.option { position: relative; }
+.option:hover:not([disabled]) { box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--accent) 80%, transparent); border-color: var(--accent); }
+.option.is-chosen { animation: chosen 0.45s var(--ease-out); }
+@keyframes chosen { 40% { transform: scale(1.025); } }
+.lean-pop {
+  position: absolute; right: var(--s-4); top: var(--s-3); pointer-events: none; z-index: 2;
+  font-family: var(--font-mono); font-size: var(--fs-label); font-weight: 500; white-space: nowrap;
+  padding: 2px var(--s-2); border-radius: var(--radius-pill); color: #fff;
+}
+.lean-pop--academia { background: var(--academia); }
+.lean-pop--industry { background: var(--industry); }
+.lean-pop--government { background: var(--government); }
+.burst { position: absolute; left: 50%; top: 2.5rem; width: 0; height: 0; pointer-events: none; z-index: 3; }
+.burst i { position: absolute; width: 8px; height: 8px; border-radius: 50%; left: -4px; top: -4px; }
+.game { position: relative; overflow: hidden; }
+.slider::-webkit-slider-thumb { transition: transform var(--dur-fast); }
+.slider:active::-webkit-slider-thumb { transform: scale(1.25); }
+.rank-item { transition: border-color var(--dur-fast), box-shadow var(--dur-base); }
+.rank-item:hover { box-shadow: 0 6px 18px -12px var(--ink); }

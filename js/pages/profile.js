@@ -122,7 +122,7 @@ async function render(site) {
   root.replaceChildren(
     h(
       "section",
-      { class: "profile", "aria-labelledby": "profile-h" },
+      { class: "profile band band--night", "aria-labelledby": "profile-h" },
       canvas,
       h("p", { class: "profile__basis label" }, basis),
       h("h2", { class: "profile__headline", id: "profile-h" }, HEADLINE[dom]),
@@ -146,7 +146,7 @@ async function render(site) {
   );
 
   // The helix, reshaped by the visitor's lean (thicker strand = more trust in that sector)
-  helix = createHelix(canvas, { turns: 2.2, weights: { academia: 1, industry: 1, government: 1 } });
+  helix = createHelix(canvas, { palette: "night", glow: true, turns: 2.2, weights: { academia: 1, industry: 1, government: 1 } });
   helix.drawIn(1.4);
   const h1 = helix;
   setTimeout(() => h1.setWeights(Object.fromEntries(CONFIG.SECTORS.map((k) => [k, 0.45 + share[k] * 2.6]))), 900);

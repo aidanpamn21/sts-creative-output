@@ -12,21 +12,28 @@ import { s } from "./dom.js";
 import { reducedMotion, hasGSAP } from "./motion.js";
 
 const STRANDS = [
-  { key: "academia", color: "var(--academia)" },
-  { key: "industry", color: "var(--industry-strand)" },
-  { key: "government", color: "var(--government)" },
+  { key: "academia", color: "var(--academia-glow)" },
+  { key: "industry", color: "var(--industry-glow)" },
+  { key: "government", color: "var(--government-glow)" },
 ];
 
 export function createJourneyMap(section) {
   const svg = s("svg", { class: "journey__thread", "aria-hidden": "true", focusable: "false" });
+  // Each strand is drawn twice: a wide faint halo underneath, and the crisp line on top.
+  const halos = STRANDS.map((st) =>
+    s("path", { fill: "none", stroke: st.color, "stroke-width": 10, "stroke-linecap": "round", opacity: 0.16, class: "strand-halo" })
+  );
   const paths = STRANDS.map((st) =>
     s("path", { fill: "none", stroke: st.color, "stroke-width": 2.5, "stroke-linecap": "round", class: `strand strand--${st.key}` })
   );
+  const markerGlow = s("circle", { r: 26, fill: "var(--night-ink)", opacity: 0.18, class: "journey__marker-glow" });
+  const markerCore = s("circle", { r: 7, fill: "var(--night-ink)" });
   const marker = s("g", { class: "journey__marker" },
-    s("circle", { r: 11, fill: "var(--paper)", stroke: "var(--ink)", "stroke-width": 2 }),
-    s("circle", { r: 4, fill: "var(--ink)" })
+    markerGlow,
+    s("circle", { r: 13, fill: "var(--night)", stroke: "var(--night-ink)", "stroke-width": 2 }),
+    markerCore
   );
-  svg.append(...paths, marker);
+  svg.append(...halos, ...paths, marker);
   section.prepend(svg);
 
   const stops = Array.from(section.querySelectorAll(".stop"));
@@ -49,9 +56,11 @@ export function createJourneyMap(section) {
         d += `${y ? "L" : "M"}${x.toFixed(1)} ${y}`;
       }
       p.setAttribute("d", d);
+      halos[k].setAttribute("d", d);
     });
     lengths = paths.map((p) => p.getTotalLength());
     paths.forEach((p, i) => p.setAttribute("stroke-dasharray", lengths[i]));
+    halos.forEach((p, i) => p.setAttribute("stroke-dasharray", lengths[i]));
     // Node y positions (center of each stop's node)
     stops.forEach((st) => {
       const node = st.querySelector(".stop__node");
@@ -64,10 +73,20 @@ export function createJourneyMap(section) {
   function render() {
     const p = progress;
     paths.forEach((path, i) => path.setAttribute("stroke-dashoffset", lengths[i] * (1 - p)));
+    halos.forEach((path, i) => path.setAttribute("stroke-dashoffset", lengths[i] * (1 - p)));
     const y = p * H;
     marker.setAttribute("transform", `translate(${axis} ${y})`);
     marker.style.display = reducedMotion() || p <= 0 || p >= 1 ? "none" : "";
-    stops.forEach((st) => st.classList.toggle("is-reached", y + 2 >= Number(st.dataset.y)));
+    let current = null;
+    stops.forEach((st) => {
+      const reached = y + 2 >= Number(st.dataset.y);
+      st.classList.toggle("is-reached", reached);
+      if (reached) current = st;
+    });
+    // The marker takes on the color of the module it has reached
+    const color = current ? getComputedStyle(current).getPropertyValue("--accent-bright").trim() || "var(--night-ink)" : "var(--night-ink)";
+    markerGlow.setAttribute("fill", color);
+    markerCore.setAttribute("fill", color);
   }
 
   function bind() {

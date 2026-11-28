@@ -172,6 +172,7 @@ class Game {
         btn.setAttribute("aria-pressed", "true");
         if (st.setsRole) this.role = o.id;
         this.addLean(o.lean, st.weight ?? 1);
+        popLean(btn, o.lean, st.weight ?? 1);
         this.log.push({ step: st.title, choice: o.label });
         const fb = (this.role && o.feedbackByRole && o.feedbackByRole[this.role]) || o.feedback;
         const reactions = (o.reactions || []).filter((r) => !isMissing(r.text));
@@ -371,6 +372,7 @@ class Game {
       )
     );
     this.show(screen, heading);
+    burst(this.mount.querySelector(".game"));
     this.say(`Game complete. ${heading.textContent}. ${CONFIG.SECTORS.map((k) => `${LABEL[k]} ${Math.round(share[k] * 100)} percent`).join(", ")}. Saved for your helix profile.`);
   }
 }
@@ -440,4 +442,33 @@ function caseCard(g) {
   const body = isMissing(c.text) ? placeholder(c.owner || g.owner, `case card text: ${c.title || "case"}`) : [c.text].flat().map((p) => h("p", {}, rich(p)));
   if (!body || (Array.isArray(body) && !body.length)) return null;
   return h("aside", { class: "callout game__case" }, h("h4", {}, c.title || "Case"), body, !isMissing(c.source) ? h("p", { class: "small" }, cite(c.source, c.page, c.owner || g.owner)) : null);
+}
+
+/* ---------------- Feedback flourishes (skipped with reduced motion) ---------------- */
+
+/** A small "+2 Academia" chip floats up from the chosen option, showing what the choice added. */
+function popLean(btn, lean = {}, weight = 1) {
+  if (reducedMotion() || !window.gsap) return;
+  const top = CONFIG.SECTORS.filter((k) => (Number(lean[k]) || 0) > 0).sort((a, b) => lean[b] - lean[a])[0];
+  if (!top) return;
+  const amount = Math.round((Number(lean[top]) || 0) * weight * 10) / 10;
+  const chip = h("span", { class: `lean-pop lean-pop--${top}`, "aria-hidden": "true" }, `+${amount} ${LABEL[top]}`);
+  btn.append(chip);
+  window.gsap.fromTo(chip, { y: 6, autoAlpha: 0 }, { y: -26, autoAlpha: 1, duration: 0.5, ease: "power2.out", onComplete: () => window.gsap.to(chip, { autoAlpha: 0, y: -40, delay: 0.7, duration: 0.4, onComplete: () => chip.remove() }) });
+}
+
+/** Outcome: a short burst of dots in the three sector colors. */
+function burst(host) {
+  if (!host || reducedMotion() || !window.gsap) return;
+  const colors = ["var(--academia)", "var(--industry-strand)", "var(--government)"];
+  const b = h("span", { class: "burst", "aria-hidden": "true" });
+  for (let i = 0; i < 24; i++) b.append(h("i", { style: { background: colors[i % 3] } }));
+  host.append(b);
+  const dots = b.querySelectorAll("i");
+  dots.forEach((d, i) => {
+    const a = (i / dots.length) * Math.PI * 2 + Math.random() * 0.3;
+    const r = 90 + Math.random() * 120;
+    window.gsap.fromTo(d, { x: 0, y: 0, scale: 1, autoAlpha: 1 }, { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.6, scale: 0.2, autoAlpha: 0, duration: 1 + Math.random() * 0.4, ease: "power3.out" });
+  });
+  setTimeout(() => b.remove(), 1600);
 }

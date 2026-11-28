@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Who Decides? A Journey Through STS 10</title>
   <meta name="description" content="Who decides how science and technology shape society? A scroll-through journey across STS 10 with four short games and a profile of the sector you lean on.">
-  <meta name="theme-color" content="#F7F4EE">
+  <meta name="theme-color" content="#0B1230">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Who Decides? A Journey Through STS 10">
   <meta property="og:description" content="Who decides how science and technology shape society? A scroll-through journey across STS 10 with four short games and a profile of the sector you lean on.">
@@ -28,15 +28,28 @@
   <header class="site-header" id="site-header"></header>
   <main id="main" class="page page--home" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__echo" id="hero-echo" aria-hidden="true"></canvas>
       <canvas class="hero__helix" id="hero-helix" aria-hidden="true"></canvas>
       <div class="hero__text">
-        <h1 class="hero__title" id="hero-title">Who Decides?</h1>
         <p class="hero__subtitle">A Journey Through STS 10</p>
-        <p class="hero__question" id="hero-question">Who decides how science and technology shape society, and where do we fit in?</p>
-        <p class="hero__desc" id="hero-desc"></p>
-        <div class="btn-row">
-          <a class="btn" href="journey.html">Begin the journey</a>
-          <button class="text-btn" id="skip-anim" type="button">Skip animation</button>
+        <h1 class="hero__title" id="hero-title"><span class="hero__line">Who</span> <span class="hero__line hero__line--2">Decides?</span></h1>
+        <div class="hero__lower">
+          <div class="hero__intro">
+            <p class="hero__question" id="hero-question">Who decides how science and technology shape society, and where do we fit in?</p>
+            <p class="hero__desc" id="hero-desc"></p>
+            <div class="btn-row">
+              <a class="btn btn--glow" href="journey.html">Begin the journey</a>
+              <button class="text-btn" id="skip-anim" type="button">Skip animation</button>
+            </div>
+          </div>
+          <figure class="figkey">
+            <figcaption>Fig. 1. The triple helix</figcaption>
+            <ul>
+              <li><i class="figkey__swatch figkey__swatch--academia"></i><span><b>Academia</b> universities and researchers</span></li>
+              <li><i class="figkey__swatch figkey__swatch--industry"></i><span><b>Industry</b> companies that build and sell</span></li>
+              <li><i class="figkey__swatch figkey__swatch--government"></i><span><b>Government</b> agencies that fund and set rules</span></li>
+            </ul>
+          </figure>
         </div>
       </div>
     </section>

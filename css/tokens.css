@@ -80,6 +80,24 @@
   --m4: #4433A0;   /* cosmos: deep indigo, 8.6:1 */
   --accent: var(--ink); /* set per page by data-module */
 
+  /* ---- Night sky: hero, journey and feature bands (text on night is 13:1+) ---- */
+  --night: #0B1230;
+  --night-2: #141E48;
+  --night-3: #1E2A5E;
+  --night-ink: #F1EBDF;        /* 14.9:1 on --night */
+  --night-soft: #B3BBD2;       /* 9.2:1 on --night */
+  --night-line: #2A3768;
+  /* Bright sector colors for use on night backgrounds (glowing strands, labels) */
+  --academia-glow: #8CB9FF;
+  --industry-glow: #F6C35E;
+  --government-glow: #52DCC1;
+  /* Bright module accents for use on night backgrounds */
+  --m1-bright: #FF8C9C;
+  --m2-bright: #F78FD6;
+  --m3-bright: #CDE07A;
+  --m4-bright: #B6ABFF;
+  --accent-bright: var(--night-ink);
+
   /* ---- Placeholder system ---- */
   --ph-bg: #FFF3C4;
   --ph-ink: #5C4400;
@@ -150,7 +168,7 @@
 }
 
 /* Module accent switch */
-[data-module="m1"] { --accent: var(--m1); }
-[data-module="m2"] { --accent: var(--m2); }
-[data-module="m3"] { --accent: var(--m3); }
-[data-module="m4"] { --accent: var(--m4); }
+[data-module="m1"] { --accent: var(--m1); --accent-bright: var(--m1-bright); }
+[data-module="m2"] { --accent: var(--m2); --accent-bright: var(--m2-bright); }
+[data-module="m3"] { --accent: var(--m3); --accent-bright: var(--m3-bright); }
+[data-module="m4"] { --accent: var(--m4); --accent-bright: var(--m4-bright); }
