@@ -148,6 +148,13 @@ class Game {
     enter(feedbackEl, { y: 8 });
     cont.hidden = false;
     if (announce) this.say(announce);
+    // On phones the feedback can land below the screen: bring it and Continue into view.
+    requestAnimationFrame(() => {
+      const r = cont.getBoundingClientRect();
+      if (r.bottom > window.innerHeight || r.top < 0) {
+        feedbackEl.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+      }
+    });
   }
 
   /* ---------------- Mechanic: choices ---------------- */
@@ -367,7 +374,8 @@ class Game {
         "div",
         { class: "btn-row" },
         replay,
-        h("a", { class: "btn", href: url("profile.html") }, "See your helix profile"),
+        nextRoom(this.moduleId),
+        h("a", { class: "btn btn--ghost", href: url("profile.html") }, "See your helix profile"),
         h("a", { class: "btn btn--ghost", href: url("journey.html") }, "Back to the map")
       )
     );
@@ -375,6 +383,15 @@ class Game {
     burst(this.mount.querySelector(".game"));
     this.say(`Game complete. ${heading.textContent}. ${CONFIG.SECTORS.map((k) => `${LABEL[k]} ${Math.round(share[k] * 100)} percent`).join(", ")}. Saved for your helix profile.`);
   }
+}
+
+/** "Next module" link for the result screen (Module 4 leads to the Integration Lab). */
+function nextRoom(moduleId) {
+  const n = Number(String(moduleId || "").replace(/\D/g, "")) || 0;
+  if (!n) return null;
+  return n < 4
+    ? h("a", { class: "btn btn--accent", href: url(`module-${n + 1}.html`) }, `Next: Module ${n + 1}`)
+    : h("a", { class: "btn btn--accent", href: url("integration.html") }, "Next: the Integration Lab");
 }
 
 /* ---------------- Small visual pieces ---------------- */

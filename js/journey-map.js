@@ -42,13 +42,20 @@ export function createJourneyMap(section) {
   function layout() {
     const rect = section.getBoundingClientRect();
     const desktop = window.matchMedia("(min-width: 48rem)").matches;
-    H = rect.height;
+    // Node y positions (center of each stop's node). The thread ends at the last node,
+    // so it never runs through the final stop's title and text.
+    stops.forEach((st) => {
+      const node = st.querySelector(".stop__node");
+      const r = node.getBoundingClientRect();
+      st.dataset.y = r.top + r.height / 2 - rect.top;
+    });
+    H = stops.length ? Number(stops[stops.length - 1].dataset.y) : rect.height;
     axis = desktop ? rect.width / 2 : 22;
     const amp = desktop ? 26 : 14;
     const period = desktop ? 300 : 220;
-    svg.setAttribute("viewBox", `0 0 ${rect.width} ${H}`);
+    svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
     svg.setAttribute("width", rect.width);
-    svg.setAttribute("height", H);
+    svg.setAttribute("height", rect.height);
     paths.forEach((p, k) => {
       let d = "";
       for (let y = 0; y <= H; y += 6) {
@@ -61,12 +68,6 @@ export function createJourneyMap(section) {
     lengths = paths.map((p) => p.getTotalLength());
     paths.forEach((p, i) => p.setAttribute("stroke-dasharray", lengths[i]));
     halos.forEach((p, i) => p.setAttribute("stroke-dasharray", lengths[i]));
-    // Node y positions (center of each stop's node)
-    stops.forEach((st) => {
-      const node = st.querySelector(".stop__node");
-      const r = node.getBoundingClientRect();
-      st.dataset.y = r.top + r.height / 2 - rect.top;
-    });
     render();
   }
 
@@ -100,7 +101,8 @@ export function createJourneyMap(section) {
     trigger = window.ScrollTrigger.create({
       trigger: section,
       start: "top 55%",
-      end: "bottom 55%",
+      end: () => `top+=${Math.max(1, H)} 55%`,
+      invalidateOnRefresh: true,
       scrub: 0.4,
       onUpdate: (self) => {
         progress = self.progress;

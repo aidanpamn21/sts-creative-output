@@ -7,13 +7,6 @@
 .page-head h1 { margin-bottom: var(--s-4); }
 .page-head .lead { color: var(--ink-soft); }
 
-/* ---------- Helix spine (desktop): fixed, left edge ---------- */
-.spine {
-  position: fixed; top: var(--header-h); bottom: 0; left: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
-  width: 28px; pointer-events: none; z-index: 1; display: none;
-}
-.spine svg { width: 100%; height: 100%; overflow: visible; }
-@media (min-width: 64rem) { .spine { display: block; } }
 
 /* ---------- Home: night-sky hero ---------- */
 .page--home { padding-left: var(--gutter); }
@@ -39,7 +32,7 @@
 .hero__text { position: relative; z-index: 1; width: 100%; display: grid; gap: var(--s-4); }
 .hero__subtitle {
   font-family: var(--font-mono); font-size: var(--fs-small); color: var(--government-glow);
-  margin: 0; letter-spacing: 0.02em;
+  margin: 0 0 var(--s-4); letter-spacing: 0.02em;
 }
 .hero__title {
   font-size: clamp(4.25rem, 14vw, 12rem); font-weight: 400; line-height: 0.84; letter-spacing: -0.045em;
@@ -56,7 +49,6 @@
 .hero__question {
   font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.18;
   max-width: 24ch; margin-bottom: var(--s-4); color: var(--night-ink);
-  text-shadow: 0 0 14px var(--night), 0 0 28px var(--night);
 }
 .hero__intro { position: relative; }
 .hero__intro::before { content: ""; position: absolute; z-index: -1; inset: -2rem -3rem -2rem -50vw; background: radial-gradient(ellipse 60% 70% at 40% 55%, rgba(11, 18, 48, 0.85), transparent 75%); pointer-events: none; }
@@ -376,7 +368,6 @@
 }
 .room-bridge__next:hover .room-bridge__dest, .room-bridge__next:focus-visible .room-bridge__dest { background-size: 100% 3px; }
 .room-bridge__back { display: block; color: #fff; opacity: 0.85; }
-.room-bridge .ph { background: rgba(255, 255, 255, 0.92); }
 .room-bridge a:focus-visible { outline-color: #fff; }
 
 /* Motif motion (stops under reduced motion via base.css) */
@@ -451,3 +442,93 @@
 [data-page="home"] .site-footer, [data-page="journey"] .site-footer { background: transparent; border-top-color: var(--night-line); color: var(--night-soft); }
 [data-page="home"] .site-footer a { color: var(--night-soft); }
 [data-page="home"] .site-footer a:hover, [data-page="journey"] .site-footer a:hover { color: var(--night-ink); }
+
+
+/* ==========================================================================
+   Night frame, paper pages (option B) + polish (option A)
+   ========================================================================== */
+
+/* Paper sheet: reading content floats on the night sky */
+.sheet {
+  position: relative; background: var(--paper); color: var(--ink);
+  border-radius: 14px; padding: clamp(1.25rem, 4.5vw, 3.5rem);
+  margin: var(--s-6) 0 var(--s-7);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 40px 90px -45px rgba(0, 0, 0, 0.85);
+}
+.sheet > :first-child, .sheet > .room-section:first-child > h2 { margin-top: 0; }
+.room-sheet .room-section:first-child { padding-top: 0; }
+.room-sheet .room-section + .room-section { margin-top: var(--s-7); }
+@media (max-width: 47.99rem) {
+  .sheet { margin-inline: calc(-1 * var(--gutter) + 6px); border-radius: 10px; padding: var(--s-5) calc(var(--gutter) - 6px + 4px); }
+}
+.sheet .ph--block { max-width: var(--measure); }
+.ph--block { max-width: var(--measure); }
+
+/* One page-title style for every inner page (big, light serif on the night sky) */
+.page-head { padding: var(--s-8) 0 var(--s-4); max-width: none; }
+.page-head h1 {
+  font-size: clamp(3rem, 9vw, 7rem); font-weight: 400; letter-spacing: -0.04em; line-height: 0.92;
+  color: var(--night-ink); font-variation-settings: "opsz" 72; margin-bottom: var(--s-4); max-width: 16ch;
+}
+.page-head .lead { color: var(--night-soft); max-width: 46ch; }
+/* Profile: the page title becomes a small label, so "You leaned on ..." is the headline */
+[data-page="profile"] .page-head { padding: var(--s-6) 0 0; }
+[data-page="profile"] .page-head h1 { font-family: var(--font-mono); font-size: var(--fs-small); font-weight: 400; letter-spacing: 0.02em; color: var(--government-glow); margin: 0; }
+[data-page="profile"] .profile.band--night { margin-top: 0; padding-top: var(--s-4); }
+.profile-sheet .profile-section:first-child { margin-top: 0; }
+.profile-locked p { color: var(--ink); }
+
+/* Module pages end with the color "Next" block, so no empty strip before the footer */
+[data-page="module"] .page { padding-bottom: 0; }
+.room-bridge.band--accent { margin-bottom: 0; }
+.room-bridge__label { display: block; margin-bottom: var(--s-2); }
+
+/* Space between Rafa's box and the game band */
+.room-sheet + .room-game, .sheet + .band { margin-top: 0; }
+.rafa-slot { margin-bottom: 0; }
+
+/* Big numerals: quieter, so they never fight the text they sit behind */
+.stop__bignum { -webkit-text-stroke-color: color-mix(in srgb, var(--accent-bright) 22%, transparent); }
+.stop.is-reached .stop__bignum { -webkit-text-stroke-color: color-mix(in srgb, var(--accent-bright) 45%, transparent); }
+@media (max-width: 47.99rem) {
+  .room-num { font-size: 9rem; opacity: 0.35; bottom: auto; top: var(--s-6); }
+}
+
+/* "In this room": one row that scrolls sideways on phones */
+.room-jump { border-bottom: 0; padding-bottom: 0; }
+.room-jump a:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+.room-jump__label { color: var(--night-soft); }
+@media (max-width: 47.99rem) {
+  .room-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .room-jump ul { flex-wrap: nowrap; }
+  .room-jump a { white-space: nowrap; }
+  .room-jump__label { white-space: nowrap; }
+}
+
+/* Integration table uses the full sheet width */
+.threads, .threads__head { max-width: none; }
+
+/* About: more air between sections */
+.about-section + .about-section { margin-top: var(--s-7); }
+.contrib + p { margin-top: var(--s-5); }
+
+/* ---------- Review fixes, round 1 ---------- */
+/* "In this room" stays under the header while you scroll a room */
+.room-jump {
+  position: sticky; top: var(--header-h); z-index: 20; margin-inline: calc(-1 * var(--gutter)); padding: var(--s-3) var(--gutter);
+  background: color-mix(in srgb, var(--night) 88%, transparent); backdrop-filter: blur(6px);
+}
+/* Bridge: the next module's name under the big number */
+.room-bridge__name { display: block; font-family: var(--font-display); font-size: var(--fs-lead); opacity: 0.9; margin-top: var(--s-2); }
+/* Journey: tighter rhythm between stops, room above the first one */
+.journey { padding-top: var(--s-7); }
+.stop { margin-bottom: clamp(var(--s-7), 13vh, 9rem); }
+/* Module header numeral: quieter on tablets and phones so it never crosses the chips */
+@media (max-width: 63.99rem) {
+  .room-num { font-size: clamp(8rem, 22vw, 12rem); opacity: 0.3; }
+}
+/* Home: less empty space above the footer */
+[data-page="home"] .how { padding-bottom: var(--s-7); }
+[data-page="home"] .page { padding-bottom: var(--s-6); }
+/* Integration: a row with no modules linked yet */
+.thread__empty { margin: 0; font-size: var(--fs-small); color: var(--ink-soft); font-style: italic; align-self: center; }

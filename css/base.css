@@ -15,7 +15,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--night);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--fs-body);
@@ -54,7 +54,7 @@ small, .small { font-size: var(--fs-small); }
 .muted { color: var(--ink-soft); }
 .label { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.01em; }
 
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a { color: var(--link, var(--accent)); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 
 ul, ol { padding-left: 1.25em; margin: 0 0 var(--s-4); }
@@ -72,6 +72,9 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: var(--s-7) 0; }
   border-radius: var(--radius-s); text-decoration: none;
 }
 .skip-link:focus { top: var(--s-2); }
+
+/* The hidden attribute must always hide, even on elements styled with display (e.g. .btn). */
+[hidden] { display: none !important; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;

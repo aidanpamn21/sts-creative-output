@@ -8,7 +8,6 @@ import { h, $ } from "../dom.js";
 import { tryJSON, field, isMissing, placeholder } from "../content-loader.js";
 import { progress } from "../progress.js";
 import { createJourneyMap } from "../journey-map.js";
-import { createStarfield } from "../starfield.js";
 import { reducedMotion, hasGSAP } from "../motion.js";
 
 function statusOf(m) {
@@ -85,7 +84,6 @@ export default async function journey() {
 
   const section = h("section", { class: "journey", "aria-label": "Journey map" }, list);
   $("#page-root").replaceChildren(section);
-  createStarfield($("#main"), { fixed: true });
   createJourneyMap(section);
 
   // Parallax: the giant module numbers drift at a different speed from the cards

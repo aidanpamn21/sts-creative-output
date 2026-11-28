@@ -40,6 +40,11 @@
       "href": "integration.html"
     },
     {
+      "id": "profile",
+      "label": "Profile",
+      "href": "profile.html"
+    },
+    {
       "id": "reflections",
       "label": "Reflections",
       "href": "reflections.html"

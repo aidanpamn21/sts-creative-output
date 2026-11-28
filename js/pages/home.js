@@ -6,7 +6,7 @@
  */
 import { h, $ } from "../dom.js";
 import { createHelix } from "../helix-canvas.js";
-import { createStarfield, pointerParallax } from "../starfield.js";
+import { pointerParallax } from "../starfield.js";
 import { revealHeadline, reveal, skipAnimations, reducedMotion, hasGSAP } from "../motion.js";
 
 async function revealTitle(el) {
@@ -42,8 +42,6 @@ export default async function home({ site }) {
 
   const hero = $(".hero");
   const phone = window.innerWidth < 640;
-  // One sky behind the whole home page, so the space theme continues below the hero
-  createStarfield($("#main"), { fixed: true, pointer: true });
   const echo = createHelix($("#hero-echo"), {
     palette: "night", res: 0.3, alpha: 0.55, simple: true, turns: phone ? 1.1 : 1.7, amplitude: 0.42,
     lineWidth: 10, nodes: false, speed: -(2 * Math.PI) / 70, tilt: 0.6,

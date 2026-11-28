@@ -163,11 +163,41 @@
     --fs-lead: 1.5rem;
     --fs-body: 1.1875rem;
     --gutter: 32px;
-    --spine-w: 56px;
   }
 }
 
 /* Module accent switch */
+/* ==========================================================================
+   Night frame, paper pages
+   The whole site sits on the night sky. Every color token is switched to its
+   night value on <body>; paper panels (.sheet) and the game panel switch them
+   back to day values, so long reading stays dark text on light paper.
+   ========================================================================== */
+:root {
+  --day-paper: #F7F4EE; --day-paper-raised: #FFFDF8; --day-paper-sunk: #EFEBE2;
+  --day-ink: #14213D; --day-ink-soft: #4A5570; --day-rule: #D9D3C7; --day-rule-strong: #B9B1A2;
+  --day-academia: #1E56A0; --day-industry: #9A5B00; --day-government: #0E7C6B;
+}
+body {
+  --paper: var(--night); --paper-raised: var(--night-2); --paper-sunk: var(--night-3);
+  --ink: var(--night-ink); --ink-soft: var(--night-soft); --rule: var(--night-line); --rule-strong: #3A4777;
+  --academia: var(--academia-glow); --industry: var(--industry-glow); --government: var(--government-glow);
+  --focus: 3px solid var(--academia-glow);
+  --link: var(--accent-bright);
+  --ph-bg: rgba(255, 227, 163, 0.1); --ph-ink: #FFE3A3; --ph-line: rgba(255, 227, 163, 0.5);
+  --draft-bg: rgba(140, 185, 255, 0.1); --draft-ink: #C4D9FF; --draft-line: rgba(140, 185, 255, 0.5);
+}
+.sheet, .game {
+  --paper: var(--day-paper); --paper-raised: var(--day-paper-raised); --paper-sunk: var(--day-paper-sunk);
+  --ink: var(--day-ink); --ink-soft: var(--day-ink-soft); --rule: var(--day-rule); --rule-strong: var(--day-rule-strong);
+  --academia: var(--day-academia); --industry: var(--day-industry); --government: var(--day-government);
+  --focus: 3px solid var(--day-academia);
+  --link: var(--accent);
+  --ph-bg: #FFF3C4; --ph-ink: #5C4400; --ph-line: #C9A227;
+  --draft-bg: #EAF1FB; --draft-ink: #1B3F73; --draft-line: #7EA3D6;
+  color: var(--ink);
+}
+
 [data-module="m1"] { --accent: var(--m1); --accent-bright: var(--m1-bright); }
 [data-module="m2"] { --accent: var(--m2); --accent-bright: var(--m2-bright); }
 [data-module="m3"] { --accent: var(--m3); --accent-bright: var(--m3-bright); }

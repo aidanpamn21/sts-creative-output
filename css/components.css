@@ -112,8 +112,8 @@ a.btn--accent, a.btn--accent:hover { color: #fff; }
   line-height: 1.4;
 }
 .ph--block { display: flex; padding: var(--s-3) var(--s-4); margin: var(--s-2) 0 var(--s-4); }
-.ph--draft { background: #EAF1FB; color: #1B3F73; border-color: #7EA3D6; }
-.is-draft-content { outline: 1px dashed #7EA3D6; outline-offset: 6px; }
+.ph--draft { background: var(--draft-bg); color: var(--draft-ink); border-color: var(--draft-line); }
+.is-draft-content { outline: 1px dashed var(--draft-line); outline-offset: 0; padding: var(--s-3); border-radius: var(--radius-s); }
 
 /* ---------- Margin notes and citations ---------- */
 .note {
@@ -235,7 +235,7 @@ figcaption { font-size: var(--fs-small); color: var(--ink-soft); margin-top: var
 
 /* Page-transition wipe for browsers without native view transitions */
 .wipe {
-  position: fixed; inset: 0; z-index: 200; background: var(--ink);
+  position: fixed; inset: 0; z-index: 200; background: var(--night);
   transform: scaleY(0); transform-origin: bottom; pointer-events: none;
 }
 
@@ -267,7 +267,7 @@ figcaption { font-size: var(--fs-small); color: var(--ink-soft); margin-top: var
 .game__feedback p:last-child, .game__feedback ul:last-child { margin-bottom: 0; }
 .game__next { margin-top: var(--s-5); }
 .reactions ul { list-style: none; padding: 0; margin: var(--s-2) 0 0; }
-.reactions li { font-size: var(--fs-small); padding: var(--s-2) 0; border-top: 1px solid var(--rule); margin: 0; }
+.reactions li { font-size: var(--fs-small); padding: var(--s-2) 0; border-top: 1px solid var(--rule); margin: 0; max-width: none; }
 
 /* Choice options */
 .options { display: grid; gap: var(--s-3); }
@@ -280,7 +280,8 @@ figcaption { font-size: var(--fs-small); color: var(--ink-soft); margin-top: var
 .option__label { font-weight: 600; }
 .option__detail { font-size: var(--fs-small); color: var(--ink-soft); }
 .option.is-chosen { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--paper)); box-shadow: inset 4px 0 0 var(--accent); }
-.option[disabled] { opacity: 0.5; cursor: default; }
+.option[disabled] { opacity: 1; cursor: default; color: var(--ink-soft); background: var(--paper-sunk); border-style: dashed; }
+.option[disabled] .option__label { font-weight: 500; }
 
 /* Sliders */
 .sliders { display: grid; gap: var(--s-4); }
@@ -439,3 +440,18 @@ a.btn--glow:hover { color: var(--night); box-shadow: 0 0 0 4px rgba(246, 195, 94
 }
 
 .nav-toggle { font-family: var(--font-display); font-size: 1.0625rem; padding: var(--s-1) var(--s-4); }
+
+/* Badges: "done" is neutral; the profile colors each by its sector */
+.badge--done { color: var(--ink); }
+.badge--academia { color: var(--academia); }
+.badge--industry { color: var(--industry); }
+.badge--government { color: var(--government); }
+.badge--balanced { color: var(--ink); }
+/* Phones: the game counter keeps a short label */
+@media (max-width: 26rem) {
+  .progress-meter__text { display: inline; font-size: 0.75rem; }
+  .progress-meter__pips { display: none; }
+}
+.site-title svg { flex: none; }
+/* Small laptops: with seven menu items, the game counter shows just its bars */
+@media (min-width: 64rem) and (max-width: 79.99rem) { .progress-meter__text { display: none; } }

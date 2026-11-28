@@ -5,25 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found | Who Decides? A Journey Through STS 10</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B1230">
   <!-- Self-contained on purpose: this page can be served from any address, so it cannot rely on relative CSS paths. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
   <style>
-    :root { --paper: #F7F4EE; --ink: #14213D; --ink-soft: #4A5570; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--paper); color: var(--ink);
-      font: 18px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; padding: 16px; box-sizing: border-box; }
-    main { max-width: 34rem; }
-    h1 { font: 400 2.5rem/1.1 Georgia, "Iowan Old Style", serif; margin: 0 0 1rem; }
-    p { color: var(--ink-soft); margin: 0 0 1.5rem; }
-    a { display: inline-block; padding: 0.6rem 1.4rem; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; }
-    a:focus-visible { outline: 3px solid #1E56A0; outline-offset: 3px; }
-    svg { width: 64px; height: 64px; margin-bottom: 1.5rem; }
+    /* Matches the site's night sky. Fonts come from Google Fonts because this page can be shown at any address. */
+    :root { --night: #0B1230; --ink: #F1EBDF; --soft: #B3BBD2; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; box-sizing: border-box; color: var(--ink);
+      background: radial-gradient(ellipse 70% 60% at 30% 20%, rgba(140,185,255,.16), transparent 65%), radial-gradient(1.2px 1.2px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 60%, #fff, transparent), radial-gradient(1.4px 1.4px at 85% 20%, #FFE3A3, transparent), radial-gradient(1px 1px at 40% 80%, #fff, transparent), var(--night);
+      font: 18px/1.55 "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+    }
+    main { max-width: 36rem; }
+    h1 { font: 400 clamp(2.75rem, 9vw, 4.5rem)/0.95 "Newsreader", Georgia, serif; letter-spacing: -0.03em; margin: 0 0 1rem; }
+    p { color: var(--soft); margin: 0 0 1.75rem; }
+    a { display: inline-block; padding: 0.65rem 1.5rem; border-radius: 999px; background: var(--ink); color: var(--night); text-decoration: none; font-weight: 700; box-shadow: 0 0 30px -6px rgba(140,185,255,.55); }
+    a + a { margin-left: 0.75rem; }
+    a.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); box-shadow: none; }
+    a:focus-visible { outline: 3px solid #8CB9FF; outline-offset: 3px; }
+    svg { width: 72px; height: 72px; margin-bottom: 1.5rem; filter: drop-shadow(0 0 8px rgba(140,185,255,.5)); }
   </style>
 </head>
 <body>
   <main>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 12c3-7 6-7 10 0s7 7 10 0" stroke="#1E56A0"/><path d="M2 17c3-1 6-8 10-8s7 7 10 3" stroke="#B87A10"/><path d="M2 7c3 1 6 9 10 9s7-9 10-6" stroke="#0E7C6B"/></g></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 12c3-7 6-7 10 0s7 7 10 0" stroke="#8CB9FF"/><path d="M2 17c3-1 6-8 10-8s7 7 10 3" stroke="#F6C35E"/><path d="M2 7c3 1 6 9 10 9s7-9 10-6" stroke="#52DCC1"/></g></svg>
     <h1>This page does not exist</h1>
     <p>The link may be old, or the address may have a typo. The journey starts from the home page.</p>
     <a href="./" id="home-link">Go to the home page</a>
+    <a href="./journey.html" id="journey-link" class="ghost">Open the journey map</a>
   </main>
   <script>
     // Point the button at the site root even when this page is shown at a deeper address
@@ -32,6 +43,7 @@
       var parts = location.pathname.split("/").filter(Boolean);
       if (location.hostname.endsWith("github.io") && parts.length) {
         document.getElementById("home-link").href = "/" + parts[0] + "/";
+        document.getElementById("journey-link").href = "/" + parts[0] + "/journey.html";
       }
     })();
   </script>

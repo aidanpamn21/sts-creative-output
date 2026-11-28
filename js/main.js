@@ -9,7 +9,7 @@ import { tryJSON, url, warn, getSources } from "./content-loader.js";
 import { progress } from "./progress.js";
 import { initMotion } from "./motion.js";
 import { initTransitions } from "./router-transitions.js";
-import { createSpine } from "./helix-canvas.js";
+import { createStarfield } from "./starfield.js";
 
 const FALLBACK_SITE = {
   title: "Who Decides?",
@@ -88,7 +88,8 @@ function renderHeader(site, pageNavId) {
     pips.forEach((p, i) => p.classList.toggle("is-done", done[i]));
     const n = done.filter(Boolean).length;
     meterText.textContent = `${n} of 4 games`;
-    meter.setAttribute("aria-label", `Games played: ${n} of 4. Open the journey map.`);
+    meter.href = url(n ? "profile.html" : "journey.html");
+    meter.setAttribute("aria-label", `Games played: ${n} of 4. ${n ? "Open your helix profile." : "Open the journey map."}`);
   };
   updateMeter();
   window.addEventListener("progress:change", updateMeter);
@@ -129,7 +130,9 @@ async function boot() {
   renderHeader(site, document.body.dataset.nav || page);
   renderFooter(site);
   initTransitions();
-  if (!["home", "journey"].includes(page)) createSpine();
+  // One night sky behind every page (mouse parallax on the home page only)
+  const main = document.getElementById("main");
+  if (main && page !== "404") createStarfield(main, { fixed: true, pointer: page === "home" });
   await getSources();
 
   try {

@@ -22,6 +22,12 @@ function section(id, title, ...content) {
   return h("section", { class: "room-section", id, "aria-labelledby": `${id}-h` }, h("h2", { id: `${id}-h` }, title), kids);
 }
 
+/** Paper sheet that holds reading sections over the night sky. Null if empty. */
+function sheet(...sections) {
+  const kids = sections.filter(Boolean);
+  return kids.length ? h("div", { class: "sheet room-sheet" }, kids) : null;
+}
+
 /** Text column with an optional margin note beside it. */
 function annot(main, note) {
   const m = [main].flat().filter(Boolean);
@@ -158,14 +164,19 @@ function game(mod) {
   );
 }
 
-function bridge(mod) {
+function bridge(mod, nextMod) {
   const n = mod.number;
-  const next = n < 4 ? { href: `module-${n + 1}.html`, label: `Next: Module ${n + 1}` } : { href: "integration.html", label: "Next: the Integration Lab" };
+  const next = n < 4
+    ? { href: `module-${n + 1}.html`, label: `Next: Module ${n + 1}`, name: nextMod?.title }
+    : { href: "integration.html", label: "Next: the Integration Lab", name: "Threads across all four modules" };
   return h(
     "nav",
     { class: "room-bridge band band--accent", "aria-label": "Next room" },
     h("p", { class: "room-bridge__text" }, field(mod.bridge, mod.owner, "one sentence linking this module to the next")),
-    h("a", { class: "room-bridge__next", href: next.href }, h("span", { class: "room-bridge__label" }, next.label.split(": ")[0]), h("span", { class: "room-bridge__dest" }, next.label.split(": ")[1])),
+    h("a", { class: "room-bridge__next", href: next.href },
+      h("span", { class: "room-bridge__label" }, next.label.split(": ")[0]),
+      h("span", { class: "room-bridge__dest" }, next.label.split(": ")[1]),
+      !isMissing(next.name) ? h("span", { class: "room-bridge__name" }, next.name) : null),
     h("a", { class: "room-bridge__back", href: "journey.html" }, "Back to the map")
   );
 }
@@ -179,6 +190,7 @@ export default async function modulePage() {
     return;
   }
   document.title = `Module ${mod.number}: ${mod.title} | Who Decides? A Journey Through STS 10`;
+  const nextMod = mod.number < 4 ? await tryJSON(`content/modules/m${mod.number + 1}.json`, null) : null;
   progress.markVisited(id);
 
   const article = h(
@@ -186,14 +198,11 @@ export default async function modulePage() {
     { class: "room", "aria-labelledby": "room-title" },
     header(mod),
     CONFIG.SHOW_PLACEHOLDERS && !isMissing(mod.titleNote) ? h("p", { class: "ph ph--draft", role: "note" }, `Title: ${mod.titleNote}`) : null,
-    why(mod),
-    concepts(mod),
-    example(mod),
-    blocks(mod),
+    sheet(why(mod), concepts(mod), example(mod), blocks(mod)),
     lens(mod),
-    work(mod),
+    sheet(work(mod)),
     game(mod),
-    bridge(mod)
+    bridge(mod, nextMod)
   );
   root.replaceChildren(article);
 

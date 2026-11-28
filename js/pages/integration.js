@@ -16,7 +16,9 @@ function threadRow(t, mods, idx) {
   const first = linked.indexOf(true), last = linked.lastIndexOf(true);
   const detailId = `thread-${t.id || idx}`;
   const toggle = h("button", { class: "thread__toggle", type: "button", "aria-expanded": "false", "aria-controls": detailId }, t.title || "Untitled thread");
-  const cells = h(
+  const cells = !linked.some(Boolean)
+    ? h("p", { class: "thread__empty" }, "Modules not linked yet")
+    : h(
     "div",
     { class: "thread__cells", "aria-hidden": "true" },
     first >= 0 && last > first ? h("span", { class: "thread__line", style: { left: `${((first + 0.5) / 4) * 100}%`, width: `${((last - first) / 4) * 100}%` } }) : null,

@@ -44,7 +44,7 @@ async function render(site) {
   const state = progress.get();
   const games = Object.entries(state.games);
   if (!games.length) {
-    root.replaceChildren(locked());
+    root.replaceChildren(h("div", { class: "sheet" }, locked()));
     return;
   }
 
@@ -94,7 +94,7 @@ async function render(site) {
         "li",
         { "data-module": m },
         h("a", { href: url(`module-${i + 1}.html#game`) }, `Module ${mod?.number || i + 1}: ${gTitle}`),
-        h("span", { class: `badge ${g ? "badge--done" : ""}` }, g ? (g.dominant === "balanced" ? "Balanced" : LABEL[g.dominant]) : "Not played yet")
+        h("span", { class: `badge ${g ? `badge--done badge--${g.dominant}` : ""}` }, g ? (g.dominant === "balanced" ? "Balanced" : LABEL[g.dominant]) : "Not played yet")
       );
     })
   );
@@ -130,6 +130,7 @@ async function render(site) {
       bars,
       h("p", { class: "small muted" }, "These shares come from a simplified learning model in the games. They describe your choices here, not you as a person.")
     ),
+    h("div", { class: "sheet profile-sheet" },
     h("section", { class: "profile-section", "aria-labelledby": "why-h" },
       h("h2", { id: "why-h" }, "Why the three need each other"),
       draftText(site.profile?.whyAllThree, "the team", "why the three sectors need each other")),
@@ -142,7 +143,7 @@ async function render(site) {
       ctaList,
       need ? placeholder("the team", `${need} concrete action${need > 1 ? "s" : ""} a student can take (content/calltoaction.json)`, { block: true }) : null
     ),
-    h("div", { class: "btn-row profile__end" }, h("a", { class: "btn", href: url("journey.html") }, "Replay the journey"), clear)
+    h("div", { class: "btn-row profile__end" }, h("a", { class: "btn", href: url("journey.html") }, "Replay the journey"), clear))
   );
 
   // The helix, reshaped by the visitor's lean (thicker strand = more trust in that sector)
