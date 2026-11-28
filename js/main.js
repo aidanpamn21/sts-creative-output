@@ -9,6 +9,7 @@ import { tryJSON, url, warn, getSources } from "./content-loader.js";
 import { progress } from "./progress.js";
 import { initMotion } from "./motion.js";
 import { initTransitions } from "./router-transitions.js";
+import { createSpine } from "./helix-canvas.js";
 
 const FALLBACK_SITE = {
   title: "Who Decides?",
@@ -128,6 +129,7 @@ async function boot() {
   renderHeader(site, document.body.dataset.nav || page);
   renderFooter(site);
   initTransitions();
+  if (!["home", "journey"].includes(page)) createSpine();
   await getSources();
 
   try {

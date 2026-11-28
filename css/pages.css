@@ -17,15 +17,18 @@
 
 /* ---------- Home: hero ---------- */
 .page--home { padding-left: var(--gutter); }
+/* Hero: text on top, the helix as a full-bleed band underneath it.
+   The band leads the eye down into the journey, where the helix turns vertical. */
 .hero {
   position: relative; min-height: calc(100svh - var(--header-h));
-  display: grid; align-items: center; padding: var(--s-7) 0 var(--s-8);
+  display: grid; grid-template-rows: 1fr auto; padding: var(--s-7) 0 var(--s-6);
 }
 .hero__helix {
-  position: absolute; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter));
-  bottom: 4%; height: 42%; width: calc(100% + 2 * var(--gutter)); z-index: 0;
+  width: 100vw; max-width: none; margin-left: calc(50% - 50vw);
+  height: clamp(150px, 26vh, 260px); margin-top: var(--s-6);
 }
-.hero__text { position: relative; z-index: 1; max-width: 46rem; align-self: start; padding-top: 6vh; }
+.hero__text { max-width: 46rem; align-self: center; grid-row: 1; }
+.hero__helix { grid-row: 2; }
 .hero__title {
   font-size: calc(var(--fs-hero) * 1.5); font-weight: 400; line-height: 0.95; letter-spacing: -0.025em;
   margin: 0 0 var(--s-2); font-variation-settings: "opsz" 72;
@@ -38,8 +41,9 @@
 .hero__desc { color: var(--ink-soft); max-width: 52ch; margin-bottom: var(--s-6); }
 @media (max-width: 40rem) {
   .hero__title { font-size: var(--fs-hero); }
-  .hero__helix { height: 30%; bottom: 2%; }
+  .hero { padding-top: var(--s-6); }
 }
+.motion-skipped .hero__text * { opacity: 1 !important; visibility: visible !important; transform: none !important; }
 
 /* How this works: a real sequence, so it is numbered */
 .how { padding: var(--s-8) 0 var(--s-6); border-top: 1px solid var(--rule); }
@@ -58,3 +62,49 @@
 .team-strip h2 { font-size: var(--fs-body); font-family: var(--font-body); font-weight: 400; color: var(--ink-soft); margin: 0; }
 .team-strip__list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
 .team-strip__list li { font-family: var(--font-display); font-size: var(--fs-lead); margin: 0; }
+
+/* ---------- Journey hub ---------- */
+.page--journey { padding-left: var(--gutter); }
+.page--journey .page-head { padding-bottom: var(--s-4); }
+.journey { position: relative; padding: var(--s-6) 0 var(--s-6); }
+.journey__thread { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 0; }
+.journey__marker { transition: none; }
+.journey__stops { list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; }
+
+.stop { position: relative; margin: 0 0 clamp(var(--s-8), 22vh, 14rem); padding-left: 56px; max-width: none; }
+.stop:last-child { margin-bottom: 0; }
+.stop__node {
+  position: absolute; left: calc(22px - 10px); top: 0.35rem; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--rule-strong);
+  transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base), transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base);
+}
+.stop.is-reached .stop__node {
+  background: var(--accent); border-color: var(--accent); transform: scale(1.15);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.stop--final { --accent: var(--ink); }
+.stop__card { max-width: 30rem; }
+.stop__num { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--accent); margin-bottom: var(--s-2); }
+.stop__title { font-size: var(--fs-h2); margin: 0 0 var(--s-3); }
+.stop__title a { color: var(--ink); text-decoration: none; }
+.stop__title a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; }
+.stop__theme { margin-bottom: var(--s-3); }
+.stop__topics { font-size: var(--fs-small); color: var(--ink-soft); margin-bottom: var(--s-4); }
+.stop__lock { font-size: var(--fs-small); color: var(--ink-soft); border-left: 2px solid var(--rule-strong); padding-left: var(--s-3); }
+.stop__foot { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; }
+
+@media (min-width: 48rem) {
+  .stop { width: 50%; padding-left: 0; padding-right: 64px; }
+  .stop .stop__card { margin-left: auto; }
+  .stop .stop__node { left: auto; right: -10px; }
+  .stop:nth-child(even) { margin-left: 50%; padding-right: 0; padding-left: 64px; }
+  .stop:nth-child(even) .stop__card { margin-left: 0; }
+  .stop:nth-child(even) .stop__node { right: auto; left: -10px; }
+  .stop--final, .stop--final:nth-child(odd), .stop--final:nth-child(even) {
+    width: 100%; margin-left: 0; padding: 48px 0 0; text-align: center;
+  }
+  .stop--final .stop__node { left: calc(50% - 10px); right: auto; top: 0; }
+  .stop--final .stop__card { margin: 0 auto; max-width: 36rem; }
+  .stop--final .stop__foot { justify-content: center; }
+  .stop--final .stop__lock { border-left: 0; padding-left: 0; }
+}

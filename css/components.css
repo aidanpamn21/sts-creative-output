@@ -66,6 +66,7 @@
 
 /* ---------- Footer ---------- */
 .site-footer {
+  position: relative; z-index: 2; background: var(--paper);
   border-top: 1px solid var(--rule); padding: var(--s-6) 0;
   font-size: var(--fs-small); color: var(--ink-soft);
 }
