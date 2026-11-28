@@ -455,3 +455,55 @@ a.btn--glow:hover { color: var(--night); box-shadow: 0 0 0 4px rgba(246, 195, 94
 .site-title svg { flex: none; }
 /* Small laptops: with seven menu items, the game counter shows just its bars */
 @media (min-width: 64rem) and (max-width: 79.99rem) { .progress-meter__text { display: none; } }
+
+/* ==========================================================================
+   Review round 2 fixes (components)
+   ========================================================================== */
+/* Header on small phones: short counter, tighter gaps, so "Menu" always fits */
+.pm-short { display: none; }
+@media (max-width: 26rem) {
+  .site-header__inner { gap: var(--s-2); }
+  .site-title { font-size: 1.2rem; gap: 6px; min-width: 0; }
+  .progress-meter__text .pm-long { display: none; }
+  .progress-meter__text .pm-short { display: inline; }
+  .nav-toggle { padding: var(--s-1) var(--s-3); }
+}
+/* Phone and tablet menu: the current page is a highlighted row, not a tiny dot */
+@media (max-width: 63.99rem) {
+  .site-nav a { padding-left: var(--s-4); border-radius: var(--radius-m); }
+  .site-nav a[aria-current="page"] { background: var(--night-2); }
+  .site-nav a[aria-current="page"]::before {
+    left: var(--s-1); right: auto; top: 50%; bottom: auto; width: 3px; height: 1.1em; margin: -0.55em 0 0;
+    border-radius: 2px; box-shadow: none;
+  }
+}
+/* "Skip animation" also stops the gentle loops */
+.motion-skipped .starfield__layer--3, .motion-skipped .btn--glow { animation: none; }
+
+/* Game sliders: a filled track in the sector color and a large, thumb-friendly handle */
+.slider { -webkit-appearance: none; appearance: none; height: 36px; background: transparent; --p: 0%; --c: var(--ink); cursor: pointer; }
+.slider--academia { --c: var(--academia); }
+.slider--industry { --c: var(--industry-strand); }
+.slider--government { --c: var(--government); }
+.slider::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 5px; border: 1px solid var(--rule-strong);
+  background: linear-gradient(to right, var(--c) var(--p), var(--paper-sunk) var(--p));
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin-top: -10px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--c); box-shadow: 0 2px 6px rgba(20, 33, 61, 0.3);
+}
+.slider::-moz-range-track { height: 10px; border-radius: 5px; border: 1px solid var(--rule-strong); background: var(--paper-sunk); }
+.slider::-moz-range-progress { height: 10px; border-radius: 5px; background: var(--c); }
+.slider::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--c); box-shadow: 0 2px 6px rgba(20, 33, 61, 0.3); }
+.slider:focus-visible { outline: var(--focus); outline-offset: 4px; }
+.slider:disabled { cursor: default; opacity: 0.8; }
+
+/* Game result buttons: main action first; full width on phones */
+@media (max-width: 30rem) {
+  .game__outcome .btn-row > .btn { flex: 1 1 100%; }
+}
+
+/* Center the serif label inside the Menu/Close button */
+.nav-toggle { display: none; align-items: center; justify-content: center; min-height: 40px; line-height: 1; }
+@media (max-width: 63.99rem) { .nav-toggle { display: inline-flex; } }

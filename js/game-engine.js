@@ -79,8 +79,9 @@ class Game {
     this.stage.replaceChildren(screen);
     enter(screen, { y: 10 });
     if (focusEl) focusEl.focus({ preventScroll: true });
+    // Scroll back up if the top of the game is hidden (above the screen or under the pinned bars)
     const top = this.mount.getBoundingClientRect().top;
-    if (top < 0) this.mount.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+    if (top < pinnedOffset()) this.mount.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
   }
 
   /* ---------------- Intro ---------------- */
@@ -151,7 +152,7 @@ class Game {
     // On phones the feedback can land below the screen: bring it and Continue into view.
     requestAnimationFrame(() => {
       const r = cont.getBoundingClientRect();
-      if (r.bottom > window.innerHeight || r.top < 0) {
+      if (r.bottom > window.innerHeight || r.top < pinnedOffset()) {
         feedbackEl.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
       }
     });
@@ -220,6 +221,7 @@ class Game {
         v = Math.max(0, Math.floor(v / stepSize) * stepSize);
         input.value = v;
         values[k] = v;
+        input.style.setProperty("--p", `${(v / max) * 100}%`);
         out.textContent = v;
         input.setAttribute("aria-valuetext", `${v} points`);
         const rem = pool - CONFIG.SECTORS.reduce((a, x) => a + values[x], 0);
@@ -373,9 +375,9 @@ class Game {
       h(
         "div",
         { class: "btn-row" },
-        replay,
         nextRoom(this.moduleId),
         h("a", { class: "btn btn--ghost", href: url("profile.html") }, "See your helix profile"),
+        replay,
         h("a", { class: "btn btn--ghost", href: url("journey.html") }, "Back to the map")
       )
     );
@@ -391,7 +393,12 @@ function nextRoom(moduleId) {
   if (!n) return null;
   return n < 4
     ? h("a", { class: "btn btn--accent", href: url(`module-${n + 1}.html`) }, `Next: Module ${n + 1}`)
-    : h("a", { class: "btn btn--accent", href: url("integration.html") }, "Next: the Integration Lab");
+    : h("a", { class: "btn btn--accent", href: url("integration.html") }, "Next: Integration Lab");
+}
+
+/** Height of everything pinned at the top of the screen (set by main.js as scroll-padding). */
+function pinnedOffset() {
+  return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
 }
 
 /* ---------------- Small visual pieces ---------------- */

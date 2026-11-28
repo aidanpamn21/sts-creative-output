@@ -22,7 +22,7 @@
     h1 { font: 400 clamp(2.75rem, 9vw, 4.5rem)/0.95 "Newsreader", Georgia, serif; letter-spacing: -0.03em; margin: 0 0 1rem; }
     p { color: var(--soft); margin: 0 0 1.75rem; }
     a { display: inline-block; padding: 0.65rem 1.5rem; border-radius: 999px; background: var(--ink); color: var(--night); text-decoration: none; font-weight: 700; box-shadow: 0 0 30px -6px rgba(140,185,255,.55); }
-    a + a { margin-left: 0.75rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
     a.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); box-shadow: none; }
     a:focus-visible { outline: 3px solid #8CB9FF; outline-offset: 3px; }
     svg { width: 72px; height: 72px; margin-bottom: 1.5rem; filter: drop-shadow(0 0 8px rgba(140,185,255,.5)); }
@@ -33,8 +33,10 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke-width="2" stroke-linecap="round"><path d="M2 12c3-7 6-7 10 0s7 7 10 0" stroke="#8CB9FF"/><path d="M2 17c3-1 6-8 10-8s7 7 10 3" stroke="#F6C35E"/><path d="M2 7c3 1 6 9 10 9s7-9 10-6" stroke="#52DCC1"/></g></svg>
     <h1>This page does not exist</h1>
     <p>The link may be old, or the address may have a typo. The journey starts from the home page.</p>
-    <a href="./" id="home-link">Go to the home page</a>
-    <a href="./journey.html" id="journey-link" class="ghost">Open the journey map</a>
+    <div class="btns">
+      <a href="./" id="home-link">Go to the home page</a>
+      <a href="./journey.html" id="journey-link" class="ghost">Open the journey map</a>
+    </div>
   </main>
   <script>
     // Point the button at the site root even when this page is shown at a deeper address

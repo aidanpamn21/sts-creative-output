@@ -44,7 +44,10 @@ async function render(site) {
   const state = progress.get();
   const games = Object.entries(state.games);
   if (!games.length) {
-    root.replaceChildren(h("div", { class: "sheet" }, locked()));
+    root.replaceChildren(
+      h("h2", { class: "profile-locked__title" }, "Your profile is waiting"),
+      h("div", { class: "sheet sheet--text" }, locked())
+    );
     return;
   }
 
@@ -130,7 +133,7 @@ async function render(site) {
       bars,
       h("p", { class: "small muted" }, "These shares come from a simplified learning model in the games. They describe your choices here, not you as a person.")
     ),
-    h("div", { class: "sheet profile-sheet" },
+    h("div", { class: "sheet sheet--text profile-sheet" },
     h("section", { class: "profile-section", "aria-labelledby": "why-h" },
       h("h2", { id: "why-h" }, "Why the three need each other"),
       draftText(site.profile?.whyAllThree, "the team", "why the three sectors need each other")),

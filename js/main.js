@@ -62,21 +62,27 @@ function renderHeader(site, pageNavId) {
       )
     )
   );
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
+  const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Close" : "Menu";
     nav.classList.toggle("is-open", open);
-  });
+  };
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("is-open")) {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+      setOpen(false);
       toggle.focus();
     }
   });
+  // Tapping anywhere outside the open menu closes it
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+  });
 
   const pips = CONFIG.MODULES.map((m) => h("span", { class: "progress-meter__pip", "data-m": m }));
-  const meterText = h("span", { class: "progress-meter__text" });
+  const meterLong = h("span", { class: "pm-long" });
+  const meterShort = h("span", { class: "pm-short" });
+  const meterText = h("span", { class: "progress-meter__text" }, meterLong, meterShort);
   const meter = h(
     "a",
     { class: "progress-meter", href: url("journey.html"), "aria-live": "polite" },
@@ -87,7 +93,8 @@ function renderHeader(site, pageNavId) {
     const done = CONFIG.MODULES.map((m) => !!progress.gameFor(m));
     pips.forEach((p, i) => p.classList.toggle("is-done", done[i]));
     const n = done.filter(Boolean).length;
-    meterText.textContent = `${n} of 4 games`;
+    meterLong.textContent = `${n} of 4 games`;
+    meterShort.textContent = `${n}/4 games`;
     meter.href = url(n ? "profile.html" : "journey.html");
     meter.setAttribute("aria-label", `Games played: ${n} of 4. ${n ? "Open your helix profile." : "Open the journey map."}`);
   };
@@ -123,6 +130,17 @@ function renderFooter(site) {
   );
 }
 
+/**
+ * Jump links and scroll-into-view must land below everything pinned at the top
+ * (the header, plus the "In this room" bar on module pages).
+ */
+function updateScrollOffset() {
+  const header = document.querySelector(".site-header");
+  const bar = document.querySelector(".room-jump");
+  const offset = (header ? header.offsetHeight : 0) + (bar ? bar.offsetHeight : 0) + 16;
+  document.documentElement.style.scrollPaddingTop = `${offset}px`;
+}
+
 async function boot() {
   initMotion();
   const site = (await tryJSON("content/site.json", null)) || FALLBACK_SITE;
@@ -143,6 +161,8 @@ async function boot() {
     if (CONFIG.DEBUG) console.error(e);
   }
 
+  updateScrollOffset();
+  window.addEventListener("resize", updateScrollOffset);
   if (window.ScrollTrigger) window.ScrollTrigger.refresh();
   document.documentElement.classList.add("is-ready");
 

@@ -532,3 +532,83 @@
 [data-page="home"] .page { padding-bottom: var(--s-6); }
 /* Integration: a row with no modules linked yet */
 .thread__empty { margin: 0; font-size: var(--fs-small); color: var(--ink-soft); font-style: italic; align-self: center; }
+
+/* ==========================================================================
+   Review round 2 fixes (pages)
+   ========================================================================== */
+/* Home: the title shrinks on short screens so "Begin the journey" is in the first screen */
+.hero__title { font-size: clamp(4.25rem, min(14vw, 19svh), 12rem); }
+.hero__question { max-width: 30ch; }
+.hero__desc { max-width: 58ch; }
+@media (min-width: 60rem) { .hero__lower { grid-template-columns: minmax(0, 46rem) minmax(0, 19rem); } }
+@media (max-width: 47.99rem) {
+  .hero__title { margin-bottom: var(--s-6); }
+  /* On phones the button comes right after the question; the longer description follows */
+  .hero__intro { display: flex; flex-direction: column; }
+  .hero__intro .btn-row { order: 2; margin-bottom: var(--s-5); }
+  .hero__intro .hero__desc { order: 3; margin-bottom: 0; }
+}
+
+/* Bands blend into the sky: soft glows, no solid fill, so no hard edges */
+.band--night::before { background: radial-gradient(ellipse 55% 75% at 85% 15%, color-mix(in srgb, var(--accent-bright) 16%, transparent), transparent 70%); }
+.band--tint::before { background: radial-gradient(ellipse 75% 65% at 40% 40%, color-mix(in srgb, var(--accent-bright) 14%, transparent), transparent 72%); }
+
+/* Profile */
+[data-page="profile"] .page-head h1 { max-width: none; line-height: 1.4; }
+.profile-locked__title {
+  font-size: clamp(2.75rem, 8vw, 6rem); font-weight: 400; letter-spacing: -0.035em; line-height: 0.95;
+  color: var(--night-ink); margin: var(--s-4) auto 0; max-width: 14ch; text-align: center;
+}
+.profile.band--night { text-align: center; }
+.profile .profile__headline, .profile .is-draft-content, .profile p { margin-inline: auto; }
+.profile .is-draft-content { max-width: var(--measure); }
+.profile .profile__bars { margin-inline: auto; text-align: left; }
+
+/* Paper sheets: centred and as wide as their content needs */
+.sheet { max-width: 64rem; margin-inline: auto; }
+.sheet--text { max-width: calc(66ch + 2 * clamp(1.25rem, 4.5vw, 3.5rem)); }
+.sheet--text .annot { grid-template-columns: minmax(0, 1fr); }
+.sheet--text .annot > * { grid-column: auto; }
+/* Module rooms keep one left edge, lined up with the room title */
+.room-sheet { margin-inline: 0; }
+/* Inner pages: the title is centred over its centred sheet */
+body:is([data-page="integration"], [data-page="reflections"], [data-page="sources"], [data-page="about"], [data-page="extras"], [data-page="profile"]) .page-head { text-align: center; }
+body:is([data-page="integration"], [data-page="reflections"], [data-page="sources"], [data-page="about"], [data-page="extras"], [data-page="profile"]) .page-head :is(h1, .lead) { margin-inline: auto; }
+/* Phones: paper runs edge to edge, so text lines up with titles at the 16px margin */
+@media (max-width: 47.99rem) {
+  .sheet { margin-inline: calc(-1 * var(--gutter)); max-width: none; border-radius: 0; padding: var(--s-6) var(--gutter); box-shadow: none; }
+}
+
+/* Journey: each big number sits on the empty side of the thread, across from its card */
+@media (min-width: 48rem) {
+  .stop .stop__bignum { left: calc(100% + 40px); right: auto; }
+  .stop:nth-child(even) .stop__bignum { left: auto; right: calc(100% + 40px); }
+}
+@media (max-width: 47.99rem) {
+  .stop__bignum { font-size: 6.5rem; opacity: 0.35; top: -0.15em; }
+}
+
+/* Module header on tablets and phones: the artwork stays in the top corner; chips get a solid fill */
+.room-head__topics li { background: color-mix(in srgb, var(--accent) 86%, #000); }
+@media (max-width: 63.99rem) {
+  .room-head .motif { height: 52%; top: 0; bottom: auto; opacity: 0.22; }
+}
+
+/* Home "How this works": one column until there is room for three */
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+  .how__steps { grid-template-columns: minmax(0, 1fr); }
+}
+/* Short laptop screens (browser toolbars leave ~650px): keep the whole intro in the first screen */
+.hero__title { font-size: clamp(4.25rem, min(14vw, 17svh), 12rem); }
+@media (min-width: 48rem) {
+  .hero { padding-bottom: var(--s-4); }
+  .hero__question { max-width: 40ch; }
+}
+/* Very small phones (e.g. 320x568): tighter hero spacing so the button still fits */
+@media (max-width: 47.99rem) and (max-height: 640px) {
+  .hero { padding-top: var(--s-3); }
+  .hero__subtitle { margin-bottom: var(--s-2); }
+  .hero__title { margin-bottom: var(--s-4); }
+  .hero__team { margin-bottom: var(--s-3); }
+  .hero__question { margin-bottom: var(--s-3); }
+}

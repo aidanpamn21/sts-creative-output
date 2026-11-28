@@ -25,7 +25,7 @@ function section(id, title, ...content) {
 /** Paper sheet that holds reading sections over the night sky. Null if empty. */
 function sheet(...sections) {
   const kids = sections.filter(Boolean);
-  return kids.length ? h("div", { class: "sheet room-sheet" }, kids) : null;
+  return kids.length ? h("div", { class: "sheet sheet--text room-sheet" }, kids) : null;
 }
 
 /** Text column with an optional margin note beside it. */
@@ -68,10 +68,11 @@ function concepts(mod) {
   return section(
     "concepts",
     "Key concepts",
-    annot(
-      [items.length ? h("ul", { class: "concepts" }, items) : null, ph],
-      items.length ? h("p", {}, "Open a concept to read a plain-language definition and where it comes from.") : null
-    )
+    annot([
+      items.length ? h("p", { class: "section-intro" }, "Open a concept to read a plain-language definition and where it comes from.") : null,
+      items.length ? h("ul", { class: "concepts" }, items) : null,
+      ph,
+    ])
   );
 }
 
@@ -168,7 +169,7 @@ function bridge(mod, nextMod) {
   const n = mod.number;
   const next = n < 4
     ? { href: `module-${n + 1}.html`, label: `Next: Module ${n + 1}`, name: nextMod?.title }
-    : { href: "integration.html", label: "Next: the Integration Lab", name: "Threads across all four modules" };
+    : { href: "integration.html", label: "Next: Integration Lab", name: "Threads across all four modules" };
   return h(
     "nav",
     { class: "room-bridge band band--accent", "aria-label": "Next room" },

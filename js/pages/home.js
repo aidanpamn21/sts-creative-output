@@ -76,9 +76,16 @@ export default async function home({ site }) {
     }
     skip.addEventListener("click", () => {
       skipAnimations();
+      helix.showFinal();
       echo.showFinal();
       skip.hidden = true;
     });
+    // The intro is over after about 3 seconds, so the Skip button goes away then.
+    setTimeout(() => {
+      if (skip.hidden) return;
+      if (hasGSAP()) window.gsap.to(skip, { autoAlpha: 0, duration: 0.4, onComplete: () => (skip.hidden = true) });
+      else skip.hidden = true;
+    }, 3400);
   }
   reveal(".how__steps li");
 }
