@@ -108,3 +108,38 @@
   .stop--final .stop__foot { justify-content: center; }
   .stop--final .stop__lock { border-left: 0; padding-left: 0; }
 }
+
+/* ---------- Module room ---------- */
+.room-head {
+  position: relative; padding: var(--s-8) 0 var(--s-6); margin-bottom: var(--s-4);
+  border-bottom: 1px solid var(--rule); isolation: isolate;
+}
+.room-head .motif {
+  position: absolute; z-index: -1; right: calc(-1 * var(--gutter)); top: 0; bottom: 0;
+  width: min(62%, 40rem); height: 100%; max-width: none; color: var(--accent); opacity: 0.22;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%);
+  mask-image: linear-gradient(90deg, transparent, #000 45%);
+}
+.room-head__num { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--accent); margin-bottom: var(--s-3); }
+.room-head__title { font-size: calc(var(--fs-h1) * 1.15); max-width: 18ch; margin-bottom: var(--s-4); font-weight: 400; }
+.room-head__theme { max-width: 40ch; }
+.room-head__topics { list-style: none; padding: 0; margin: var(--s-4) 0; display: flex; flex-wrap: wrap; gap: var(--s-2); max-width: 46rem; }
+.room-head__topics li { margin: 0; font-size: var(--fs-label); padding: 2px var(--s-3); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--paper) 85%, transparent); }
+@media (max-width: 47.99rem) {
+  .room-head .motif { width: 100%; opacity: 0.12; }
+}
+
+.room-section { padding-top: var(--s-6); }
+.room-section > h2 { margin-top: var(--s-4); }
+.section-intro { color: var(--ink-soft); }
+.concept__heading { margin: 0; font: inherit; }
+.example__title { font-size: var(--fs-lead); }
+
+.rafa-slot { margin-top: var(--s-6); padding: var(--s-5); border: 1px solid var(--rule-strong); border-radius: var(--radius-m); max-width: calc(var(--measure) + 2rem); }
+.rafa-slot--empty { border-style: dashed; }
+.rafa-slot h3 { font-size: var(--fs-body); }
+.rafa-slot__item + .rafa-slot__item { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
+
+.room-game { margin-top: var(--s-6); }
+.room-bridge { margin-top: var(--s-8); padding-top: var(--s-6); border-top: 2px solid var(--accent); }
+.room-bridge__text { font-family: var(--font-display); font-size: var(--fs-lead); max-width: 40ch; }

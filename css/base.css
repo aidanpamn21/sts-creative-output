@@ -53,7 +53,6 @@ small, .small { font-size: var(--fs-small); }
 
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
-[data-module] a { color: var(--accent); }
 
 ul, ol { padding-left: 1.25em; margin: 0 0 var(--s-4); }
 li { margin-bottom: var(--s-2); max-width: var(--measure); }
