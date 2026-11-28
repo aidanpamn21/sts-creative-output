@@ -3,34 +3,191 @@
   "shortTitle": "Who Decides?",
   "guidingQuestion": "Who decides how science and technology shape society, and where do we fit in?",
   "description": "A scroll-through journey across the four modules of STS 10. Explore each module, play four short games, and see which sector you lean on: academia, industry, or government.",
-  "team": ["Aidan", "Jayden", "Rafa"],
+  "team": [
+    "Aidan",
+    "Jayden",
+    "Rafa"
+  ],
   "footer": "A creative output for STS 10 (Science, Technology, and Society), Ateneo de Manila University, 2026.",
   "howItWorks": [
-    { "title": "Explore the map", "text": "Scroll through Modules 1 to 4. Each one is a room with key ideas, a real case, and our own papers." },
-    { "title": "Play four short games", "text": "Each room has a 3 to 5 minute game. Your choices show which sector you rely on." },
-    { "title": "Get your helix profile", "text": "At the end, see whether you leaned on academia, industry, or government, and what you can do next." }
+    {
+      "title": "Explore the map",
+      "text": "Scroll through Modules 1 to 4. Each one is a room with key ideas, a real case, and our own papers."
+    },
+    {
+      "title": "Play four short games",
+      "text": "Each room has a 3 to 5 minute game. Your choices show which sector you rely on."
+    },
+    {
+      "title": "Get your helix profile",
+      "text": "At the end, see whether you leaned on academia, industry, or government, and what you can do next."
+    }
   ],
   "nav": [
-    { "id": "home", "label": "Home", "href": "index.html" },
-    { "id": "journey", "label": "Journey", "href": "journey.html" },
-    { "id": "integration", "label": "Integration", "href": "integration.html" },
-    { "id": "reflections", "label": "Reflections", "href": "reflections.html" },
-    { "id": "sources", "label": "Sources", "href": "sources.html" },
-    { "id": "about", "label": "About", "href": "about.html" }
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "index.html"
+    },
+    {
+      "id": "journey",
+      "label": "Journey",
+      "href": "journey.html"
+    },
+    {
+      "id": "integration",
+      "label": "Integration",
+      "href": "integration.html"
+    },
+    {
+      "id": "reflections",
+      "label": "Reflections",
+      "href": "reflections.html"
+    },
+    {
+      "id": "sources",
+      "label": "Sources",
+      "href": "sources.html"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "about.html"
+    }
   ],
   "pages": [
-    { "id": "home", "title": "Home", "href": "index.html" },
-    { "id": "journey", "title": "Journey map", "href": "journey.html" },
-    { "id": "module-1", "title": "Module 1", "href": "module-1.html" },
-    { "id": "module-2", "title": "Module 2", "href": "module-2.html" },
-    { "id": "module-3", "title": "Module 3", "href": "module-3.html" },
-    { "id": "module-4", "title": "Module 4", "href": "module-4.html" },
-    { "id": "integration", "title": "Integration Lab", "href": "integration.html" },
-    { "id": "profile", "title": "Your Helix Profile", "href": "profile.html" },
-    { "id": "reflections", "title": "Team reflections", "href": "reflections.html" },
-    { "id": "sources", "title": "Sources", "href": "sources.html" },
-    { "id": "about", "title": "About the project", "href": "about.html" },
-    { "id": "rafa", "title": "Rafa's contribution", "href": "extras/rafa.html" }
+    {
+      "id": "home",
+      "title": "Home",
+      "href": "index.html"
+    },
+    {
+      "id": "journey",
+      "title": "Journey map",
+      "href": "journey.html"
+    },
+    {
+      "id": "module-1",
+      "title": "Module 1",
+      "href": "module-1.html"
+    },
+    {
+      "id": "module-2",
+      "title": "Module 2",
+      "href": "module-2.html"
+    },
+    {
+      "id": "module-3",
+      "title": "Module 3",
+      "href": "module-3.html"
+    },
+    {
+      "id": "module-4",
+      "title": "Module 4",
+      "href": "module-4.html"
+    },
+    {
+      "id": "integration",
+      "title": "Integration Lab",
+      "href": "integration.html"
+    },
+    {
+      "id": "profile",
+      "title": "Your Helix Profile",
+      "href": "profile.html"
+    },
+    {
+      "id": "reflections",
+      "title": "Team reflections",
+      "href": "reflections.html"
+    },
+    {
+      "id": "sources",
+      "title": "Sources",
+      "href": "sources.html"
+    },
+    {
+      "id": "about",
+      "title": "About the project",
+      "href": "about.html"
+    },
+    {
+      "id": "rafa",
+      "title": "Rafa's contribution",
+      "href": "extras/rafa.html"
+    }
   ],
-  "extras": []
+  "extras": [],
+  "about": {
+    "concept": {
+      "status": "draft",
+      "draftedBy": "builder",
+      "text": [
+        "*Who Decides?* is a scroll-through journey across the four modules of STS 10. Each module is a room with key ideas, a real case, our own papers, and a short game. The triple helix of academia, industry, and government runs through every room as the thread that connects them."
+      ]
+    },
+    "audience": {
+      "status": "draft",
+      "draftedBy": "builder",
+      "text": [
+        "Fellow STS 10 students: people who are taking the course or have taken it. We use course words, and explain each idea in plain language the first time it appears."
+      ]
+    },
+    "structure": {
+      "status": "draft",
+      "draftedBy": "builder",
+      "text": [
+        "The journey map leads through Modules 1 to 4. Each room ends with a game, and your choices in the games build your helix profile. The Integration Lab shows the threads that link the modules, and the profile page ends with three things you can do."
+      ]
+    },
+    "howToUse": {
+      "status": "draft",
+      "draftedBy": "builder",
+      "text": [
+        "Start at the journey map and go in order, or jump into any room. Play at least one game to unlock your profile. Your progress is saved only in your own browser, and you can clear it at any time from the profile page."
+      ]
+    },
+    "tools": {
+      "status": "draft",
+      "draftedBy": "builder",
+      "text": [
+        "Plain HTML, CSS, and JavaScript, with no framework. Animation with GSAP, ScrollTrigger, and SplitText. Fonts: Newsreader, Atkinson Hyperlegible Next, IBM Plex Mono, and Hanken Grotesk (for numbers). Hosted as a static site."
+      ]
+    },
+    "aiUse": {
+      "status": "draft",
+      "owner": "Aidan",
+      "text": ""
+    }
+  },
+  "profile": {
+    "explain": {
+      "academia": {
+        "status": "draft",
+        "draftedBy": "builder",
+        "text": "You trusted knowledge first: research, testing, and teaching. That is a strength, because good decisions need evidence. Knowledge alone can be slow to reach people, so it works best when industry and government help carry it out."
+      },
+      "industry": {
+        "status": "draft",
+        "draftedBy": "builder",
+        "text": "You trusted the people who build and sell things to make progress happen. That is a strength, because ideas need to become real products and services. Speed can leave some people behind, so it works best when research and public rules keep it in check."
+      },
+      "government": {
+        "status": "draft",
+        "draftedBy": "builder",
+        "text": "You trusted public institutions to set rules and look after everyone. That is a strength, because some problems need one plan for all. Rules can be slow and can miss people, so they work best with fresh research and practical builders."
+      },
+      "balanced": {
+        "status": "draft",
+        "draftedBy": "builder",
+        "text": "You spread your trust across all three sectors. No single one carried everything, and none was left out. That is what the triple helix idea describes: each sector covers what the others cannot."
+      }
+    },
+    "whyAllThree": {
+      "status": "draft",
+      "draftedBy": "builder",
+      "text": "Whichever way you leaned, the games showed the same pattern: each sector brings something the others lack. Academia brings knowledge, industry turns it into things people can use, and government sets the rules and looks after the public good."
+    }
+  },
+  "notFound": "That page does not exist. It may have moved."
 }

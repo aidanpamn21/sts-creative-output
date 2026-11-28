@@ -1,0 +1,49 @@
+{
+  "note": "6 to 10 threads that appear in 2 or more modules. 'modules' lists module ids (m1 to m4). 'sectors' lists which of academia, industry, government the thread involves.",
+  "threads": [
+    {
+      "id": "who-decides",
+      "title": "Who decides",
+      "question": "",
+      "modules": [],
+      "sectors": [],
+      "note": "",
+      "source": "",
+      "owner": "Aidan",
+      "status": "draft"
+    },
+    {
+      "id": "limits-responsibility",
+      "title": "Limits and responsibility",
+      "question": "",
+      "modules": [],
+      "sectors": [],
+      "note": "",
+      "source": "",
+      "owner": "Aidan",
+      "status": "draft"
+    },
+    {
+      "id": "evidence-uncertainty",
+      "title": "Evidence and uncertainty",
+      "question": "",
+      "modules": [],
+      "sectors": [],
+      "note": "",
+      "source": "",
+      "owner": "Aidan",
+      "status": "draft"
+    },
+    {
+      "id": "benefits-costs",
+      "title": "Benefits, and who bears the costs",
+      "question": "",
+      "modules": [],
+      "sectors": [],
+      "note": "",
+      "source": "",
+      "owner": "Aidan",
+      "status": "draft"
+    }
+  ]
+}
