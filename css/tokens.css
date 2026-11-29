@@ -182,6 +182,7 @@ body {
   --paper: var(--night); --paper-raised: var(--night-2); --paper-sunk: var(--night-3);
   --ink: var(--night-ink); --ink-soft: var(--night-soft); --rule: var(--night-line); --rule-strong: #3A4777;
   --academia: var(--academia-glow); --industry: var(--industry-glow); --government: var(--government-glow);
+  --industry-strand: var(--industry-glow);
   --focus: 3px solid var(--academia-glow);
   --accent: var(--night-ink);
   --link: var(--accent-bright);

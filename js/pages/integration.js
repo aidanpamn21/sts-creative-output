@@ -6,7 +6,7 @@
  *     in every module (from each module's "helixLens") and which threads involve it.
  */
 import { CONFIG } from "../config.js";
-import { h, s, rich, $ } from "../dom.js";
+import { h, s, rich, $, setChildren } from "../dom.js";
 import { tryJSON, isMissing, isHiddenDraft, placeholder, cite } from "../content-loader.js";
 import { reveal } from "../motion.js";
 
@@ -22,7 +22,7 @@ const POS = { m1: [0.14, 0.7], m2: [0.37, 0.24], m3: [0.63, 0.3], m4: [0.86, 0.7
  */
 function constellation(threads, mods) {
   const linked = threads.filter((t) => (t.modules || []).filter((m) => POS[m]).length >= 2);
-  const box = h("div", { class: "constel" });
+  const box = h("div", { class: `constel${linked.length ? "" : " constel--empty"}` });
   const svg = s("svg", { class: "constel__lines", "aria-hidden": "true", focusable: "false" });
   const detail = h("div", { class: "constel__detail", "aria-live": "polite" });
   let active = null;
@@ -96,7 +96,7 @@ function constellation(threads, mods) {
       return;
     }
     const inMods = CONFIG.MODULES.filter((m) => (t.modules || []).includes(m));
-    detail.replaceChildren(
+    setChildren(detail,
       h("h3", { class: "constel__title" }, t.title),
       isMissing(t.question) ? placeholder(t.owner, "the question this thread asks") : h("p", { class: "constel__question" }, rich(t.question)),
       isMissing(t.note) ? placeholder(t.owner, "a short note on how the modules connect here") : h("p", {}, rich(t.note)),

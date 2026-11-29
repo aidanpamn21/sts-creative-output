@@ -809,3 +809,18 @@ body:is([data-page="integration"], [data-page="reflections"], [data-page="source
 .constel__threads .thread-btn--unlinked { border-style: dashed; color: var(--night-soft); }
 .constel__threads .thread-btn.is-match { border-color: var(--c, var(--night-ink)); box-shadow: 0 0 0 1px var(--c, var(--night-ink)), 0 0 14px -2px var(--c, transparent); }
 .constel__threads .thread-btn.is-dim { opacity: 0.45; }
+
+/* ==========================================================================
+   Review round 5 polish
+   ========================================================================== */
+/* A picked thread stays clearly picked, even when a sector is highlighted */
+.constel__threads .thread-btn[aria-pressed="true"].is-dim { opacity: 1; }
+.constel__threads .thread-btn[aria-pressed="true"].is-match { box-shadow: none; border-color: var(--night-ink); }
+/* Before any thread is linked, the map is shorter and sits closer to the notes under it */
+.constel--empty { height: 14rem; margin-bottom: var(--s-5); }
+/* Reading panels are more solid, so the stars do not speckle long text */
+.sheet { background: linear-gradient(180deg, rgba(30, 42, 94, 0.93), rgba(22, 32, 76, 0.9)); }
+/* Helix lens columns: a real panel with inner padding */
+.band--night .lens__item { padding: var(--s-4); background: color-mix(in srgb, var(--c) 7%, transparent); border-radius: 0 0 var(--radius-m) var(--radius-m); box-shadow: none; }
+/* Module header on tablets and phones: no tall empty space above the title */
+@media (max-width: 63.99rem) { .room-head { min-height: 0; padding-top: var(--s-8); } }

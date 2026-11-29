@@ -65,7 +65,7 @@ export function initCursor() {
           const swing = Math.sin(phase - i * TWIST + (k * 2 * Math.PI) / 3) * AMP * age;
           const p = { x: b.x + (-dy / len) * swing, y: b.y + (dx / len) * swing };
           if (prev) {
-            ctx.globalAlpha = Math.max(0, age) * 0.75;
+            ctx.globalAlpha = Math.max(0, age) * 0.55;
             ctx.lineWidth = 0.6 + 1.6 * age;
             ctx.beginPath(); ctx.moveTo(prev.x, prev.y); ctx.lineTo(p.x, p.y); ctx.stroke();
           }

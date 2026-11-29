@@ -3,7 +3,7 @@
  * team contributions, tools, AI-use note). Text lives in content/site.json "about"
  * and content/team.json so the team can edit it.
  */
-import { h, rich, $ } from "../dom.js";
+import { h, rich, $, setChildren } from "../dom.js";
 import { tryJSON, isMissing, isHiddenDraft, placeholder, draftTag } from "../content-loader.js";
 import { reveal } from "../motion.js";
 
@@ -46,7 +46,7 @@ export default async function about({ site }) {
     !isMissing(team.builder?.text) ? h("p", { class: "small muted" }, rich(team.builder.text)) : null
   );
 
-  $("#page-root").replaceChildren(
+  setChildren($("#page-root"),
     ...SECTIONS.map(([k, t]) => block(k, t, a[k], "the team", `${t.toLowerCase()} text`)),
     contributions,
     block("tools", "Tools we used", a.tools, "the team", "tools used"),

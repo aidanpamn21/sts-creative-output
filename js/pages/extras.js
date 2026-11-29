@@ -3,7 +3,7 @@
  * The HTML shell sets data-extra="name"; content comes from content/extras/<name>.json:
  *   { "title": "", "owner": "", "intro": "", "blocks": [ ...same block types as module rooms... ] }
  */
-import { h, rich, $ } from "../dom.js";
+import { h, rich, $, setChildren } from "../dom.js";
 import { tryJSON, isMissing, placeholder } from "../content-loader.js";
 import { renderBlock } from "../blocks.js";
 
@@ -18,7 +18,7 @@ export default async function extras() {
   }
   if (!isMissing(data.title)) $("#page-title").textContent = data.title;
   const blocks = (data.blocks || []).map(renderBlock).filter(Boolean);
-  root.replaceChildren(
+  setChildren(root,
     isMissing(data.intro) ? placeholder(data.owner, "a short introduction for this page", { block: true }) : h("p", { class: "lead" }, rich(data.intro)),
     blocks.length ? h("div", { class: "annot" }, h("div", {}, blocks)) : placeholder(data.owner, "content blocks (same types as module rooms, see CONTENT-GUIDE.md)", { block: true }),
     !blocks.length && isMissing(data.intro) ? h("p", { class: "muted extras__soon" }, "This page is being prepared.") : null

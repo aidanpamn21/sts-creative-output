@@ -29,6 +29,16 @@ export function append(parent, children) {
   return parent;
 }
 
+/**
+ * setChildren(el, a, b, ...): replace an element's children, skipping empty items.
+ * Use this instead of el.replaceChildren() whenever an item may be null
+ * (the browser's own method would print the word "null").
+ */
+export function setChildren(el, ...children) {
+  el.replaceChildren();
+  return append(el, children);
+}
+
 /** SVG element helper */
 export function s(tag, attrs = {}, ...children) {
   const el = document.createElementNS("http://www.w3.org/2000/svg", tag);

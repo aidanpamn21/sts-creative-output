@@ -573,3 +573,6 @@ a.btn--glow:hover { color: var(--night); box-shadow: 0 0 0 4px rgba(246, 195, 94
 
 /* Helix comet that follows the mouse (js/cursor.js): drawn above the page, never blocks clicks */
 .cursor-trail { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 150; pointer-events: none; }
+
+/* Ranking buttons match the pill shape of every other control */
+.rank-btn { border-radius: var(--radius-pill); }
