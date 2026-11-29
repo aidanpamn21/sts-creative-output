@@ -163,6 +163,11 @@ async function boot() {
     if (CONFIG.DEBUG) console.error(e);
   }
 
+  // The helix comet that follows the mouse loads last, and only on devices with a mouse.
+  if (window.matchMedia("(pointer: fine)").matches) {
+    import("./cursor.js").then((m) => m.initCursor()).catch(() => {});
+  }
+
   updateScrollOffset();
   window.addEventListener("resize", updateScrollOffset);
   if (window.ScrollTrigger) window.ScrollTrigger.refresh();

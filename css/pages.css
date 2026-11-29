@@ -170,37 +170,65 @@
 .room-bridge { margin-top: var(--s-8); padding-top: var(--s-6); border-top: 2px solid var(--accent); }
 .room-bridge__text { font-family: var(--font-display); font-size: var(--fs-lead); max-width: 40ch; }
 
-/* ---------- Integration Lab ---------- */
-.threads-section > h2, .explorer > h2 { margin-top: var(--s-6); }
-.threads { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); max-width: 60rem; }
-.threads__head, .thread__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); align-items: center; }
-@media (min-width: 48rem) { .threads__head, .thread__head { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: var(--s-5); } }
-.threads__head { max-width: 60rem; padding-bottom: var(--s-2); }
-@media (max-width: 47.99rem) { .threads__head > span:first-child { display: none; } }
-.thread { margin: 0; max-width: none; border-bottom: 1px solid var(--rule); padding: var(--s-3) 0; transition: opacity var(--dur-base); }
-.thread.is-dim { opacity: 0.35; }
-.thread.is-match .thread__toggle { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.thread__title { margin: 0; font: inherit; }
-.thread__toggle { background: none; border: 0; padding: var(--s-2) 0; text-align: left; font-family: var(--font-display); font-size: var(--fs-lead); color: var(--ink); width: 100%; }
-.thread__toggle::after { content: " +"; font-family: var(--font-mono); font-size: var(--fs-body); color: var(--ink-soft); }
-.thread__toggle[aria-expanded="true"]::after { content: " \2212"; }
-.thread__cells { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 28px; align-items: center; }
-.thread__colhead { text-align: center; font-family: var(--font-mono); font-size: var(--fs-label); }
-.thread__colhead[data-m="m1"] { color: var(--m1); }
-.thread__colhead[data-m="m2"] { color: var(--m2); }
-.thread__colhead[data-m="m3"] { color: var(--m3); }
-.thread__colhead[data-m="m4"] { color: var(--m4); }
-.thread__cell { display: grid; place-items: center; position: relative; z-index: 1; }
-.thread__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); }
-.thread__cell.is-on .thread__dot { width: 16px; height: 16px; border: 3px solid var(--paper); box-sizing: content-box; }
-.thread__cell[data-m="m1"].is-on .thread__dot { background: var(--m1); }
-.thread__cell[data-m="m2"].is-on .thread__dot { background: var(--m2); }
-.thread__cell[data-m="m3"].is-on .thread__dot { background: var(--m3); }
-.thread__cell[data-m="m4"].is-on .thread__dot { background: var(--m4); }
-.thread__line { position: absolute; top: 50%; height: 3px; margin-top: -1.5px; background: var(--ink); border-radius: 2px; z-index: 0; }
-.thread__detail { padding: var(--s-2) 0 var(--s-3); max-width: var(--measure); }
-.thread__question { font-family: var(--font-display); font-style: italic; font-size: var(--fs-lead); }
-.thread__where { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font-size: var(--fs-small); }
+/* ---------- Integration Lab: constellation ---------- */
+.constel-section > h2, .explorer > h2 { margin-top: 0; }
+.constel { position: relative; height: 25rem; margin: var(--s-4) 0 var(--s-7); }
+.constel__lines { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.constel__line {
+  fill: none; stroke: var(--night-ink); stroke-opacity: 0.4; stroke-width: 1.5; stroke-linecap: round;
+  transition: stroke-opacity var(--dur-base), stroke-width var(--dur-base);
+}
+.constel__hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: stroke; cursor: pointer; }
+.constel.has-active .constel__line { stroke-opacity: 0.14; }
+.constel__line.is-hover { stroke-opacity: 0.85; }
+.constel .constel__line.is-active { stroke-opacity: 1; stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(241, 235, 223, 0.75)); }
+/* A sector is picked in the explorer: its threads take the sector's color */
+.constel[data-sector="academia"] { --c: var(--academia-glow); }
+.constel[data-sector="industry"] { --c: var(--industry-glow); }
+.constel[data-sector="government"] { --c: var(--government-glow); }
+.constel .constel__line.is-match { stroke: var(--c); stroke-opacity: 1; stroke-width: 2.5; filter: drop-shadow(0 0 6px var(--c)); }
+.constel .constel__line.is-dim { stroke-opacity: 0.1; }
+
+.star { position: absolute; width: 0; height: 0; color: var(--night-ink); text-decoration: none; transition: opacity var(--dur-base); }
+.star__dot {
+  position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent-bright);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-bright) 22%, transparent), 0 0 26px var(--accent-bright);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.star::before { content: ""; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; } /* tap target */
+.star__label { position: absolute; top: 20px; left: 0; transform: translateX(-50%); width: max-content; max-width: 11rem; display: grid; gap: 1px; text-align: center; }
+.star__num { font-family: var(--font-mono); font-size: var(--fs-label); color: var(--accent-bright); }
+.star__title { font-family: var(--font-display); font-size: 1rem; line-height: 1.2; }
+.star:hover .star__dot, .star.is-on .star__dot { transform: scale(1.35); }
+.star:hover .star__title { text-decoration: underline; text-underline-offset: 0.18em; }
+.star:focus-visible { outline: none; }
+.star:focus-visible .star__dot { outline: 3px solid var(--night-ink); outline-offset: 5px; }
+.constel.has-active .star:not(.is-on) { opacity: 0.45; }
+@media (prefers-reduced-motion: no-preference) {
+  .star__dot { animation: star-pulse 4s ease-in-out infinite; }
+  .star:nth-child(3) .star__dot { animation-delay: -1s; } .star:nth-child(4) .star__dot { animation-delay: -2s; } .star:nth-child(5) .star__dot { animation-delay: -3s; }
+  @keyframes star-pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent-bright) 14%, transparent), 0 0 40px var(--accent-bright); } }
+}
+@media (max-width: 39.99rem) {
+  .constel { height: 17rem; margin-bottom: var(--s-6); }
+  .star__title { display: none; }
+}
+
+.constel__threads { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  min-height: 44px; padding: 6px var(--s-4); border-radius: var(--radius-pill); border: 1.5px solid var(--rule-strong);
+  background: transparent; color: var(--night-ink); font-family: var(--font-display); font-size: 1.0625rem;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), opacity var(--dur-base);
+}
+.constel-wrap:has(.constel[data-sector="academia"]) { --c: var(--academia-glow); }
+.constel-wrap:has(.constel[data-sector="industry"]) { --c: var(--industry-glow); }
+.constel-wrap:has(.constel[data-sector="government"]) { --c: var(--government-glow); }
+
+.constel__detail { margin: var(--s-5) 0 var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--night-line); min-height: 9rem; }
+.constel__detail > * { max-width: var(--measure); }
+.constel__title { font-size: var(--fs-h2); font-weight: 400; margin-bottom: var(--s-3); }
+.constel__question { font-family: var(--font-display); font-style: italic; font-size: var(--fs-lead); }
+.constel__where { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font-size: var(--fs-small); }
+.constel__detail > .ph { display: flex; width: fit-content; margin-bottom: var(--s-2); }
 
 .explorer { margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
 .sector-btns { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-4) 0 var(--s-5); }
@@ -506,7 +534,6 @@
 }
 
 /* Integration table uses the full sheet width */
-.threads, .threads__head { max-width: none; }
 
 /* About: more air between sections */
 .about-section + .about-section { margin-top: var(--s-7); }
@@ -531,7 +558,6 @@
 [data-page="home"] .how { padding-bottom: var(--s-7); }
 [data-page="home"] .page { padding-bottom: var(--s-6); }
 /* Integration: a row with no modules linked yet */
-.thread__empty { margin: 0; font-size: var(--fs-small); color: var(--ink-soft); font-style: italic; align-self: center; }
 
 /* ==========================================================================
    Review round 2 fixes (pages)
@@ -701,7 +727,6 @@ body:is([data-page="integration"], [data-page="reflections"], [data-page="source
   .room-body > .room-jump li:last-child a[aria-current="location"] { color: var(--night-ink); }
 }
 /* Integration: stacked placeholder tags keep apart */
-.thread__detail > .ph { display: flex; width: fit-content; margin-bottom: var(--s-2); }
 
 /* Tablets and phones: journey cards use the width beside the thread */
 @media (max-width: 59.99rem) { .stop__card { max-width: 38rem; } }
@@ -756,12 +781,6 @@ body:is([data-page="integration"], [data-page="reflections"], [data-page="source
 .room-jump li:last-child a, .room-jump li:last-child a:hover { color: var(--night); }
 .sector-btn[aria-pressed="true"] { color: var(--night); }
 /* Integration and progress marks use the bright module colors on night */
-.thread__colhead[data-m="m1"], .thread__cell[data-m="m1"].is-on .thread__dot { --mc: var(--m1-bright); }
-.thread__colhead[data-m="m2"], .thread__cell[data-m="m2"].is-on .thread__dot { --mc: var(--m2-bright); }
-.thread__colhead[data-m="m3"], .thread__cell[data-m="m3"].is-on .thread__dot { --mc: var(--m3-bright); }
-.thread__colhead[data-m="m4"], .thread__cell[data-m="m4"].is-on .thread__dot { --mc: var(--m4-bright); }
-.thread__colhead { color: var(--mc); }
-.thread__cell.is-on .thread__dot { background: var(--mc); border-color: var(--night-2); }
 /* Refinements: a stronger module glow in the header; lighter, more see-through glass */
 .room-head::before {
   background:
@@ -775,3 +794,18 @@ body:is([data-page="integration"], [data-page="reflections"], [data-page="source
 
 /* Phones: the room drawing stays quiet behind the title */
 @media (max-width: 47.99rem) { .room-head .motif { opacity: 0.18; } .room-num { opacity: 0.3; } }
+/* Constellation labels: the two upper stars carry their label above, so lines never run through it */
+.star[data-module="m2"] .star__label, .star[data-module="m3"] .star__label { top: auto; bottom: 20px; }
+.star__label { text-shadow: 0 0 6px var(--night-2), 0 0 12px var(--night-2); }
+.constel { margin-top: var(--s-7); }
+/* Constellation: thread buttons */
+.constel__threads .thread-btn {
+  min-height: 44px; padding: 6px var(--s-4); border-radius: var(--radius-pill); border: 1.5px solid var(--rule-strong);
+  background: transparent; color: var(--night-ink); font-family: var(--font-display); font-size: 1.0625rem;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), opacity var(--dur-base);
+}
+.constel__threads .thread-btn:hover { border-color: var(--night-ink); }
+.constel__threads .thread-btn[aria-pressed="true"] { background: var(--night-ink); border-color: var(--night-ink); color: var(--night); }
+.constel__threads .thread-btn--unlinked { border-style: dashed; color: var(--night-soft); }
+.constel__threads .thread-btn.is-match { border-color: var(--c, var(--night-ink)); box-shadow: 0 0 0 1px var(--c, var(--night-ink)), 0 0 14px -2px var(--c, transparent); }
+.constel__threads .thread-btn.is-dim { opacity: 0.45; }
