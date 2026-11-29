@@ -183,22 +183,14 @@ body {
   --ink: var(--night-ink); --ink-soft: var(--night-soft); --rule: var(--night-line); --rule-strong: #3A4777;
   --academia: var(--academia-glow); --industry: var(--industry-glow); --government: var(--government-glow);
   --focus: 3px solid var(--academia-glow);
+  --accent: var(--night-ink);
   --link: var(--accent-bright);
   --ph-bg: rgba(255, 227, 163, 0.1); --ph-ink: #FFE3A3; --ph-line: rgba(255, 227, 163, 0.5);
   --draft-bg: rgba(140, 185, 255, 0.1); --draft-ink: #C4D9FF; --draft-line: rgba(140, 185, 255, 0.5);
 }
-.sheet, .game {
-  --paper: var(--day-paper); --paper-raised: var(--day-paper-raised); --paper-sunk: var(--day-paper-sunk);
-  --ink: var(--day-ink); --ink-soft: var(--day-ink-soft); --rule: var(--day-rule); --rule-strong: var(--day-rule-strong);
-  --academia: var(--day-academia); --industry: var(--day-industry); --government: var(--day-government);
-  --focus: 3px solid var(--day-academia);
-  --link: var(--accent);
-  --ph-bg: #FFF3C4; --ph-ink: #5C4400; --ph-line: #C9A227;
-  --draft-bg: #EAF1FB; --draft-ink: #1B3F73; --draft-line: #7EA3D6;
-  color: var(--ink);
-}
+/* Reading panels and the game panel share the night palette (dark glass), so every page is one theme. */
 
-[data-module="m1"] { --accent: var(--m1); --accent-bright: var(--m1-bright); }
-[data-module="m2"] { --accent: var(--m2); --accent-bright: var(--m2-bright); }
-[data-module="m3"] { --accent: var(--m3); --accent-bright: var(--m3-bright); }
-[data-module="m4"] { --accent: var(--m4); --accent-bright: var(--m4-bright); }
+[data-module="m1"] { --accent: var(--m1-bright); --accent-bright: var(--m1-bright); --accent-deep: var(--m1); }
+[data-module="m2"] { --accent: var(--m2-bright); --accent-bright: var(--m2-bright); --accent-deep: var(--m2); }
+[data-module="m3"] { --accent: var(--m3-bright); --accent-bright: var(--m3-bright); --accent-deep: var(--m3); }
+[data-module="m4"] { --accent: var(--m4-bright); --accent-bright: var(--m4-bright); --accent-deep: var(--m4); }

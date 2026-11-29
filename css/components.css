@@ -541,3 +541,32 @@ a.btn--glow:hover { color: var(--night); box-shadow: 0 0 0 4px rgba(246, 195, 94
 }
 /* Footer links are comfortable to tap on phones */
 .site-footer a { display: inline-block; padding-block: 6px; }
+
+/* ==========================================================================
+   One night theme everywhere (components)
+   ========================================================================== */
+.btn--accent, a.btn--accent, a.btn--accent:hover { color: var(--night); }
+.lean-pop { color: var(--night); }
+.kmap__center { fill: var(--night); }
+/* The game panel is dark glass like the reading panels */
+.game {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--night-3) 90%, transparent), color-mix(in srgb, var(--night-2) 94%, transparent));
+  border-color: var(--night-line); border-top-color: var(--accent-bright);
+  box-shadow: 0 40px 90px -45px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.option { background: color-mix(in srgb, var(--night) 70%, transparent); }
+.option.is-chosen { border-color: var(--accent-bright); background: color-mix(in srgb, var(--accent-bright) 12%, var(--night-2)); box-shadow: inset 4px 0 0 var(--accent-bright); }
+.rank-item { background: color-mix(in srgb, var(--night) 70%, transparent); }
+.rank-btn { background: var(--night-2); color: var(--night-ink); }
+.slider::-webkit-slider-thumb { background: var(--night-ink); }
+.slider::-moz-range-thumb { background: var(--night-ink); }
+/* Module chips and progress pips in their bright colors */
+.chip--m1 { border-color: var(--m1-bright); color: var(--m1-bright); }
+.chip--m2 { border-color: var(--m2-bright); color: var(--m2-bright); }
+.chip--m3 { border-color: var(--m3-bright); color: var(--m3-bright); }
+.chip--m4 { border-color: var(--m4-bright); color: var(--m4-bright); }
+.progress-meter__pip[data-m="m1"].is-done { background: var(--m1-bright); }
+.progress-meter__pip[data-m="m2"].is-done { background: var(--m2-bright); }
+.progress-meter__pip[data-m="m3"].is-done { background: var(--m3-bright); }
+.progress-meter__pip[data-m="m4"].is-done { background: var(--m4-bright); }
+.work-item__doc { background: var(--night-2); border-color: var(--night-soft); }

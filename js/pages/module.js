@@ -218,16 +218,18 @@ export default async function modulePage() {
       h("ul", {}, parts.map(([id, label]) => h("li", {}, h("a", { href: `#${id}` }, label)))));
     // First in the body: a pinned bar at the top on phones and tablets, a pinned side column on laptops.
     article.querySelector(".room-body").prepend(jump);
-    // Highlight the part of the room you are reading
-    const links = Object.fromEntries(parts.map(([pid]) => [pid, jump.querySelector(`a[href="#${pid}"]`)]));
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        Object.values(links).forEach((a) => a.removeAttribute("aria-current"));
-        links[e.target.id]?.setAttribute("aria-current", "location");
-      });
-    }, { rootMargin: "-35% 0px -55% 0px" });
-    parts.forEach(([pid]) => spy.observe(article.querySelector(`#${pid}`)));
+    // Highlight the part of the room you are reading: the last part whose top has passed 40% of the screen
+    const links = parts.map(([pid]) => [article.querySelector(`#${pid}`), jump.querySelector(`a[href="#${pid}"]`)]);
+    let ticking = false;
+    const spy = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.4;
+      let current = links[0];
+      for (const pair of links) if (pair[0].getBoundingClientRect().top <= line) current = pair;
+      links.forEach(([, a]) => (a === current[1] ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    spy();
   }
 
   // Games are mounted by the shared engine (phase 5). Missing engine or game file never breaks the room.
