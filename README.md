@@ -19,7 +19,7 @@ Then open http://localhost:8000.
 
 1. In `js/config.js`, set `SHOW_PLACEHOLDERS: false` and `DEBUG: false`.
 2. Review every builder draft (blue tags): the four games, the About text, and the profile explanations. Anything still marked `"draftedBy": "builder"` is hidden at launch.
-3. After deploying, set the full address of `assets/img/og-cover.png` in each page's `og:image` tag, so link previews show the image.
+3. If the site moves to a new address, update the `og:image` and `og:url` tags at the top of each page (they hold the full address so link previews work).
 
 ## How it is built
 

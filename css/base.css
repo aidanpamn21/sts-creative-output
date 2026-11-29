@@ -83,6 +83,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: var(--s-7) 0; }
 
 /* ---- Page frame: helix spine | content ---- */
 .page {
+  /* At least one screen tall, so the footer never jumps into view while content loads */
+  min-height: 100svh;
   flex: 1;
   width: 100%;
   max-width: var(--page-max);

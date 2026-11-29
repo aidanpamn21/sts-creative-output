@@ -185,13 +185,17 @@ function bridge(mod, nextMod) {
 export default async function modulePage() {
   const id = document.body.dataset.module;
   const root = $("#page-root");
-  const mod = await tryJSON(`content/modules/${id}.json`, null);
+  // This module and the next one (for the "Next" block) load together
+  const n = Number(id.slice(1));
+  const [mod, nextMod] = await Promise.all([
+    tryJSON(`content/modules/${id}.json`, null),
+    n < 4 ? tryJSON(`content/modules/m${n + 1}.json`, null) : null,
+  ]);
   if (!mod) {
     root.replaceChildren(h("div", { class: "page-head" }, h("h1", {}, "This room could not be loaded"), h("p", {}, "Try reloading the page, or go back to the journey map."), h("a", { class: "btn", href: "journey.html" }, "Back to the map")));
     return;
   }
   document.title = `Module ${mod.number}: ${mod.title} | Who Decides? A Journey Through STS 10`;
-  const nextMod = mod.number < 4 ? await tryJSON(`content/modules/m${mod.number + 1}.json`, null) : null;
   progress.markVisited(id);
 
   const article = h(

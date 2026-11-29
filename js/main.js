@@ -145,18 +145,21 @@ function updateScrollOffset() {
 
 async function boot() {
   initMotion();
-  const site = (await tryJSON("content/site.json", null)) || FALLBACK_SITE;
   const page = document.body.dataset.page || "home";
+  // Start everything the page needs at once (site text, sources, the page's own script), then wait for all three.
+  const pageScript = import(`./pages/${page}.js`).catch((e) => e);
+  const [siteData] = await Promise.all([tryJSON("content/site.json", null), getSources()]);
+  const site = siteData || FALLBACK_SITE;
   renderHeader(site, document.body.dataset.nav || page);
   renderFooter(site);
   initTransitions();
   // One night sky behind every page (mouse parallax on the home page only)
   const main = document.getElementById("main");
   if (main && page !== "404") createStarfield(main, { fixed: true, pointer: page === "home" });
-  await getSources();
 
   try {
-    const mod = await import(`./pages/${page}.js`);
+    const mod = await pageScript;
+    if (mod instanceof Error) throw mod;
     await mod.default({ site, page });
   } catch (e) {
     warn(`Page script for "${page}" failed.`, e);

@@ -57,6 +57,7 @@ export async function revealHeadline(el, { delay = 0 } = {}) {
   SplitText.create(el, {
     type: "lines",
     mask: "lines",
+    aria: "none", // lines stay readable text; no aria-label on a plain paragraph
     autoSplit: true,
     onSplit(self) {
       tween = gsap.from(self.lines, { yPercent: 105, duration: 0.6, stagger: 0.09, delay, ease: "power4.out" });

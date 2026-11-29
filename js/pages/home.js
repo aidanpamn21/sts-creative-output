@@ -72,7 +72,8 @@ export default async function home({ site }) {
       gsap.from(".hero__subtitle", { opacity: 0, y: 10, duration: 0.5, delay: 0.1 });
       gsap.from(".hero__team-label", { opacity: 0, duration: 0.5, delay: 0.55 });
       gsap.from(".hero__name", { opacity: 0, y: 24, duration: 0.7, stagger: 0.12, delay: 0.6, ease: "power3.out" });
-      gsap.from(["#hero-desc", ".hero .btn-row", ".figkey"], { opacity: 0, y: 14, duration: 0.6, stagger: 0.1, delay: 1.25 });
+      // The description stays visible from the first paint (it is the largest text on phones)
+      gsap.from([".hero .btn-row", ".figkey"], { opacity: 0, y: 14, duration: 0.6, stagger: 0.1, delay: 1.1 });
       gsap.from(".figkey__swatch", { scaleX: 0, transformOrigin: "left", duration: 0.6, stagger: 0.12, delay: 1.6, ease: "power2.out" });
     }
     skip.addEventListener("click", () => {
