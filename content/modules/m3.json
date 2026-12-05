@@ -22,18 +22,6 @@
       "page": "1, 4"
     },
     {
-      "term": "Risk communication",
-      "definition": "Giving people technical numbers like wind speed is not the same as helping them understand what those numbers will do to them. Risk communication means exchanging information with communities in a way that fits their context, so they can make decisions to protect themselves.",
-      "source": "gotangco2018",
-      "page": "12"
-    },
-    {
-      "term": "Human impact on the Holocene, and technology as boon or bane",
-      "definition": "Humans arrived very late, yet agriculture and then the fossil-fuel Industrial Revolution let us reshape the planet (Espiritu, 2018, pp. 1–2). The reading also shows scientists disagreeing over the cause. Ehrlich and Holdren pointed to population, while Commoner pointed to polluting technology (Espiritu, 2018, pp. 14–15). It describes technology as both disease and cure (Espiritu, 2018, p. 14).",
-      "source": "espiritu2018",
-      "page": "1–2, 14–15"
-    },
-    {
       "term": "Mitigation vs. adaptation",
       "definition": "Mitigation means cutting or capturing greenhouse gas emissions, while adaptation means making people and ecosystems more resilient to climate effects. Pielke argues that good policy needs both, and that climate debates often turn into fights over science when they are really about politics and economics. The Paris Agreement builds both into each country's plans, called nationally determined contributions (NDCs), which are updated on a five-year cycle (UNFCCC, n.d., p. 2).",
       "source": "pielke2004",
@@ -44,6 +32,18 @@
       "definition": "The hedonic view says a happy life has more pleasure than pain. The eudaimonic view says happiness comes from developing yourself and living by your values. Gellynck suggests both matter. The World Happiness Report found that six factors account for about three quarters of the differences between countries: income, healthy life expectancy, social support, freedom of choice, generosity, and low corruption (Gellynck, 2018a, p. 10). The Philippines ranked 71st (Gellynck, 2018a, p. 11).",
       "source": "gellynck2018a",
       "page": "3, 6, 10–11"
+    },
+    {
+      "term": "Risk communication",
+      "definition": "Giving people technical numbers like wind speed is not the same as helping them understand what those numbers will do to them. Risk communication means exchanging information with communities in a way that fits their context, so they can make decisions to protect themselves.",
+      "source": "gotangco2018",
+      "page": "12"
+    },
+    {
+      "term": "Human impact on the Holocene, and technology as boon or bane",
+      "definition": "Humans arrived very late, yet agriculture and then the fossil-fuel Industrial Revolution let us reshape the planet (Espiritu, 2018, pp. 1–2). The reading also shows scientists disagreeing over the cause. Ehrlich and Holdren pointed to population, while Commoner pointed to polluting technology (Espiritu, 2018, pp. 14–15). It describes technology as both disease and cure (Espiritu, 2018, p. 14).",
+      "source": "espiritu2018",
+      "page": "1–2, 14–15"
     }
   ],
   "example": {

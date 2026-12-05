@@ -18,22 +18,10 @@
   ],
   "concepts": [
     {
-      "term": "Research knowledge vs. belief knowledge (falsifiability)",
-      "definition": "Belief is personal and can't be tested. Research knowledge is open to testing and stays accepted only while evidence supports it. Popper's point is that no number of experiments can prove a theory true, so a good theory has to be testable and able to fail.",
-      "source": "maini2018",
-      "page": "3–4"
-    },
-    {
       "term": "Science has limits",
       "definition": "Science can tell us how something works, but it can't tell us whether we should use it. The same nuclear fission knowledge went into weapons and into power plants. Choosing between those uses is a decision for people. The reading says \"Science cannot directly tell us what to do.\"",
       "source": "maini2018",
       "page": "7"
-    },
-    {
-      "term": "Technology can come before science",
-      "definition": "Early humans used fire long before anyone understood what fire is. Thermodynamics grew out of efforts to improve the steam engine. So science and technology feed each other instead of one always coming first. The reading also says technology is \"inert\" by itself, and societies choose how to use it.",
-      "source": "mainizuniga2018",
-      "page": "3, 7"
     },
     {
       "term": "The triple helix (academe–industry–government triangle)",
@@ -46,6 +34,18 @@
       "definition": "Patents exist to fix two problems. Without them, everyone copies inventions (free-riding), or inventors keep their methods secret. A patent makes the inventor reveal the invention in exchange for a temporary monopoly. In practice it gets messy. Poorer countries have criticized the system for letting companies patent traditional knowledge and crops, which is called biopiracy. The basmati rice patent is one example. Disputes over drug patents led to the 2001 Doha Declaration, which confirmed that countries can act to protect public health.",
       "source": "garcia2018",
       "page": "1, 6, 10"
+    },
+    {
+      "term": "Research knowledge vs. belief knowledge (falsifiability)",
+      "definition": "Belief is personal and can't be tested. Research knowledge is open to testing and stays accepted only while evidence supports it. Popper's point is that no number of experiments can prove a theory true, so a good theory has to be testable and able to fail.",
+      "source": "maini2018",
+      "page": "3–4"
+    },
+    {
+      "term": "Technology can come before science",
+      "definition": "Early humans used fire long before anyone understood what fire is. Thermodynamics grew out of efforts to improve the steam engine. So science and technology feed each other instead of one always coming first. The reading also says technology is \"inert\" by itself, and societies choose how to use it.",
+      "source": "mainizuniga2018",
+      "page": "3, 7"
     }
   ],
   "example": {
