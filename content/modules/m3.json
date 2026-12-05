@@ -2,61 +2,92 @@
   "id": "m3",
   "number": 3,
   "title": "Disaster, climate, and the good life",
-  "titleNote": "Short version of this module's topics. Team to confirm or rename.",
-  "theme": "TODO one sentence",
-  "owner": "",
-  "status": "draft",
+  "theme": "Disasters, climate change, and even happiness are shaped by human choices, so the real question is what we do with the power science and technology give us.",
+  "owner": "Jayden",
+  "status": "ready",
   "topics": [
     "Disaster science, technology, and society",
     "Climate change and the Holocene",
     "The good life"
   ],
   "whyItMatters": [
-    "TODO paragraph",
-    "TODO paragraph"
+    "A typhoon is a hazard, but whether it becomes a disaster depends on who is in its path, how vulnerable they are, and how prepared their community is (Gotangco & Favis, 2018, p. 1). The Philippines shows this clearly. The Global Climate Risk Index 2015 ranked it the most affected country, using 2013 data (Climate Reality Project, 2016, p. 2).",
+    "The IPCC says human influence has unequivocally warmed the atmosphere, ocean, and land (IPCC, n.d., p. 1). Humans appeared very late in Earth's history, yet our impact on the Holocene environment has been the most profound (Espiritu, 2018, p. 1). The last reading asks where all this power should be pointed: \"just because we can do something does not mean we should do it\" (Gellynck, 2018a, p. 2)."
   ],
   "concepts": [
     {
-      "term": "",
-      "definition": "",
-      "source": "",
-      "page": ""
+      "term": "Disaster risk (\"there is no natural disaster\")",
+      "definition": "A typhoon or earthquake is only a hazard. It becomes a disaster when it hits people who are exposed and vulnerable. Risk grows with the hazard, exposure, and vulnerability, and shrinks with a community's adaptive capacity. The reading concludes that disasters come from failed development, which means they can be prevented.",
+      "source": "gotangco2018",
+      "page": "1, 4"
     },
     {
-      "term": "",
-      "definition": "",
-      "source": "",
-      "page": ""
+      "term": "Risk communication",
+      "definition": "Giving people technical numbers like wind speed is not the same as helping them understand what those numbers will do to them. Risk communication means exchanging information with communities in a way that fits their context, so they can make decisions to protect themselves.",
+      "source": "gotangco2018",
+      "page": "12"
     },
     {
-      "term": "",
-      "definition": "",
-      "source": "",
-      "page": ""
+      "term": "Human impact on the Holocene, and technology as boon or bane",
+      "definition": "Humans arrived very late, yet agriculture and then the fossil-fuel Industrial Revolution let us reshape the planet (Espiritu, 2018, pp. 1–2). The reading also shows scientists disagreeing over the cause. Ehrlich and Holdren pointed to population, while Commoner pointed to polluting technology (Espiritu, 2018, pp. 14–15). It describes technology as both disease and cure (Espiritu, 2018, p. 14).",
+      "source": "espiritu2018",
+      "page": "1–2, 14–15"
+    },
+    {
+      "term": "Mitigation vs. adaptation",
+      "definition": "Mitigation means cutting or capturing greenhouse gas emissions, while adaptation means making people and ecosystems more resilient to climate effects. Pielke argues that good policy needs both, and that climate debates often turn into fights over science when they are really about politics and economics. The Paris Agreement builds both into each country's plans, called nationally determined contributions (NDCs), which are updated on a five-year cycle (UNFCCC, n.d., p. 2).",
+      "source": "pielke2004",
+      "page": "516–517"
+    },
+    {
+      "term": "The good life: hedonic vs. eudaimonic happiness",
+      "definition": "The hedonic view says a happy life has more pleasure than pain. The eudaimonic view says happiness comes from developing yourself and living by your values. Gellynck suggests both matter. The World Happiness Report found that six factors account for about three quarters of the differences between countries: income, healthy life expectancy, social support, freedom of choice, generosity, and low corruption (Gellynck, 2018a, p. 10). The Philippines ranked 71st (Gellynck, 2018a, p. 11).",
+      "source": "gellynck2018a",
+      "page": "3, 6, 10–11"
     }
   ],
   "example": {
-    "title": "",
-    "story": "",
+    "title": "Typhoon Yolanda (Haiyan), November 2013",
+    "story": [
+      "**Forecasters:** The Joint Typhoon Warning Center first observed the disturbance on 2 November. Its winds rose from 25 knots to 130 knots over a few days, and it first made landfall in Guian, Eastern Samar, on 8 November (Gotangco & Favis, 2018, p. 9).",
+      "**Government warnings:** PAGASA and DOST issued warnings. Local governments then began giving disaster warnings and introduced the unfamiliar term \"storm surge.\" President Aquino went on national television a day before the first landfall and warned of surges five to six meters high (Gotangco & Favis, 2018, p. 10).",
+      "**What went wrong:** The storm hit 9 regions and 44 provinces and caused an estimated US$12.9 billion in damage. The reported death toll was 6,293 (Gotangco & Favis, 2018, p. 10). In Basey, Samar, about 200 people died in the surges, and local officials admitted they \"were not able to imagine the severity of the impact\" (Gotangco & Favis, 2018, p. 12). Some emergency officers avoided the term, and a presidential communications official later said it could have been explained as a tsunami (Gotangco & Favis, 2018, p. 12).",
+      "**Lesson:** The forecast was not a failure. The failure was communicating what the forecast meant.",
+      "**How communities responded:** Barangay Caracaran in Rapu-Rapu, Albay, drew its own hazard map and wrote its own plan. Its evacuation went more smoothly in the next typhoon (Gotangco & Favis, 2018, p. 13)."
+    ],
     "image": "",
     "imageAlt": "",
     "caption": "",
-    "source": ""
+    "source": "gotangco2018",
+    "page": "9–13"
   },
   "helixLens": {
-    "academia": "",
-    "industry": "",
-    "government": ""
+    "academia": "The Ateneo Innovation Center designed a solar-powered water purifier for communities without electricity or clean water. The National Institute of Physics built battery-operated phone chargers from old chargers and distributed them after Haiyan (Gotangco & Favis, 2018, p. 8). The IPCC provides the scientific assessments behind climate policy (Pielke, 2004, p. 515). Schools teach disaster risk reduction, including a Disaster Readiness and Risk Reduction subject in Senior High School (Gotangco & Favis, 2018, p. 14).",
+    "industry": "Industrialization ran on fossil fuels and produced large amounts of waste (Espiritu, 2018, p. 2). Commoner blamed postwar production technologies for pollution (Espiritu, 2018, p. 14). Industry also appears as part of the solution. Under the Paris Agreement, more companies are setting carbon-neutrality targets, and zero-carbon solutions are already competitive in sectors representing 25% of emissions (UNFCCC, n.d., p. 4). Typhoons also cost the Philippine economy about 2% of GDP in damage and another 2% to rebuild (Climate Reality Project, 2016, p. 3).",
+    "government": "The Philippines moved from PD 1566 (1978), which focused on responding to hazard events, to RA 10121 (2010), which shifted toward prevention and addressing vulnerability (Gotangco & Favis, 2018, pp. 4–6). Local governments are expected to build risk information into land-use plans (Gotangco & Favis, 2018, p. 9). The Clean Air Act of 1999 is credited for much of the improvement in Metro Manila's air between 2010 and 2015 (Espiritu, 2018, p. 9). Globally, governments negotiate the treaties, and Pielke shows how the US and Russia held up the Kyoto Protocol while citing scientific uncertainty alongside economic concerns (Pielke, 2004, pp. 515, 517). Under the Paris Agreement, developed countries should take the lead on climate finance, and countries report progress under a transparency framework from 2024 (UNFCCC, n.d., pp. 3–4)."
   },
   "work": [
     {
-      "title": "",
+      "title": "Ready Marikina: our plan for the river, the fault and the riverbanks",
       "type": "group",
       "authors": [
-        ""
+        "Jayden Espares",
+        "Aidan Pamintuan",
+        "Rafa Sytin"
       ],
-      "blurb": "",
-      "file": ""
+      "blurb": "Our Group 6 presentation slides. They explain an action plan for Marikina residents on three dangers: floods from the river, an earthquake on the West Valley Fault, and homes built in no-build zones.",
+      "file": "https://drive.google.com/file/d/1gen2pk56mWDmiLoD5yWYdU1LJOLFLn-l/view"
+    },
+    {
+      "title": "Group Work: DRRM",
+      "type": "group",
+      "authors": [
+        "Jayden Espares",
+        "Aidan Pamintuan",
+        "Rafa Sytin"
+      ],
+      "blurb": "Part 1 evaluates a boulder-above-a-school scenario using hazard, exposure, vulnerability, and capacity. Part 2 evaluates the response to Typhoon Yolanda in Tacloban City, stage by stage.",
+      "file": "https://drive.google.com/file/d/1kGI8ylW0BVrOcwg1nheUP3pPjh09DlUN/view"
     }
   ],
   "game": "game3",
@@ -68,13 +99,33 @@
   "blocks": [
     {
       "type": "callout",
-      "owner": "",
-      "status": "draft",
+      "owner": "Jayden",
+      "status": "ready",
       "data": {
         "title": "Case: the Montreal Protocol",
-        "text": "TODO short case card from the team's Montreal Protocol example",
-        "source": ""
+        "text": [
+          "CFCs are greenhouse gases that also destroy the ozone layer, raising health concerns like cataracts and skin cancer. Their production and consumption have fallen substantially since the Montreal Protocol, \"one of the most successful\" environmental agreements to date, and scientists expect the ozone layer to recover near mid-century (Espiritu, 2018, p. 9).",
+          "It works well as a short success story next to the Paris Agreement. The Paris Agreement was adopted by 195 Parties at COP21 on 12 December 2015, entered into force on 4 November 2016, and aims to hold warming well below 2°C while pursuing 1.5°C (UNFCCC, n.d., pp. 1–2)."
+        ],
+        "source": "espiritu2018",
+        "page": "9"
+      }
+    },
+    {
+      "type": "callout",
+      "owner": "Jayden",
+      "status": "ready",
+      "data": {
+        "title": "When one sector falls short",
+        "text": "Dagupan City used the kanungkong, a bamboo instrument, as a low-cost flood alarm alongside rain gauges and water-level markers. The Ivatan of Batanes built with local stone to withstand typhoons, while school buildings built without that knowledge could not.",
+        "source": "gotangco2018",
+        "page": "13"
       }
     }
+  ],
+  "alsoCites": [
+    "climatereality2016",
+    "ipcc",
+    "unfccc"
   ]
 }

@@ -12,9 +12,13 @@ import { tryJSON, getSources, sourceId, isMissing, placeholder } from "../conten
 function collectKeys(obj, where, out) {
   if (!obj || typeof obj !== "object") return;
   for (const [k, v] of Object.entries(obj)) {
-    if (k === "source" && typeof v === "string" && !isMissing(v)) {
-      if (!out.has(v)) out.set(v, new Set());
-      out.get(v).add(where);
+    // "alsoCites" lists keys cited inside running text, such as "(Lopez, 2018, p. 6)".
+    const keys = k === "source" && typeof v === "string" ? [v] : k === "alsoCites" && Array.isArray(v) ? v : null;
+    if (keys) {
+      for (const key of keys.filter((x) => typeof x === "string" && !isMissing(x))) {
+        if (!out.has(key)) out.set(key, new Set());
+        out.get(key).add(where);
+      }
     } else if (typeof v === "object") collectKeys(v, where, out);
   }
 }

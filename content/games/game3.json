@@ -278,10 +278,11 @@
     }
   },
   "caseCard": {
-    "owner": "",
+    "owner": "Jayden",
     "title": "What coordinated action looked like: the Montreal Protocol",
-    "text": "TODO short case card from the team's Montreal Protocol example",
-    "source": ""
+    "text": "CFCs destroy the ozone layer. After the Montreal Protocol, their production and consumption fell substantially, and scientists expect the ozone layer to recover near mid-century. The reading calls it \"one of the most successful\" environmental agreements to date.",
+    "source": "espiritu2018",
+    "page": "9"
   },
   "debrief": {
     "status": "draft",

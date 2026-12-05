@@ -1,4 +1,125 @@
 {
   "note": "One entry per source. 'key' is what content files use in their 'source' fields. 'cite' is the short in-text form. 'apa' is the full APA 7 entry; wrap titles in *asterisks* for italics.",
-  "sources": []
+  "sources": [
+    {
+      "key": "climatereality2016",
+      "cite": "Climate Reality Project, 2016",
+      "apa": "Climate Reality Project. (2016, January 19). *How is climate change affecting the Philippines?*",
+      "url": "https://www.climaterealityproject.org/blog/how-climate-change-affecting-philippines"
+    },
+    {
+      "key": "cruz2018",
+      "cite": "Cruz, 2018",
+      "apa": "Cruz, R. A. L. (2018). *Biodiversity: All the wondrous life on Earth* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "espiritu2018",
+      "cite": "Espiritu, 2018",
+      "apa": "Espiritu, E. Q. (2018). *Save the Holocene environment, save man* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "garcia2018",
+      "cite": "Garcia et al., 2018",
+      "apa": "Garcia, J. J., Guidote, A. M., Jr., & Angeles, D. (2018). *A note on intellectual property rights* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "gellynck2018a",
+      "cite": "Gellynck, 2018a",
+      "apa": "Gellynck, M. P. (2018a). *Happiness and the good life* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "gellynck2018b",
+      "cite": "Gellynck, 2018b",
+      "apa": "Gellynck, M. P. (2018b). *Longevity, human health, and the future of medicine* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "gotangco2018",
+      "cite": "Gotangco & Favis, 2018",
+      "apa": "Gotangco, C. K. Z., & Favis, A. M. T. (2018). *Disaster science, technology, and society* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "guerrero2018",
+      "cite": "Guerrero, 2018",
+      "apa": "Guerrero, R. A. (2018). *Everything after the beginning: A story of the universe* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "indias2018",
+      "cite": "Indias, 2018",
+      "apa": "Indias, J. M. M. (2018). *Space exploration: Humanity unbound* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "ipcc",
+      "cite": "IPCC, n.d.",
+      "apa": "Intergovernmental Panel on Climate Change. (n.d.). *Headline statements from the Summary for Policymakers* [Course reading; Sixth Assessment Report, Working Group I: The Physical Science Basis].",
+      "url": ""
+    },
+    {
+      "key": "lopez2018",
+      "cite": "Lopez, 2018",
+      "apa": "Lopez, C. M. (2018). *Science and technology in the Philippines* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "maini2018",
+      "cite": "Maini, 2018",
+      "apa": "Maini, Z. A. N. (2018). *The nature and practice of science* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "mainizuniga2018",
+      "cite": "Maini & Zuniga, 2018",
+      "apa": "Maini, Z. A. N., & Zuniga, B. K. W. (2018). *Technology and the rise of civilization* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "pielke2004",
+      "cite": "Pielke, 2004",
+      "apa": "Pielke, R. A., Jr. (2004). What is climate change? *Energy & Environment, 15*(3), 515–520.",
+      "url": ""
+    },
+    {
+      "key": "ragaza2018",
+      "cite": "Ragaza et al., 2018",
+      "apa": "Ragaza, J. A., Guidote, A. V. M., Jr., & Chua, M. T. (2018). *Universities and national development: More than meets the eye* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "rodrigo",
+      "cite": "Rodrigo & Coronel, n.d.",
+      "apa": "Rodrigo, M. M. T., & Coronel, A. D. (n.d.). *Artificial intelligence module for STS* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "rojas2018",
+      "cite": "Rojas, 2018",
+      "apa": "Rojas, N. R. L. (2018). *Born in the universe: Approaching the origin of life* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    },
+    {
+      "key": "ucmp2026",
+      "cite": "UC Museum of Paleontology, 2026",
+      "apa": "UC Museum of Paleontology. (2026). *Understanding science 101*. Understanding Science.",
+      "url": "https://undsci.berkeley.edu/understanding-science-101/"
+    },
+    {
+      "key": "unfccc",
+      "cite": "UNFCCC, n.d.",
+      "apa": "United Nations Framework Convention on Climate Change. (n.d.). *The Paris Agreement*.",
+      "url": "https://unfccc.int/process-and-meetings/the-paris-agreement"
+    },
+    {
+      "key": "zuniga2018",
+      "cite": "Zuniga, 2018",
+      "apa": "Zuniga, B. K. W. (2018). *Social perspectives in understanding science and technology* [Course reading]. Ateneo de Manila University.",
+      "url": ""
+    }
+  ]
 }

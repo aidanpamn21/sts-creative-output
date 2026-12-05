@@ -117,6 +117,6 @@ export function cite(key, page, owner) {
       : null;
   }
   const label = src.cite || key;
-  const p = isMissing(page) ? "" : `, p. ${page}`;
+  const p = isMissing(page) ? "" : `, ${/[–,-]/.test(String(page)) ? "pp." : "p."} ${page}`;
   return h("a", { class: "cite", href: url(`sources.html#${sourceId(key)}`) }, `(${label}${p})`);
 }
