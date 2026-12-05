@@ -11,8 +11,8 @@
  *   so the published site has no console warnings.
  */
 export const CONFIG = {
-  SHOW_PLACEHOLDERS: true,
-  DEBUG: true,
+  SHOW_PLACEHOLDERS: false,
+  DEBUG: false,
   STORAGE_KEY: "whodecides.progress.v1",
   MODULES: ["m1", "m2", "m3", "m4"],
   // Module pages show at most this many key concepts; the Sources page lists only sources of shown concepts
