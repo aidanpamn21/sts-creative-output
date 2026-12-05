@@ -1,19 +1,40 @@
 {
   "intro": "",
+  "alsoCites": ["gotangco2018", "rodrigo", "cruz2018", "maini2018", "guerrero2018", "espiritu2018"],
   "actions": [
     {
-      "title": "",
-      "text": "",
+      "title": "Know your local risks",
+      "text": "Find out what hazards your barangay faces and where the evacuation routes are. Barangay Caracaran drew its own hazard map and plan, and its next evacuation went more smoothly (Gotangco & Favis, 2018, p. 13).",
       "link": ""
     },
     {
-      "title": "",
-      "text": "",
+      "title": "Check before you share",
+      "text": "AI-cloned audio and deepfakes have been used to spread fake news and defraud people (Rodrigo & Coronel, n.d., p. 11). Check the source before you pass anything on.",
       "link": ""
     },
     {
-      "title": "",
-      "text": "",
+      "title": "Ask who is behind the tool",
+      "text": "The AI ethics principles say the public should be told when an algorithm makes decisions that affect them (Rodrigo & Coronel, n.d., p. 11). Ask your school or student council what AI tools it uses and what it does with student data.",
+      "link": ""
+    },
+    {
+      "title": "Close the access gap",
+      "text": "AI benefits pile up for people who already have access and skills (Rodrigo & Coronel, n.d., p. 10). Teach a family member, classmate, or community group a digital skill, and push for inclusive access (Rodrigo & Coronel, n.d., p. 12).",
+      "link": ""
+    },
+    {
+      "title": "Protect habitats near you",
+      "text": "Habitat loss is the biggest driver of biodiversity loss in the Philippines (Cruz, 2018, p. 8). Parks, ecoparks, and even university campuses count as urban biodiversity spots (Cruz, 2018, p. 7), so join a tree planting or clean-up. Support Indigenous-led stewardship too, since 96 of 101 terrestrial Key Biodiversity Areas sit in ancestral domains (Cruz, 2018, p. 11).",
+      "link": ""
+    },
+    {
+      "title": "Join citizen science",
+      "text": "Crowdsourced projects run with professional scientists let anyone contribute (Maini, 2018, p. 9). Discoveries can take generations: gravitational waves needed a century of technology to catch up with Einstein (Guerrero, 2018, p. 7).",
+      "link": ""
+    },
+    {
+      "title": "Cut your energy use and ask for cleaner energy",
+      "text": "Small habits add up, and you can ask your school or local government about cleaner options (Espiritu, 2018, p. 16).",
       "link": ""
     }
   ]

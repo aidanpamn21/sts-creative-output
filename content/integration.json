@@ -1,49 +1,55 @@
 {
-  "note": "6 to 10 threads that appear in 2 or more modules. 'modules' lists module ids (m1 to m4). 'sectors' lists which of academia, industry, government the thread involves.",
+  "note": "Threads that appear in 2 or more modules. 'modules' lists module ids (m1 to m4). 'sectors' lists which of academia, industry, government the thread involves. Text from the team's 'Connections across modules' section.",
+  "alsoCites": ["garcia2018", "zuniga2018", "pielke2004", "indias2018", "maini2018", "rodrigo", "gellynck2018a", "gellynck2018b", "rojas2018", "climatereality2016", "cruz2018"],
   "threads": [
     {
       "id": "who-decides",
       "title": "Who decides",
       "question": "",
-      "modules": [],
-      "sectors": [],
-      "note": "",
+      "modules": ["m1", "m2", "m3", "m4"],
+      "sectors": ["academia", "industry", "government"],
+      "note": [
+        "**Module 1:** Governments and companies decided how patents work. The US pressured South Korea and Brazil into stronger drug patent laws (Garcia et al., 2018, pp. 4–5).",
+        "**Module 2:** Technology takes shape around the groups with a say. The Penny-Farthing bicycle was redesigned because it was unsafe for the elderly and unusable for women in dresses (Zuniga, 2018, p. 2). Conflict theory adds that technology often reflects the interests of dominant groups (Zuniga, 2018, p. 6).",
+        "**Module 3:** Governments settle climate action treaty by treaty, and Kyoto stalled when the US and Russia declined to ratify it (Pielke, 2004, pp. 515, 517).",
+        "**Module 4:** Governments have funded space science since observatories like Paris (1666) and Greenwich (1675) (Indias, 2018, p. 1). The US Congress canceled NASA's SETI program in 1993 as it competed with other projects for budget (Indias, 2018, p. 8).",
+        "This is also the triple helix thread. Academia, industry, and government appear in every module, but the balance between them changes."
+      ],
       "source": "",
       "owner": "Aidan",
-      "status": "draft"
+      "status": "ready"
     },
     {
       "id": "limits-responsibility",
       "title": "Limits and responsibility",
       "question": "",
-      "modules": [],
-      "sectors": [],
-      "note": "",
+      "modules": ["m1", "m2", "m3", "m4"],
+      "sectors": ["academia", "government"],
+      "note": [
+        "**Module 1:** Science can show how something is done, but it cannot say whether we should do it (Maini, 2018, p. 7).",
+        "**Module 2:** Zuniga (2018, p. 8) says science stops short of moral questions. The AI module's ethics principles say humans are \"ultimately responsible and accountable\" for what AI does (Rodrigo & Coronel, n.d., p. 11). On gene editing, Gellynck (2018b, p. 16) asks how far it should be allowed to go.",
+        "**Module 3:** \"just because we can do something does not mean we should do it\" (Gellynck, 2018a, p. 2).",
+        "**Module 4:** Synthetic biology raises the question of whether it should be pursued and with what restrictions (Rojas, 2018, p. 5). The 1967 UN Outer Space Treaty limits contaminating Mars (Rojas, 2018, p. 10)."
+      ],
       "source": "",
       "owner": "Aidan",
-      "status": "draft"
-    },
-    {
-      "id": "evidence-uncertainty",
-      "title": "Evidence and uncertainty",
-      "question": "",
-      "modules": [],
-      "sectors": [],
-      "note": "",
-      "source": "",
-      "owner": "Aidan",
-      "status": "draft"
+      "status": "ready"
     },
     {
       "id": "benefits-costs",
-      "title": "Benefits, and who bears the costs",
+      "title": "Who bears the costs and who benefits",
       "question": "",
-      "modules": [],
-      "sectors": [],
-      "note": "",
+      "modules": ["m1", "m2", "m3", "m4"],
+      "sectors": ["industry", "government"],
+      "note": [
+        "**Module 1:** Patents priced HIV drugs beyond what poorer countries could pay until public pressure forced a compromise in South Africa (Garcia et al., 2018, p. 9).",
+        "**Module 2:** AI creates a \"Matthew Effect,\" where those who already have access pull further ahead (Rodrigo & Coronel, n.d., p. 10). Gellynck (2018b, p. 16) asks how the poor can afford new medical technologies.",
+        "**Module 3:** Typhoon seasons cost the Philippines about 4% of GDP a year (Climate Reality Project, 2016, p. 3).",
+        "**Module 4:** Species loss may run up to 100 times the natural rate (Cruz, 2018, p. 3). About 96 of 101 terrestrial Key Biodiversity Areas lie within Indigenous ancestral domains (Cruz, 2018, p. 11). Protecting these places and the knowledge tied to them falls heavily on the communities living there."
+      ],
       "source": "",
       "owner": "Aidan",
-      "status": "draft"
+      "status": "ready"
     }
   ]
 }

@@ -28,6 +28,7 @@ export default async function sourcesPage() {
     ...CONFIG.MODULES.map((m, i) => [`content/modules/${m}.json`, `Module ${i + 1}`]),
     ...[1, 2, 3, 4].map((n) => [`content/games/game${n}.json`, `Game ${n}`]),
     ["content/integration.json", "Integration Lab"],
+    ["content/calltoaction.json", "Call to action"],
     ["content/extras/rafa.json", "Rafa's page"],
   ];
   const datas = await Promise.all(files.map(([f]) => tryJSON(f, null)));

@@ -99,7 +99,7 @@ function constellation(threads, mods) {
     setChildren(detail,
       h("h3", { class: "constel__title" }, t.title),
       isMissing(t.question) ? placeholder(t.owner, "the question this thread asks") : h("p", { class: "constel__question" }, rich(t.question)),
-      isMissing(t.note) ? placeholder(t.owner, "a short note on how the modules connect here") : h("p", {}, rich(t.note)),
+      isMissing(t.note) ? placeholder(t.owner, "a short note on how the modules connect here") : [t.note].flat().filter((x) => !isMissing(x)).map((x) => h("p", {}, rich(x))),
       !isMissing(t.source) ? h("p", { class: "small" }, cite(t.source, t.page, t.owner)) : null,
       inMods.length
         ? h("p", { class: "constel__where" }, "Appears in: ", inMods.map((m) => h("a", { class: `chip chip--${m}`, href: `module-${mods[m]?.number || m.slice(1)}.html` }, `Module ${mods[m]?.number || m.slice(1)}`)))
