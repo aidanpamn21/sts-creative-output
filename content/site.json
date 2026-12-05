@@ -2,7 +2,7 @@
   "title": "Who Decides? A Journey Through STS 10",
   "shortTitle": "Who Decides?",
   "guidingQuestion": "Who decides how science and technology shape society, and where do we fit in?",
-  "description": "A scroll-through journey across the four modules of STS 10. Explore each module, play a short game, and see which sector you lean on: academia, industry, or government.",
+  "description": "A scroll-through journey across the four modules of STS 10. Explore each module, then test yourself with a short Fact or Myth game.",
   "team": [
     "Aidan",
     "Jayden",
@@ -12,15 +12,15 @@
   "howItWorks": [
     {
       "title": "Explore the map",
-      "text": "Scroll through Modules 1 to 4. Each one is a room with key ideas, a real case, and our own papers."
+      "text": "Scroll through Modules 1 to 4. Each one is a room with key ideas, a real case, and the triple helix lens."
     },
     {
-      "title": "Play a short game",
-      "text": "After the journey, play one 4 minute game. Your choices show which sector you rely on."
+      "title": "Play Fact or Myth",
+      "text": "After the journey, decide whether 6 statements are true or a myth. It takes about 1 minute."
     },
     {
-      "title": "Get your helix profile",
-      "text": "At the end, see whether you leaned on academia, industry, or government, and what you can do next."
+      "title": "See the summary",
+      "text": "See how the modules connect and what you can do next."
     }
   ],
   "nav": [
@@ -114,74 +114,10 @@
   ],
   "extras": [],
   "about": {
-    "concept": {
-      "status": "draft",
-      "draftedBy": "builder",
-      "text": [
-        "*Who Decides?* is a scroll-through journey across the four modules of STS 10. Each module is a room with key ideas, a real case, our own papers, and a short game. The triple helix of academia, industry, and government runs through every room as the thread that connects them."
-      ]
-    },
-    "audience": {
-      "status": "draft",
-      "draftedBy": "builder",
-      "text": [
-        "Fellow STS 10 students: people who are taking the course or have taken it. We use course words, and explain each idea in plain language the first time it appears."
-      ]
-    },
-    "structure": {
-      "status": "draft",
-      "draftedBy": "builder",
-      "text": [
-        "The journey map leads through Modules 1 to 4. Each room ends with a game, and your choices in the games build your helix profile. The Integration Lab shows the threads that link the modules, and the profile page ends with three things you can do."
-      ]
-    },
-    "howToUse": {
-      "status": "draft",
-      "draftedBy": "builder",
-      "text": [
-        "Start at the journey map and go in order, or jump into any room. Play at least one game to unlock your profile. Your progress is saved only in your own browser, and you can clear it at any time from the profile page."
-      ]
-    },
-    "tools": {
-      "status": "draft",
-      "draftedBy": "builder",
-      "text": [
-        "Plain HTML, CSS, and JavaScript, with no framework. Animation with GSAP, ScrollTrigger, and SplitText. Fonts: Newsreader, Atkinson Hyperlegible Next, IBM Plex Mono, and Hanken Grotesk (for numbers). Hosted as a static site."
-      ]
-    },
     "aiUse": {
-      "status": "draft",
+      "status": "ready",
       "owner": "Aidan",
-      "text": ""
-    }
-  },
-  "profile": {
-    "explain": {
-      "academia": {
-        "status": "draft",
-        "draftedBy": "builder",
-        "text": "You trusted knowledge first: research, testing, and teaching. That is a strength, because good decisions need evidence. Knowledge alone can be slow to reach people, so it works best when industry and government help carry it out."
-      },
-      "industry": {
-        "status": "draft",
-        "draftedBy": "builder",
-        "text": "You trusted the people who build and sell things to make progress happen. That is a strength, because ideas need to become real products and services. Speed can leave some people behind, so it works best when research and public rules keep it in check."
-      },
-      "government": {
-        "status": "draft",
-        "draftedBy": "builder",
-        "text": "You trusted public institutions to set rules and look after everyone. That is a strength, because some problems need one plan for all. Rules can be slow and can miss people, so they work best with fresh research and practical builders."
-      },
-      "balanced": {
-        "status": "draft",
-        "draftedBy": "builder",
-        "text": "You spread your trust across all three sectors. No single one carried everything, and none was left out. That is what the triple helix idea describes: each sector covers what the others cannot."
-      }
-    },
-    "whyAllThree": {
-      "status": "draft",
-      "draftedBy": "builder",
-      "text": "Whichever way you leaned, the games showed the same pattern: each sector brings something the others lack. Academia brings knowledge, industry turns it into things people can use, and government sets the rules and looks after the public good."
+      "text": "AI was used to help code this website. All of the content is our own: the topic, ideas, brainstorming, module content, research, the Fact or Myth game, papers, and takeaways."
     }
   },
   "notFound": "That page does not exist. It may have moved."

@@ -96,7 +96,9 @@ async function renderFooter(site) {
   // Who built the site (team.json "builder") and the AI-use note (site.json "about.aiUse"), shown when filled in
   const team = await tryJSON("content/team.json", {});
   const ai = site.about?.aiUse;
-  const aiText = ai && !(ai.status === "draft" && ai.draftedBy === "builder") ? [ai.text].flat().filter((t) => t && String(t).trim()) : [];
+  // The Summary page shows the AI-use note in its own box, so the footer there skips it (no repeat).
+  const onSummary = document.body.dataset.page === "summary";
+  const aiText = ai && !onSummary && !(ai.status === "draft" && ai.draftedBy === "builder") ? [ai.text].flat().filter((t) => t && String(t).trim()) : [];
   host.replaceChildren(
     h(
       "div",

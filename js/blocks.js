@@ -82,8 +82,6 @@ const RENDER = {
     return chip;
   },
 
-  "game-embed": (d) => (isMissing(d.game) ? null : h("div", { class: "game-mount", "data-game": d.game })),
-
   "link-card": (d) =>
     isMissing(d.url)
       ? null

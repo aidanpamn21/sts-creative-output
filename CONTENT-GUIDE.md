@@ -8,7 +8,7 @@ All the words on the site live in the `content/` folder as `.json` files. To cha
 2. **Leave a field empty (`""`) if you don't have it yet.** The site shows a yellow "Content needed from [name]" tag in its place. At launch, empty parts are hidden automatically.
 3. **Every fact needs a source.** Add the source to `content/sources.json` once, then use its key wherever you cite it.
 4. **Set `status`** on what you write: `"draft"` (still writing), `"review"` (ready for a teammate to check), or `"final"` (checked).
-5. **Blue "Draft by the builder" tags** mark text the builder wrote: the profile explanations on the Summary page. Only game 1 is shown (approved); games 2 to 4 stay hidden. **These stay hidden at launch until you review them.** To approve one, read it, fix anything, then change `"status": "draft"` to `"review"` or `"final"`, and delete the line `"draftedBy": "builder"`. Each game file has two of these: one at the top (the whole game) and one inside `"debrief"`.
+5. **Blue "Draft by the builder" tags** mark text the builder wrote. **These stay hidden at launch until you review them.** To approve one, read it, fix anything, then change `"status": "draft"` to `"review"` or `"final"`, and delete the line `"draftedBy": "builder"`.
 6. **PDFs go in `assets/docs/`** and images in `assets/img/`. Use lowercase names with hyphens: `m2-group-paper.pdf`. Before adding a PDF, remove grades, teacher comments, and student ID numbers.
 
 ## Formatting inside text
@@ -72,7 +72,6 @@ To preview on your own computer, open a terminal in the project folder and run `
   "work": [
     { "title": "", "type": "group", "authors": [""], "blurb": "", "file": "assets/docs/" }
   ],
-  "game": "game1",
   "rafa": { "title": "Team contribution: Rafa", "items": [ { "title": "", "text": "", "link": "", "linkLabel": "" } ] },
   "bridge": "",
   "blocks": []
@@ -92,7 +91,6 @@ To preview on your own computer, open a terminal in the project folder and run `
 { "type": "concept-card", "owner": "", "status": "draft", "data": { "term": "", "definition": "", "source": "", "page": "" } }
 { "type": "compare", "owner": "", "status": "draft", "data": { "left": { "title": "", "text": "" }, "right": { "title": "", "text": "" } } }
 { "type": "data-chip", "owner": "", "status": "draft", "data": { "value": "", "label": "", "source": "", "page": "" } }
-{ "type": "game-embed", "owner": "", "status": "draft", "data": { "game": "game5" } }
 { "type": "link-card", "owner": "", "status": "draft", "data": { "url": "", "title": "", "text": "" } }
 ```
 
@@ -149,28 +147,28 @@ To preview on your own computer, open a terminal in the project folder and run `
 }
 ```
 
-### `content/games/gameN.json` (a new game)
+### `content/games/game1.json` (the Fact or Myth game)
+
+The site has one game, on `game.html`. Every word in it comes from this file, so you can change the text without touching code.
 
 ```json
 {
-  "id": "game5", "module": "m1", "title": "", "status": "draft", "owner": "",
-  "intro": { "text": [""], "howToPlay": "", "time": "About 3 minutes" },
-  "steps": [
-    { "type": "choices", "title": "", "prompt": "", "options": [
-      { "id": "a", "label": "", "lean": { "academia": 2 }, "feedback": "", "reactions": [ { "group": "", "text": "" } ] }
-    ] },
-    { "type": "sliders", "title": "", "prompt": "", "pool": 100, "step": 10,
-      "event": { "title": "", "text": "" }, "limits": { "government": { "max": 20 } },
-      "results": { "academia": "", "industry": "", "government": "", "balanced": "" } },
-    { "type": "ranking", "title": "", "prompt": "", "fund": 2, "items": [ { "id": "", "label": "", "detail": "", "adds": "", "lean": {} } ] }
-  ],
-  "outcomes": {
-    "academia": { "title": "", "text": "" }, "industry": { "title": "", "text": "" },
-    "government": { "title": "", "text": "" }, "balanced": { "title": "", "text": "" }
-  },
-  "debrief": { "status": "draft", "text": [""], "concepts": ["term from this module's concepts"] }
+  "id": "game1", "title": "Fact or Myth", "status": "ready",
+  "intro": "6 statements about technology and society. Tap True or Myth.",
+  "hint": "Shown under the first card only.",
+  "labels": { "true": "True", "myth": "Myth", "progress": "{n} of {total}", "score": "Score {score}",
+              "correct": "Correct", "wrong": "Not quite", "answer": "(answer: {answer})",
+              "next": "Next", "seeScore": "See score", "result": "{score} out of {total}", "playAgain": "Play again" },
+  "end": { "text": "Next, see how the modules connect on the [Summary page](summary.html)." },
+  "statements": [
+    { "statement": "", "answer": "true or myth", "explanation": "1 to 2 sentences", "module": "m1" }
+  ]
 }
 ```
+
+- `answer` is `"true"` or `"myth"`. `module` is `m1` to `m4` and shows as a small "Module N" tag.
+- Words in `{curly brackets}` inside `labels` are filled in by the site. Keep them.
+- Add or remove statements freely; the counter and score follow the list.
 
 ### A new page in `extras/`
 

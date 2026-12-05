@@ -1,6 +1,6 @@
 /**
  * pages/journey.js: the hub. One stop per module (from content/modules/mN.json),
- * plus a final stop for the game (game.html) and the Summary (summary.html).
+ * plus a final stop for the Fact or Myth game (game.html) and the Summary (summary.html).
  */
 import { CONFIG } from "../config.js";
 import { h, $ } from "../dom.js";
@@ -41,7 +41,6 @@ function moduleStop(mod, i) {
 }
 
 function finalStop() {
-  const played = !!progress.get().games.game1;
   return h(
     "li",
     { class: "stop stop--final" },
@@ -50,12 +49,12 @@ function finalStop() {
       "article",
       { class: "stop__card" },
       h("p", { class: "stop__num" }, "After the journey"),
-      h("h2", { class: "stop__title" }, "The game and your summary"),
-      h("p", { class: "stop__theme" }, "Play one short game, the Triple Helix Budget, then see which sector you leaned on and the threads that run through all four modules."),
-      h("p", { class: "stop__lock", id: "lock-note" }, played ? "You have played the game. Your summary is ready." : "About 4 minutes. Your choices build your summary."),
+      h("h2", { class: "stop__title" }, "The game and the summary"),
+      h("p", { class: "stop__theme" }, "Play Fact or Myth, then see the threads that run through all four modules and what you can do next."),
+      h("p", { class: "stop__lock", id: "lock-note" }, "About 1 minute."),
       h("div", { class: "stop__foot" },
-        h("a", { class: played ? "btn btn--ghost" : "btn", href: "game.html" }, played ? "Play the game again" : "Play the game"),
-        h("a", { class: played ? "btn" : "btn btn--ghost", href: "summary.html" }, "See your summary"))
+        h("a", { class: "btn", href: "game.html" }, "Play the game"),
+        h("a", { class: "btn btn--ghost", href: "summary.html" }, "See the summary"))
     )
   );
 }

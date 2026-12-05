@@ -830,3 +830,40 @@ body:is([data-page="summary"], [data-page="reflections"], [data-page="sources"],
 .threads__list .thread h3 { margin-bottom: var(--s-2); }
 .game__closing-list { padding-left: 1.2em; display: grid; gap: var(--s-3); }
 .reflections + .team-papers, .team-papers + .about-section { margin-top: var(--s-8); }
+
+/* ==========================================================================
+   Fact or Myth game (game.html). Uses the existing game panel, buttons and chips.
+   Correct uses the site's teal (government glow); "Not quite" uses the site's rose (Module 1 bright).
+   ========================================================================== */
+.fom__card { touch-action: pan-y; transition: transform var(--dur-fast) var(--ease-out); }
+.fom__card.is-dragging { transition: none; }
+.fom__bar { margin-bottom: var(--s-4); }
+.fom__score { color: var(--night-ink); }
+.fom__statement {
+  font-family: var(--font-display); font-size: var(--fs-h2); line-height: 1.25;
+  margin: 0 0 var(--s-5); max-width: 36ch;
+}
+.fom__statement:focus, .fom__statement:focus-visible { outline: none; } /* headings take focus only so screen readers move with the game */
+.fom__choices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.fom__btn { width: 100%; min-height: 52px; justify-content: center; font-size: var(--fs-body); }
+.fom__btn[disabled] { opacity: 0.4; }
+.fom__btn.is-chosen[disabled] { opacity: 1; box-shadow: 0 0 0 2px var(--night-ink); }
+.fom__card.is-leaning-true .fom__btn--true, .fom__card.is-leaning-myth .fom__btn--myth { box-shadow: 0 0 0 2px var(--night-ink); }
+.fom__hint { margin: var(--s-3) 0 0; }
+.fom__feedback:empty { display: none; }
+.fom__feedback {
+  margin-top: var(--s-5); padding: var(--s-4); border-radius: var(--radius-m);
+  border: 1px solid var(--night-line); border-left-width: 4px;
+}
+.fom__feedback.is-correct { border-left-color: var(--government-glow); background: color-mix(in srgb, var(--government-glow) 12%, transparent); }
+.fom__feedback.is-wrong { border-left-color: var(--m1-bright); background: color-mix(in srgb, var(--m1-bright) 12%, transparent); }
+.fom__feedback.is-correct .fom__verdict strong { color: var(--government-glow); }
+.fom__feedback.is-wrong .fom__verdict strong { color: var(--m1-bright); }
+.fom__feedback p { margin: 0 0 var(--s-2); }
+.fom__feedback p:last-child { margin-bottom: 0; }
+.fom__tag { margin-top: var(--s-3); }
+.fom__next { display: flex; width: 100%; justify-content: center; margin-top: var(--s-4); min-height: 52px; }
+.fom__result { font-family: var(--font-display); font-size: var(--fs-h1); margin: 0 0 var(--s-4); }
+.fom__result:focus, .fom__result:focus-visible { outline: none; }
+.fom .btn:focus-visible { outline: var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .fom__card { transition: none; } }

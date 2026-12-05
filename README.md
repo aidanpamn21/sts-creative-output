@@ -18,7 +18,7 @@ Then open http://localhost:8000.
 ## Before launch
 
 1. In `js/config.js`, set `SHOW_PLACEHOLDERS: false` and `DEBUG: false`.
-2. Review every builder draft (blue tags): the profile explanations on the Summary page. The site shows one game (game1, approved); games 2 to 4 stay as hidden drafts. Anything still marked `"draftedBy": "builder"` is hidden at launch.
+2. Anything still marked `"draftedBy": "builder"` is hidden at launch. The game (Fact or Myth) lives in `content/games/game1.json`.
 3. If the site moves to a new address, update the `og:image` and `og:url` tags at the top of each page (they hold the full address so link previews work).
 
 ## How it is built

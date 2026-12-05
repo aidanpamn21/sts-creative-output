@@ -1,122 +1,61 @@
 {
-  "status": "ready",
-  "owner": "",
   "id": "game1",
-  "module": "m1",
-  "title": "Triple Helix Budget",
-  "stepWord": "round",
-  "intro": {
-    "text": [
-      "You lead a made-up national project to develop a low-cost water filter that families can use at home.",
-      "Each round, you split 100 points of effort between academia (universities and researchers), industry (companies that make and sell things), and government (agencies that fund and set rules). Between rounds, something changes and you have to adapt."
-    ],
-    "howToPlay": "Move the three sliders until all 100 points are placed, then lock in the round. There are three rounds.",
-    "time": "About 4 minutes"
+  "title": "Fact or Myth",
+  "status": "ready",
+  "intro": "6 statements about technology and society. Tap True or Myth.",
+  "hint": "On a phone, swipe right for True or left for Myth. On a keyboard, press T or M, or the right or left arrow.",
+  "labels": {
+    "true": "True",
+    "myth": "Myth",
+    "progress": "{n} of {total}",
+    "score": "Score {score}",
+    "correct": "Correct",
+    "wrong": "Not quite",
+    "answer": "(answer: {answer})",
+    "next": "Next",
+    "seeScore": "See score",
+    "result": "{score} out of {total}",
+    "playAgain": "Play again"
   },
-  "steps": [
+  "end": {
+    "text": "Next, see how the modules connect on the [Summary page](summary.html)."
+  },
+  "statements": [
     {
-      "type": "sliders",
-      "title": "Round 1: Getting started",
-      "prompt": "Where do you put your effort first?",
-      "pool": 100,
-      "step": 10,
-      "results": {
-        "academia": "The lab tests go well and you learn a lot, but no one is ready to make the filter yet.",
-        "industry": "A company builds a prototype quickly, but it has not been tested carefully.",
-        "government": "Funding and safety rules are in place early, but there is little new research behind them.",
-        "balanced": "Every sector moves a little. Progress is slower, but nothing is left behind."
-      }
+      "statement": "Technology develops on its own path, and society just has to adapt.",
+      "answer": "myth",
+      "explanation": "Users shape technology. The Penny-Farthing bicycle was redesigned because it was unsafe for elderly riders and unusable for women in dresses (SCOT, Zuniga 2018).",
+      "module": "m2"
     },
     {
-      "type": "sliders",
-      "title": "Round 2: Funding freeze",
-      "event": {
-        "title": "Funding freeze",
-        "text": "The government budget for the project is frozen this round. Government can take at most 20 points."
-      },
-      "prompt": "With less government support, how do you rebalance?",
-      "pool": 100,
-      "step": 10,
-      "limits": {
-        "government": {
-          "max": 20
-        }
-      },
-      "results": {
-        "academia": "Universities keep the research going, but without public funding they cannot scale it up.",
-        "industry": "Companies step in to keep things moving, and they start asking who will own the design.",
-        "government": "You kept government as involved as the freeze allowed. The project slows but keeps its public goals.",
-        "balanced": "Academia and industry cover the gap together, and the project keeps moving."
-      }
+      "statement": "New technologies spread only because inventors push them onto people.",
+      "answer": "myth",
+      "explanation": "Some technologies are pushed by inventors (technology push), but others are pulled by what people need (demand pull).",
+      "module": "m2"
     },
     {
-      "type": "sliders",
-      "title": "Round 3: A partner leaves",
-      "event": {
-        "title": "A company pulls out",
-        "text": "Your main industry partner leaves the project. Industry can take at most 20 points this round."
-      },
-      "prompt": "The filter is almost ready. How do you finish?",
-      "pool": 100,
-      "step": 10,
-      "limits": {
-        "industry": {
-          "max": 20
-        }
-      },
-      "results": {
-        "academia": "Researchers finish the design and publish it, but no one is lined up to make it in large numbers.",
-        "industry": "The smaller companies left do what they can. Production is slow.",
-        "government": "Government steps in to fund production. The filter reaches more families, but more slowly than a company might.",
-        "balanced": "The remaining partners share the last push, and the filter reaches its first families."
-      }
+      "statement": "Functionalism and conflict theory give the same view of technology in society.",
+      "answer": "myth",
+      "explanation": "Functionalism looks at how technology keeps society running, while conflict theory asks who gains and who loses from it.",
+      "module": "m2"
+    },
+    {
+      "statement": "Universities can contribute to national development by working with industry and government.",
+      "answer": "true",
+      "explanation": "This is the triple helix (academe, industry, government), shown in the PIPAC case from the Module 1 reading.",
+      "module": "m1"
+    },
+    {
+      "statement": "A natural hazard like a typhoon is enough by itself to cause a disaster.",
+      "answer": "myth",
+      "explanation": "A disaster comes from a hazard meeting people who are exposed and vulnerable, so what society does before the event matters.",
+      "module": "m3"
+    },
+    {
+      "statement": "Evolution means individuals change during their lifetime to fit their environment.",
+      "answer": "myth",
+      "explanation": "Evolution works on populations over many generations, not on one individual's lifetime.",
+      "module": "m4"
     }
-  ],
-  "closing": {
-    "label": "After round 3",
-    "title": "Who was not in the budget",
-    "text": "Your 100 points only ever went to three groups: academia, industry, and government. Some of the people this project was for never got a share or a say.",
-    "list": [
-      {
-        "who": "The families who would use the filter.",
-        "why": "They would drink the water, but no one asked how they store it, what they can pay, or whether the filter fits their homes."
-      },
-      {
-        "who": "Barangays and local health workers.",
-        "why": "They would see first whether the filter actually works, and they know which households need it most."
-      },
-      {
-        "who": "Community groups and NGOs.",
-        "why": "They often reach the places that companies and agencies do not."
-      }
-    ],
-    "after": "The triple helix is a useful model, but it has only three strands. Who decides also means asking who is missing from the table."
-  },
-  "outcomes": {
-    "academia": {
-      "title": "You leaned on academia",
-      "text": "Your project knew a lot and tested carefully, but it struggled to get the filter into people's hands."
-    },
-    "industry": {
-      "title": "You leaned on industry",
-      "text": "Your project moved fast and built things, but it was exposed when a company partner left."
-    },
-    "government": {
-      "title": "You leaned on government",
-      "text": "Your project had steady funding and clear rules, but it was hit hardest when the budget froze."
-    },
-    "balanced": {
-      "title": "You kept all three strands working",
-      "text": "No single setback stopped you, because the other sectors could carry more for a while."
-    }
-  },
-  "debrief": {
-    "status": "ready",
-    "owner": "",
-    "text": [
-      "In this simplified model, progress depended on how the three sectors worked together. When one sector was cut, the others had to carry more, and how well they could do that depended on your earlier choices.",
-      "This is the idea behind the triple helix that runs through this site: academia, industry, and government each bring something the others cannot."
-    ],
-    "concepts": []
-  }
+  ]
 }

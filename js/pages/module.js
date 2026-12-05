@@ -127,7 +127,7 @@ function bridge(mod, nextMod) {
   const n = mod.number;
   const next = n < 4
     ? { href: `module-${n + 1}.html`, label: `Next: Module ${n + 1}`, name: nextMod?.title }
-    : { href: "game.html", label: "Next: The game", name: "Triple Helix Budget" };
+    : { href: "game.html", label: "Next: The game", name: "Fact or Myth" };
   return h(
     "nav",
     { class: "room-bridge band band--accent", "aria-label": "Next room" },
