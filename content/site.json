@@ -105,11 +105,6 @@
       "id": "sources",
       "title": "Sources",
       "href": "sources.html"
-    },
-    {
-      "id": "rafa",
-      "title": "Rafa's contribution",
-      "href": "extras/rafa.html"
     }
   ],
   "extras": [],
@@ -117,7 +112,7 @@
     "aiUse": {
       "status": "ready",
       "owner": "Aidan",
-      "text": "AI was used to help code this website. All of the content is our own: the topic, ideas, brainstorming, module content, research, the Fact or Myth game, papers, and takeaways."
+      "text": "AI was used to help code this website. All of the content is our own: the topic, ideas, brainstorming, design, features, module content, research, the Fact or Myth game, and takeaways."
     }
   },
   "notFound": "That page does not exist. It may have moved."

@@ -33,7 +33,6 @@ Plain HTML, CSS, and JavaScript. No build step, no framework, no backend. All pa
 | `js/vendor/` | GSAP, ScrollTrigger, SplitText 3.15.1 (local copies, no CDN) |
 | `content/` | All site text, games, sources, team |
 | `assets/` | `fonts/` (self-hosted), `img/`, `icons/`, `docs/` (team PDFs only) |
-| `extras/` | Extra pages (Rafa's page is here) |
 
 ## Credits
 

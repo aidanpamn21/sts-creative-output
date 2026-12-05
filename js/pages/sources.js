@@ -29,7 +29,6 @@ export default async function sourcesPage() {
     ["content/games/game1.json", "Game"],
     ["content/integration.json", "Summary"],
     ["content/calltoaction.json", "Call to action"],
-    ["content/extras/rafa.json", "Rafa's page"],
   ];
   const datas = await Promise.all(files.map(([f]) => tryJSON(f, null)));
   // Hidden concepts (past the module page's limit) are not shown, so their sources are not listed

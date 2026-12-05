@@ -72,7 +72,6 @@ To preview on your own computer, open a terminal in the project folder and run `
   "work": [
     { "title": "", "type": "group", "authors": [""], "blurb": "", "file": "assets/docs/" }
   ],
-  "rafa": { "title": "Team contribution: Rafa", "items": [ { "title": "", "text": "", "link": "", "linkLabel": "" } ] },
   "bridge": "",
   "blocks": []
 }
@@ -170,13 +169,3 @@ The site has one game, on `game.html`. Every word in it comes from this file, so
 - Words in `{curly brackets}` inside `labels` are filled in by the site. Keep them.
 - Add or remove statements freely; the counter and score follow the list.
 
-### A new page in `extras/`
-
-1. Copy `extras/rafa.html` to `extras/your-page.html` and change `data-extra="rafa"` to `data-extra="your-page"`, plus the title and description at the top.
-2. Create `content/extras/your-page.json`:
-
-```json
-{ "title": "", "owner": "", "intro": "", "blocks": [] }
-```
-
-3. To put it in the menu, add `{ "id": "your-page", "label": "", "href": "extras/your-page.html" }` to `"nav"` in `content/site.json`.
