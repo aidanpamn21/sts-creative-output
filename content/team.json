@@ -3,7 +3,12 @@
     {
       "name": "Aidan",
       "role": "Project lead",
-      "contributions": []
+      "contributions": [
+        "Created the project outline and delegated tasks.",
+        "Built the website (structure, design, animations, deployment, and final integration), with AI helping write the code.",
+        "Thought of the Fact or Myth game and put it on the site.",
+        "Helped with some of the module content."
+      ]
     },
     {
       "name": "Jayden",

@@ -83,10 +83,10 @@ function example(mod) {
   const ex = mod.example || {};
   if (isHiddenDraft(ex)) return null;
   const has = !isMissing(ex.title) || !isMissing(ex.story);
-  if (!has) return section("example", "A real case", annot(placeholder(mod.owner, "one real-world case: title, short story, image or simple graphic, caption, source key", { block: true })));
+  if (!has) return section("example", "A real case", annot(placeholder(mod.owner, "one real-world case: title, short story, source key", { block: true })));
   const fig = !isMissing(ex.image)
     ? h("figure", {}, h("img", { src: url(ex.image), alt: ex.imageAlt || "", loading: "lazy", decoding: "async" }), !isMissing(ex.caption) ? h("figcaption", {}, rich(ex.caption)) : null)
-    : placeholder(mod.owner, "an image or simple graphic for this case (original, or credited)", { block: true });
+    : null; // The case needs no image
   return section(
     "example",
     "A real case",

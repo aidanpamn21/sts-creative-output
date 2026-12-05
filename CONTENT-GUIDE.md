@@ -36,7 +36,7 @@ The site adds the page number itself when you fill in `page`.
 > Term: Technology push
 > Definition: When a new invention drives change, and people find uses for it after it exists. The opposite of demand pull, where people's needs come first.
 
-**A real-world example** is one specific case (a place, a year, a decision), told in 3 to 5 sentences. Say who decided what, and what happened. Use an image you made yourself or one you are allowed to use, and credit it in the caption.
+**A real-world example** is one specific case (a place, a year, a decision), told in 3 to 5 sentences. Say who decided what, and what happened. No image is needed.
 
 **A quote** must be under 15 words, with its source and page.
 
