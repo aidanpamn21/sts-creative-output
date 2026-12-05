@@ -1,7 +1,7 @@
 /**
  * content-loader.js: loads JSON content files and owns the placeholder rules.
  *
- * Placeholder rules (see CONTENT-GUIDE.md):
+ * Placeholder rules:
  *  - A value is "missing" if it is empty, null, or starts with "TODO".
  *  - Missing content: shows "Content needed from [owner]" in development, hidden at launch.
  *  - Content with "status": "draft" and "draftedBy": "builder" was written by the site builder,

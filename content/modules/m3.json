@@ -11,7 +11,7 @@
     "The good life"
   ],
   "whyItMatters": [
-    "A typhoon is a hazard, but whether it becomes a disaster depends on who is in its path, how vulnerable they are, and how prepared their community is (Gotangco & Favis, 2018, p. 1). The Philippines shows this clearly. The Global Climate Risk Index 2015 ranked it the most affected country, using 2013 data (Climate Reality Project, 2016, p. 2).",
+    "A typhoon is a hazard, but whether it becomes a disaster depends on who is in its path, how vulnerable they are, and how prepared their community is (Gotangco & Favis, 2018, p. 1). The Philippines shows this clearly. The Global Climate Risk Index 2015 ranked it the most affected country, using 2013 data (Climate Reality Project, 2016).",
     "The IPCC says human influence has unequivocally warmed the atmosphere, ocean, and land (IPCC, n.d., p. 1). Humans appeared very late in Earth's history, yet our impact on the Holocene environment has been the most profound (Espiritu, 2018, p. 1). The last reading asks where all this power should be pointed: \"just because we can do something does not mean we should do it\" (Gellynck, 2018a, p. 2)."
   ],
   "concepts": [
@@ -23,7 +23,7 @@
     },
     {
       "term": "Mitigation vs. adaptation",
-      "definition": "Mitigation means cutting or capturing greenhouse gas emissions, while adaptation means making people and ecosystems more resilient to climate effects. Pielke argues that good policy needs both, and that climate debates often turn into fights over science when they are really about politics and economics. The Paris Agreement builds both into each country's plans, called nationally determined contributions (NDCs), which are updated on a five-year cycle (UNFCCC, n.d., p. 2).",
+      "definition": "Mitigation means cutting or capturing greenhouse gas emissions, while adaptation means making people and ecosystems more resilient to climate effects. Pielke argues that good policy needs both, and that climate debates often turn into fights over science when they are really about politics and economics. The Paris Agreement builds both into each country's plans, called nationally determined contributions (NDCs), which are updated on a five-year cycle (UNFCCC, n.d.).",
       "source": "pielke2004",
       "page": "516–517"
     },
@@ -63,8 +63,8 @@
   },
   "helixLens": {
     "academia": "The Ateneo Innovation Center designed a solar-powered water purifier for communities without electricity or clean water. The National Institute of Physics built battery-operated phone chargers from old chargers and distributed them after Haiyan (Gotangco & Favis, 2018, p. 8). The IPCC provides the scientific assessments behind climate policy (Pielke, 2004, p. 515). Schools teach disaster risk reduction, including a Disaster Readiness and Risk Reduction subject in Senior High School (Gotangco & Favis, 2018, p. 14).",
-    "industry": "Industrialization ran on fossil fuels and produced large amounts of waste (Espiritu, 2018, p. 2). Commoner blamed postwar production technologies for pollution (Espiritu, 2018, p. 14). Industry also appears as part of the solution. Under the Paris Agreement, more companies are setting carbon-neutrality targets, and zero-carbon solutions are already competitive in sectors representing 25% of emissions (UNFCCC, n.d., p. 4). Typhoons also cost the Philippine economy about 2% of GDP in damage and another 2% to rebuild (Climate Reality Project, 2016, p. 3).",
-    "government": "The Philippines moved from PD 1566 (1978), which focused on responding to hazard events, to RA 10121 (2010), which shifted toward prevention and addressing vulnerability (Gotangco & Favis, 2018, pp. 4–6). Local governments are expected to build risk information into land-use plans (Gotangco & Favis, 2018, p. 9). The Clean Air Act of 1999 is credited for much of the improvement in Metro Manila's air between 2010 and 2015 (Espiritu, 2018, p. 9). Globally, governments negotiate the treaties, and Pielke shows how the US and Russia held up the Kyoto Protocol while citing scientific uncertainty alongside economic concerns (Pielke, 2004, pp. 515, 517). Under the Paris Agreement, developed countries should take the lead on climate finance, and countries report progress under a transparency framework from 2024 (UNFCCC, n.d., pp. 3–4)."
+    "industry": "Industrialization ran on fossil fuels and produced large amounts of waste (Espiritu, 2018, p. 2). Commoner blamed postwar production technologies for pollution (Espiritu, 2018, p. 14). Industry also appears as part of the solution. Under the Paris Agreement, more companies are setting carbon-neutrality targets, and zero-carbon solutions are already competitive in sectors representing 25% of emissions (UNFCCC, n.d.). Typhoons also cost the Philippine economy about 2% of GDP in damage and another 2% to rebuild (Climate Reality Project, 2016).",
+    "government": "The Philippines moved from PD 1566 (1978), which focused on responding to hazard events, to RA 10121 (2010), which shifted toward prevention and addressing vulnerability (Gotangco & Favis, 2018, pp. 4–6). Local governments are expected to build risk information into land-use plans (Gotangco & Favis, 2018, p. 9). The Clean Air Act of 1999 is credited for much of the improvement in Metro Manila's air between 2010 and 2015 (Espiritu, 2018, p. 9). Globally, governments negotiate the treaties, and Pielke shows how the US and Russia held up the Kyoto Protocol while citing scientific uncertainty alongside economic concerns (Pielke, 2004, pp. 515, 517). Under the Paris Agreement, developed countries should take the lead on climate finance, and countries report progress under a transparency framework from 2024 (UNFCCC, n.d.)."
   },
   "work": [
     {
@@ -100,7 +100,7 @@
         "title": "Case: the Montreal Protocol",
         "text": [
           "CFCs are greenhouse gases that also destroy the ozone layer, raising health concerns like cataracts and skin cancer. Their production and consumption have fallen substantially since the Montreal Protocol, \"one of the most successful\" environmental agreements to date, and scientists expect the ozone layer to recover near mid-century (Espiritu, 2018, p. 9).",
-          "The Paris Agreement built on that kind of success. It was adopted by 195 Parties at COP21 on 12 December 2015, entered into force on 4 November 2016, and aims to hold warming well below 2°C while pursuing 1.5°C (UNFCCC, n.d., pp. 1–2)."
+          "The Paris Agreement built on that kind of success. It was adopted by 195 Parties at COP21 on 12 December 2015, entered into force on 4 November 2016, and aims to hold warming well below 2°C while pursuing 1.5°C (UNFCCC, n.d.)."
         ],
         "source": "espiritu2018",
         "page": "9"

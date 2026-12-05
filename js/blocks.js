@@ -2,7 +2,6 @@
  * blocks.js: renders the optional "blocks" array in a module file.
  * Each block: { "type": "...", "data": { ... }, "owner": "", "status": "draft | review | final" }
  * Unknown types are skipped safely (with a warning in development).
- * See CONTENT-GUIDE.md for a copy-paste example of every type.
  */
 import { h, rich } from "./dom.js";
 import { isMissing, isHiddenDraft, draftTag, placeholder, cite, url, warn } from "./content-loader.js";
@@ -28,7 +27,7 @@ const RENDER = {
 
   quote: (d, b) => {
     if (isMissing(d.text)) return null;
-    if (String(d.text).split(/\s+/).length >= 15) warn(`Quote is 15 words or more; BRIEF.md asks for under 15: "${d.text}"`);
+    if (String(d.text).split(/\s+/).length >= 15) warn(`Quote is 15 words or more; keep quotes under 15: "${d.text}"`);
     return h("figure", { class: "quote-figure" }, h("blockquote", { class: "quote" }, rich(d.text)), h("figcaption", {}, cite(d.source, d.page, b.owner)));
   },
 
