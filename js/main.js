@@ -1,12 +1,11 @@
 /**
  * main.js: runs on every page.
- * 1. Sets up GSAP plugins.  2. Builds header, nav, progress meter and footer from content/site.json.
+ * 1. Sets up GSAP plugins.  2. Builds header, nav and footer from content/site.json.
  * 3. Loads the page's own script from js/pages/<data-page>.js.
  */
 import { CONFIG } from "./config.js";
 import { h, s, $ } from "./dom.js";
 import { tryJSON, url, warn, getSources } from "./content-loader.js";
-import { progress } from "./progress.js";
 import { initMotion } from "./motion.js";
 import { initTransitions } from "./router-transitions.js";
 import { createStarfield } from "./starfield.js";
@@ -80,34 +79,11 @@ function renderHeader(site, pageNavId) {
     if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
 
-  // One pip: the site has one game (content/games/game1.json)
-  const pips = [h("span", { class: "progress-meter__pip", "data-m": "game1" })];
-  const meterLong = h("span", { class: "pm-long" });
-  const meterShort = h("span", { class: "pm-short" });
-  const meterText = h("span", { class: "progress-meter__text" }, meterLong, meterShort);
-  const meter = h(
-    "a",
-    { class: "progress-meter", href: url("game.html"), "aria-live": "polite" },
-    h("span", { class: "progress-meter__pips", "aria-hidden": "true" }, pips),
-    meterText
-  );
-  const updateMeter = () => {
-    const n = progress.get().games.game1 ? 1 : 0;
-    pips[0].classList.toggle("is-done", !!n);
-    meterLong.textContent = `${n} of 1 game`;
-    meterShort.textContent = `${n}/1 game`;
-    meter.href = url(n ? "summary.html" : "game.html");
-    meter.setAttribute("aria-label", n ? "Game played. Open your summary." : "Game not played yet. Open the game.");
-  };
-  updateMeter();
-  window.addEventListener("progress:change", updateMeter);
-
   host.replaceChildren(
     h(
       "div",
       { class: "site-header__inner" },
       h("a", { class: "site-title", href: url("index.html") }, helixMark(), site.shortTitle || site.title),
-      meter,
       toggle,
       nav
     )
