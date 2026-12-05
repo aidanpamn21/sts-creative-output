@@ -8,7 +8,7 @@ Paste this whole file into Claude Code as the first message, or save it as `BRIE
 
 - **What:** An interactive, animated website that serves as the creative output for the STS 10 (Science, Technology, and Society) Module 5 summative at Ateneo de Manila University. A separate 3-page summary essay is written by the team and is not part of this build.
 - **Due:** Sat Dec 5, 2026, 11:59 pm (Manila). Target: live and tested by Dec 4.
-- **Team:** Aidan (project lead), Jayden, Rafa. Module content is written by the teammates. The builder (a family member working with Claude Code) builds the site and the engine.
+- **Team:** Aidan (project lead), Jayden, Rafa. Module content is written by the teammates.
 - **Audience:** Fellow STS 10 students (people who have taken or are taking the course). Use course vocabulary, but explain each concept in 1 to 2 plain sentences the first time it appears.
 - **Core idea:** A scroll-driven **journey map** from Module 1 to Module 4. Each module is a "room" with key concepts, the team's own papers, and one short mini-game. **Triple helix** (academia, industry, government) runs through every module as the connecting thread. A final screen shows which sector the visitor leaned on most across the 4 games and ends with a call to action.
 - **Guiding question (shown on the landing page):** *Who decides how science and technology shape society, and where do we fit in?*
