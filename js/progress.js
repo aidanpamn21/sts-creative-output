@@ -58,7 +58,6 @@ export const progress = {
   saveGame(gameId, moduleId, result) {
     const s = read();
     s.games[gameId] = { module: moduleId, ...result, at: Date.now() };
-    s.visited[moduleId] = true;
     write(s);
   },
   gameFor(moduleId) {

@@ -32,6 +32,10 @@ export default async function sourcesPage() {
     ["content/extras/rafa.json", "Rafa's page"],
   ];
   const datas = await Promise.all(files.map(([f]) => tryJSON(f, null)));
+  // Hidden concepts (past the module page's limit) are not shown, so their sources are not listed
+  datas.forEach((d) => {
+    if (d && Array.isArray(d.concepts)) d.concepts = d.concepts.filter((c) => !isMissing(c?.term)).slice(0, CONFIG.MAX_CONCEPTS || 3);
+  });
   const used = new Map();
   datas.forEach((d, i) => collectKeys(d, files[i][1], used));
   const all = await getSources();

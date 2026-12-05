@@ -14,7 +14,7 @@ import { conceptEntry, renderBlock } from "../blocks.js";
 import { motif } from "../motifs.js";
 import { reveal, revealHeadline } from "../motion.js";
 
-const MAX_CONCEPTS = 3;
+const MAX_CONCEPTS = CONFIG.MAX_CONCEPTS || 3;
 const SECTOR_LABEL = { academia: "Academia", industry: "Industry", government: "Government" };
 
 /** Build a section; returns null if it has nothing to show. */

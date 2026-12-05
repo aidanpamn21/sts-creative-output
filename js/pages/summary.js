@@ -4,7 +4,7 @@
  *    Before the game is played, a short note points to the Game page.
  * 2. Threads across the modules: content/integration.json, as a plain list.
  * 3. What you can do next: content/calltoaction.json.
- * 4. About this site: who built it and how AI was used (team.json "builder", site.json "about.aiUse").
+ * 4. About this site: shown once the AI-use note (site.json "about.aiUse") is written, with the builder line (team.json "builder").
  */
 import { CONFIG } from "../config.js";
 import { h, rich, $, setChildren } from "../dom.js";
@@ -19,7 +19,7 @@ const HEADLINE = {
   academia: "You leaned on academia",
   industry: "You leaned on industry",
   government: "You leaned on government",
-  balanced: "You kept all three in balance",
+  balanced: "You kept all three strands working",
 };
 
 function draftText(obj, owner, what) {
@@ -102,7 +102,6 @@ function threadsSection(integration, mods) {
     "section",
     { class: "profile-section threads", "aria-labelledby": "threads-h" },
     h("h2", { id: "threads-h" }, "Threads across the four modules"),
-    h("p", {}, "The same questions came back in every module. Academia, industry, and government show up in all four, but the balance between them changes."),
     h("ol", { class: "threads__list" }, items)
   );
 }
@@ -111,8 +110,9 @@ function threadsSection(integration, mods) {
 function aboutNote(site, team) {
   const ai = site.about?.aiUse;
   const aiText = ai && !isHiddenDraft(ai) && !isMissing(ai.text) ? [ai.text].flat().map((p) => h("p", {}, rich(p))) : placeholder(ai?.owner || "Aidan", "the AI-use note (site.json, about.aiUse): what AI was used for, and what the team wrote and checked themselves");
+  // Until the AI-use note is written, the builder line shows only in the footer (no repeat here)
+  if (!ai || isHiddenDraft(ai) || isMissing(ai.text)) return aiText ? h("section", { class: "profile-section", "aria-labelledby": "site-h" }, h("h2", { id: "site-h" }, "About this site"), aiText) : null;
   const builder = !isMissing(team.builder?.text) ? h("p", {}, rich(team.builder.text)) : null;
-  if (!builder && !aiText) return null;
   return h("section", { class: "profile-section", "aria-labelledby": "site-h" }, h("h2", { id: "site-h" }, "About this site"), builder, aiText);
 }
 

@@ -4,6 +4,7 @@
   "id": "game1",
   "module": "m1",
   "title": "Triple Helix Budget",
+  "stepWord": "round",
   "intro": {
     "text": [
       "You lead a made-up national project to develop a low-cost water filter that families can use at home.",

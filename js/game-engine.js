@@ -39,6 +39,7 @@ class Game {
     this.g = game;
     this.moduleId = moduleId;
     this.steps = (game.steps || []).filter((st) => !isHiddenDraft(st));
+    this.word = game.stepWord || "step";
     this.reset();
 
     this.stage = h("div", { class: "game__stage" });
@@ -101,7 +102,7 @@ class Game {
       title,
       isMissing(it.text) ? placeholder(this.g.owner, "game introduction", { block: true }) : [it.text].flat().map((p) => h("p", {}, rich(p))),
       !isMissing(it.howToPlay) ? h("p", { class: "game__how" }, h("strong", {}, "How to play: "), rich(it.howToPlay)) : null,
-      h("p", { class: "small muted" }, [it.time, `${this.steps.length} steps`].filter(Boolean).join(", "), ". No timer, take your time."),
+      h("p", { class: "small muted" }, [it.time, `${this.steps.length} ${this.word}s`].filter(Boolean).join(", "), ". No timer, take your time."),
       prev ? h("p", { class: "game__prev" }, `You finished this game before and leaned toward ${LABEL[prev.dominant].toLowerCase()}. Playing again replaces that result.`) : null,
       h("div", { class: "btn-row" }, start)
     );
@@ -117,7 +118,7 @@ class Game {
       return this.outcome();
     }
     const st = this.steps[this.i];
-    this.stepLabel.textContent = `Step ${this.i + 1} of ${this.steps.length}`;
+    this.stepLabel.textContent = `${this.word[0].toUpperCase()}${this.word.slice(1)} ${this.i + 1} of ${this.steps.length}`;
     const fn = { choices: this.choices, sliders: this.sliders, ranking: this.ranking }[st.type];
     if (!fn) {
       if (CONFIG.DEBUG) console.warn(`[game] Unknown step type "${st.type}" skipped.`);
