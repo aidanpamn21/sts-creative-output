@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About the project | Who Decides? A Journey Through STS 10</title>
-  <meta name="description" content="About this project: concept, audience, structure, team contributions, tools, and how we used AI.">
+  <title>Summary | Who Decides? A Journey Through STS 10</title>
+  <meta name="description" content="Your helix profile from the game, the threads that run through all four modules, and things you can do next.">
   <meta name="theme-color" content="#0B1230">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="About the project | Who Decides? A Journey Through STS 10">
-  <meta property="og:description" content="About this project: concept, audience, structure, team contributions, tools, and how we used AI.">
+  <meta property="og:title" content="Summary | Who Decides? A Journey Through STS 10">
+  <meta property="og:description" content="Your helix profile from the game, the threads that run through all four modules, and things you can do next.">
   <meta property="og:image" content="https://aidanpamn21.github.io/sts-creative-output/assets/img/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://aidanpamn21.github.io/sts-creative-output/about.html">
+  <meta property="og:url" content="https://aidanpamn21.github.io/sts-creative-output/summary.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/atkinson-next-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,20 +31,24 @@
   <link rel="modulepreload" href="js/motion.js">
   <link rel="modulepreload" href="js/router-transitions.js">
   <link rel="modulepreload" href="js/starfield.js">
-  <link rel="modulepreload" href="js/pages/about.js">
+  <link rel="modulepreload" href="js/pages/summary.js">
+  <link rel="modulepreload" href="js/helix-canvas.js">
   <link rel="preload" href="content/site.json" as="fetch" crossorigin>
   <link rel="preload" href="content/sources.json" as="fetch" crossorigin>
+  <link rel="preload" href="content/games/game1.json" as="fetch" crossorigin>
+  <link rel="preload" href="content/integration.json" as="fetch" crossorigin>
+  <link rel="preload" href="content/calltoaction.json" as="fetch" crossorigin>
   <link rel="preload" href="content/team.json" as="fetch" crossorigin>
   <script type="module" src="js/main.js"></script>
 </head>
-<body data-page="about">
+<body data-page="summary" data-nav="summary">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="site-header"></header>
-  <main id="main" class="page page--about" tabindex="-1">
+  <main id="main" class="page page--profile page--summary" tabindex="-1">
     <header class="page-head">
-      <h1 id="page-title">About the project</h1>
+      <h1 id="page-title">Summary</h1>
     </header>
-    <div id="page-root" class="sheet sheet--text"></div>
+    <div id="page-root"></div>
   </main>
   <footer class="site-footer" id="site-footer"></footer>
 </body>

@@ -26,8 +26,8 @@ function collectKeys(obj, where, out) {
 export default async function sourcesPage() {
   const files = [
     ...CONFIG.MODULES.map((m, i) => [`content/modules/${m}.json`, `Module ${i + 1}`]),
-    ...[1, 2, 3, 4].map((n) => [`content/games/game${n}.json`, `Game ${n}`]),
-    ["content/integration.json", "Integration Lab"],
+    ["content/games/game1.json", "Game"],
+    ["content/integration.json", "Summary"],
     ["content/calltoaction.json", "Call to action"],
     ["content/extras/rafa.json", "Rafa's page"],
   ];

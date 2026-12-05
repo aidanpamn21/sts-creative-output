@@ -8,7 +8,7 @@ All the words on the site live in the `content/` folder as `.json` files. To cha
 2. **Leave a field empty (`""`) if you don't have it yet.** The site shows a yellow "Content needed from [name]" tag in its place. At launch, empty parts are hidden automatically.
 3. **Every fact needs a source.** Add the source to `content/sources.json` once, then use its key wherever you cite it.
 4. **Set `status`** on what you write: `"draft"` (still writing), `"review"` (ready for a teammate to check), or `"final"` (checked).
-5. **Blue "Draft by the builder" tags** mark text the builder wrote: the four games, the About page wording, and the profile explanations. **These stay hidden at launch until you review them.** To approve one, read it, fix anything, then change `"status": "draft"` to `"review"` or `"final"`, and delete the line `"draftedBy": "builder"`. Each game file has two of these: one at the top (the whole game) and one inside `"debrief"`.
+5. **Blue "Draft by the builder" tags** mark text the builder wrote: the profile explanations on the Summary page. Only game 1 is shown (approved); games 2 to 4 stay hidden. **These stay hidden at launch until you review them.** To approve one, read it, fix anything, then change `"status": "draft"` to `"review"` or `"final"`, and delete the line `"draftedBy": "builder"`. Each game file has two of these: one at the top (the whole game) and one inside `"debrief"`.
 6. **PDFs go in `assets/docs/`** and images in `assets/img/`. Use lowercase names with hyphens: `m2-group-paper.pdf`. Before adding a PDF, remove grades, teacher comments, and student ID numbers.
 
 ## Formatting inside text

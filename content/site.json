@@ -2,7 +2,7 @@
   "title": "Who Decides? A Journey Through STS 10",
   "shortTitle": "Who Decides?",
   "guidingQuestion": "Who decides how science and technology shape society, and where do we fit in?",
-  "description": "A scroll-through journey across the four modules of STS 10. Explore each module, play four short games, and see which sector you lean on: academia, industry, or government.",
+  "description": "A scroll-through journey across the four modules of STS 10. Explore each module, play a short game, and see which sector you lean on: academia, industry, or government.",
   "team": [
     "Aidan",
     "Jayden",
@@ -15,8 +15,8 @@
       "text": "Scroll through Modules 1 to 4. Each one is a room with key ideas, a real case, and our own papers."
     },
     {
-      "title": "Play four short games",
-      "text": "Each room has a 3 to 5 minute game. Your choices show which sector you rely on."
+      "title": "Play a short game",
+      "text": "After the journey, play one 4 minute game. Your choices show which sector you rely on."
     },
     {
       "title": "Get your helix profile",
@@ -35,14 +35,14 @@
       "href": "journey.html"
     },
     {
-      "id": "integration",
-      "label": "Integration",
-      "href": "integration.html"
+      "id": "game",
+      "label": "Game",
+      "href": "game.html"
     },
     {
-      "id": "profile",
-      "label": "Profile",
-      "href": "profile.html"
+      "id": "summary",
+      "label": "Summary",
+      "href": "summary.html"
     },
     {
       "id": "reflections",
@@ -53,11 +53,6 @@
       "id": "sources",
       "label": "Sources",
       "href": "sources.html"
-    },
-    {
-      "id": "about",
-      "label": "About",
-      "href": "about.html"
     }
   ],
   "pages": [
@@ -92,14 +87,14 @@
       "href": "module-4.html"
     },
     {
-      "id": "integration",
-      "title": "Integration Lab",
-      "href": "integration.html"
+      "id": "game",
+      "title": "The game",
+      "href": "game.html"
     },
     {
-      "id": "profile",
-      "title": "Your Helix Profile",
-      "href": "profile.html"
+      "id": "summary",
+      "title": "Summary",
+      "href": "summary.html"
     },
     {
       "id": "reflections",
@@ -110,11 +105,6 @@
       "id": "sources",
       "title": "Sources",
       "href": "sources.html"
-    },
-    {
-      "id": "about",
-      "title": "About the project",
-      "href": "about.html"
     },
     {
       "id": "rafa",

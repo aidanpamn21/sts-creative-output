@@ -500,14 +500,14 @@
 }
 .page-head .lead { color: var(--night-soft); max-width: 46ch; }
 /* Profile: the page title becomes a small label, so "You leaned on ..." is the headline */
-[data-page="profile"] .page-head { padding: var(--s-6) 0 0; }
-[data-page="profile"] .page-head h1 { font-family: var(--font-mono); font-size: var(--fs-small); font-weight: 400; letter-spacing: 0.02em; color: var(--government-glow); margin: 0; }
-[data-page="profile"] .profile.band--night { margin-top: 0; padding-top: var(--s-4); }
+[data-page="summary"] .page-head, [data-page="profile"] .page-head { padding: var(--s-6) 0 0; }
+[data-page="summary"] .page-head h1, [data-page="profile"] .page-head h1 { font-family: var(--font-mono); font-size: var(--fs-small); font-weight: 400; letter-spacing: 0.02em; color: var(--government-glow); margin: 0; }
+[data-page="summary"] .profile.band--night, [data-page="profile"] .profile.band--night { margin-top: 0; padding-top: var(--s-4); }
 .profile-sheet .profile-section:first-child { margin-top: 0; }
 .profile-locked p { color: var(--ink); }
 
 /* Module pages end with the color "Next" block, so no empty strip before the footer */
-[data-page="module"] .page { padding-bottom: 0; }
+:is([data-page="module"], [data-page="game"]) .page { padding-bottom: 0; }
 .room-bridge.band--accent { margin-bottom: 0; }
 .room-bridge__label { display: block; margin-bottom: var(--s-2); }
 
@@ -580,7 +580,7 @@
 .band--tint::before { background: radial-gradient(ellipse 75% 65% at 40% 40%, color-mix(in srgb, var(--accent-bright) 14%, transparent), transparent 72%); }
 
 /* Profile */
-[data-page="profile"] .page-head h1 { max-width: none; line-height: 1.4; }
+[data-page="summary"] .page-head h1, [data-page="profile"] .page-head h1 { max-width: none; line-height: 1.4; }
 .profile-locked__title {
   font-size: clamp(2.75rem, 8vw, 6rem); font-weight: 400; letter-spacing: -0.035em; line-height: 0.95;
   color: var(--night-ink); margin: var(--s-4) auto 0; max-width: 14ch; text-align: center;
@@ -598,8 +598,8 @@
 /* Module rooms keep one left edge, lined up with the room title */
 .room-sheet { margin-inline: 0; }
 /* Inner pages: the title is centred over its centred sheet */
-body:is([data-page="integration"], [data-page="reflections"], [data-page="sources"], [data-page="about"], [data-page="extras"], [data-page="profile"]) .page-head { text-align: center; }
-body:is([data-page="integration"], [data-page="reflections"], [data-page="sources"], [data-page="about"], [data-page="extras"], [data-page="profile"]) .page-head :is(h1, .lead) { margin-inline: auto; }
+body:is([data-page="summary"], [data-page="reflections"], [data-page="sources"], [data-page="extras"]) .page-head { text-align: center; }
+body:is([data-page="summary"], [data-page="reflections"], [data-page="sources"], [data-page="extras"]) .page-head :is(h1, .lead) { margin-inline: auto; }
 /* Phones: paper runs edge to edge, so text lines up with titles at the 16px margin */
 @media (max-width: 47.99rem) {
   .sheet { margin-inline: calc(-1 * var(--gutter)); max-width: none; border-radius: 0; padding: var(--s-6) var(--gutter); box-shadow: none; }
@@ -824,3 +824,9 @@ body:is([data-page="integration"], [data-page="reflections"], [data-page="source
 .band--night .lens__item { padding: var(--s-4); background: color-mix(in srgb, var(--c) 7%, transparent); border-radius: 0 0 var(--radius-m) var(--radius-m); box-shadow: none; }
 /* Module header on tablets and phones: no tall empty space above the title */
 @media (max-width: 63.99rem) { .room-head { min-height: 0; padding-top: var(--s-8); } }
+
+/* Site trim: Summary threads as a plain list, game closing list, team papers on Reflections (existing tokens only) */
+.threads__list { list-style: none; padding: 0; margin: var(--s-5) 0 0; display: grid; gap: var(--s-6); }
+.threads__list .thread h3 { margin-bottom: var(--s-2); }
+.game__closing-list { padding-left: 1.2em; display: grid; gap: var(--s-3); }
+.reflections + .team-papers, .team-papers + .about-section { margin-top: var(--s-8); }

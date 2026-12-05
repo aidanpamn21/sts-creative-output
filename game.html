@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Integration Lab | Who Decides? A Journey Through STS 10</title>
-  <meta name="description" content="How the four STS 10 modules connect: shared threads, and where academia, industry, and government show up in each.">
+  <title>The game | Who Decides? A Journey Through STS 10</title>
+  <meta name="description" content="Play the Triple Helix Budget: split effort between academia, industry, and government over three rounds, then see who was left out.">
   <meta name="theme-color" content="#0B1230">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Integration Lab | Who Decides? A Journey Through STS 10">
-  <meta property="og:description" content="How the four STS 10 modules connect: shared threads, and where academia, industry, and government show up in each.">
+  <meta property="og:title" content="The game | Who Decides? A Journey Through STS 10">
+  <meta property="og:description" content="Play the Triple Helix Budget: split effort between academia, industry, and government over three rounds, then see who was left out.">
   <meta property="og:image" content="https://aidanpamn21.github.io/sts-creative-output/assets/img/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://aidanpamn21.github.io/sts-creative-output/integration.html">
+  <meta property="og:url" content="https://aidanpamn21.github.io/sts-creative-output/game.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/atkinson-next-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,21 +31,18 @@
   <link rel="modulepreload" href="js/motion.js">
   <link rel="modulepreload" href="js/router-transitions.js">
   <link rel="modulepreload" href="js/starfield.js">
-  <link rel="modulepreload" href="js/pages/integration.js">
+  <link rel="modulepreload" href="js/pages/game.js">
+  <link rel="modulepreload" href="js/game-engine.js">
   <link rel="preload" href="content/site.json" as="fetch" crossorigin>
   <link rel="preload" href="content/sources.json" as="fetch" crossorigin>
-  <link rel="preload" href="content/integration.json" as="fetch" crossorigin>
+  <link rel="preload" href="content/games/game1.json" as="fetch" crossorigin>
   <script type="module" src="js/main.js"></script>
 </head>
-<body data-page="integration">
+<body data-page="game" data-module="m1" data-nav="game">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="site-header"></header>
-  <main id="main" class="page page--integration" tabindex="-1">
-    <header class="page-head">
-      <h1 id="page-title">Integration Lab</h1>
-      <p class="lead" id="page-lead">The same questions keep coming back across the four modules. Follow a thread, or pick a sector to see where it shows up.</p>
-    </header>
-    <div id="page-root" class="sheet"></div>
+  <main id="main" class="page page--module page--game" tabindex="-1">
+    <div id="page-root"></div>
   </main>
   <footer class="site-footer" id="site-footer"></footer>
 </body>

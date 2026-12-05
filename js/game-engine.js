@@ -63,6 +63,7 @@ class Game {
     this.role = null;
     this.funded = [];
     this.log = [];
+    this.closed = false;
   }
 
   say(text) {
@@ -110,7 +111,11 @@ class Game {
 
   next() {
     this.i += 1;
-    if (this.i >= this.steps.length) return this.outcome();
+    if (this.i >= this.steps.length) {
+      // Optional closing screen after the last round, before the result
+      if (this.hasClosing() && !this.closed) { this.closed = true; return this.closing(); }
+      return this.outcome();
+    }
     const st = this.steps[this.i];
     this.stepLabel.textContent = `Step ${this.i + 1} of ${this.steps.length}`;
     const fn = { choices: this.choices, sliders: this.sliders, ranking: this.ranking }[st.type];
@@ -125,7 +130,7 @@ class Game {
   frame(st, body) {
     const heading = h("h3", { class: "game__title", tabindex: "-1" }, st.title || `Step ${this.i + 1}`);
     const feedback = h("div", { class: "game__feedback" });
-    const cont = h("button", { class: "btn", type: "button", hidden: true }, this.i === this.steps.length - 1 ? "See your result" : "Continue");
+    const cont = h("button", { class: "btn", type: "button", hidden: true }, this.i === this.steps.length - 1 && !this.hasClosing() ? "See your result" : "Continue");
     cont.addEventListener("click", () => this.next());
     const ev = st.event && !isMissing(st.event.text)
       ? h("div", { class: "game__event", role: "note" }, h("strong", {}, st.event.title || "Something changed"), h("p", {}, rich(st.event.text)))
@@ -324,6 +329,32 @@ class Game {
     });
   }
 
+  /* ---------------- Closing screen (optional "closing" in the game file) ---------------- */
+  hasClosing() {
+    const c = this.g.closing;
+    return !!c && !isHiddenDraft(c) && (!isMissing(c.text) || !isMissing(c.list));
+  }
+
+  closing() {
+    const c = this.g.closing;
+    this.stepLabel.textContent = c.label || "After the last round";
+    const heading = h("h3", { class: "game__title", tabindex: "-1" }, c.title || "Who was left out");
+    const items = (c.list || []).filter((x) => !isMissing(x.who));
+    const cont = h("button", { class: "btn btn--accent", type: "button" }, "See your result");
+    cont.addEventListener("click", () => this.next());
+    const screen = h(
+      "div",
+      { class: "game__screen game__closing" },
+      heading,
+      [c.text].flat().filter((p) => !isMissing(p)).map((p) => h("p", {}, rich(p))),
+      items.length ? h("ul", { class: "game__closing-list" }, items.map((x) => h("li", {}, h("strong", {}, x.who), isMissing(x.why) ? null : [" ", rich(x.why)]))) : null,
+      !isMissing(c.after) ? h("p", {}, rich(c.after)) : null,
+      h("div", { class: "btn-row" }, cont)
+    );
+    this.show(screen, heading);
+    this.say(`${heading.textContent}. ${items.map((x) => x.who).join(", ")}.`);
+  }
+
   /* ---------------- Outcome and debrief ---------------- */
   outcome() {
     this.stepLabel.textContent = "Your result";
@@ -358,7 +389,7 @@ class Game {
           draftTag(deb),
           isMissing(deb.text) ? placeholder(this.g.owner, "debrief text") : [deb.text].flat().map((p) => h("p", {}, rich(p))),
           conceptLinks.length
-            ? h("p", { class: "debrief__concepts" }, "Connects to: ", conceptLinks.map((c) => h("a", { class: "chip", href: "#concepts" }, c)))
+            ? h("p", { class: "debrief__concepts" }, "Connects to: ", conceptLinks.map((c) => h("a", { class: "chip", href: url(`module-${String(this.moduleId).replace(/\D/g, "") || 1}.html#concepts`) }, c)))
             : placeholder(this.g.owner, "which key concepts this game connects to (list their terms in debrief.concepts)")
         );
 
@@ -377,25 +408,15 @@ class Game {
       h(
         "div",
         { class: "btn-row" },
-        nextRoom(this.moduleId),
-        h("a", { class: "btn btn--ghost", href: url("profile.html") }, "See your helix profile"),
+        h("a", { class: "btn btn--accent", href: url("summary.html") }, "Next: See your summary"),
         replay,
         h("a", { class: "btn btn--ghost", href: url("journey.html") }, "Back to the map")
       )
     );
     this.show(screen, heading);
     burst(this.mount.querySelector(".game"));
-    this.say(`Game complete. ${heading.textContent}. ${CONFIG.SECTORS.map((k) => `${LABEL[k]} ${Math.round(share[k] * 100)} percent`).join(", ")}. Saved for your helix profile.`);
+    this.say(`Game complete. ${heading.textContent}. ${CONFIG.SECTORS.map((k) => `${LABEL[k]} ${Math.round(share[k] * 100)} percent`).join(", ")}. Saved for your summary.`);
   }
-}
-
-/** "Next module" link for the result screen (Module 4 leads to the Integration Lab). */
-function nextRoom(moduleId) {
-  const n = Number(String(moduleId || "").replace(/\D/g, "")) || 0;
-  if (!n) return null;
-  return n < 4
-    ? h("a", { class: "btn btn--accent", href: url(`module-${n + 1}.html`) }, `Next: Module ${n + 1}`)
-    : h("a", { class: "btn btn--accent", href: url("integration.html") }, "Next: Integration Lab");
 }
 
 /** Height of everything pinned at the top of the screen (set by main.js as scroll-padding). */

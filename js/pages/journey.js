@@ -1,7 +1,6 @@
 /**
  * pages/journey.js: the hub. One stop per module (from content/modules/mN.json),
- * plus a final stop for the Integration Lab and the Helix Profile.
- * The profile stays locked until at least one game is finished.
+ * plus a final stop for the game (game.html) and the Summary (summary.html).
  */
 import { CONFIG } from "../config.js";
 import { h, $ } from "../dom.js";
@@ -11,7 +10,6 @@ import { createJourneyMap } from "../journey-map.js";
 import { reducedMotion, hasGSAP } from "../motion.js";
 
 function statusOf(m) {
-  if (progress.gameFor(m)) return { cls: "badge--done", text: "Game completed" };
   if (progress.get().visited[m]) return { cls: "badge--visited", text: "Visited" };
   return { cls: "", text: "Not started" };
 }
@@ -43,11 +41,7 @@ function moduleStop(mod, i) {
 }
 
 function finalStop() {
-  const done = progress.gamesDone();
-  const locked = done === 0;
-  const profileLink = locked
-    ? h("span", { class: "btn btn--ghost", "aria-disabled": "true", id: "profile-link" }, "Your helix profile (locked)")
-    : h("a", { class: "btn", href: "profile.html", id: "profile-link" }, "See your helix profile");
+  const played = !!progress.get().games.game1;
   return h(
     "li",
     { class: "stop stop--final" },
@@ -55,17 +49,13 @@ function finalStop() {
     h(
       "article",
       { class: "stop__card" },
-      h("p", { class: "stop__num" }, "Where it all connects"),
-      h("h2", { class: "stop__title" }, "Integration Lab and your profile"),
-      h("p", { class: "stop__theme" }, "See the threads that run through all four modules, then find out which sector you leaned on in the games."),
-      h(
-        "p",
-        { class: "stop__lock", id: "lock-note" },
-        locked
-          ? "Your profile needs at least one finished game, so it has choices to read. Play any game to unlock it. You don't need all four."
-          : `Unlocked. Your profile is based on ${done} of 4 games.`
-      ),
-      h("div", { class: "stop__foot" }, h("a", { class: "btn btn--ghost", href: "integration.html" }, "Open the Integration Lab"), profileLink)
+      h("p", { class: "stop__num" }, "After the journey"),
+      h("h2", { class: "stop__title" }, "The game and your summary"),
+      h("p", { class: "stop__theme" }, "Play one short game, the Triple Helix Budget, then see which sector you leaned on and the threads that run through all four modules."),
+      h("p", { class: "stop__lock", id: "lock-note" }, played ? "You have played the game. Your summary is ready." : "About 4 minutes. Your choices build your summary."),
+      h("div", { class: "stop__foot" },
+        h("a", { class: played ? "btn btn--ghost" : "btn", href: "game.html" }, played ? "Play the game again" : "Play the game"),
+        h("a", { class: played ? "btn" : "btn btn--ghost", href: "summary.html" }, "See your summary"))
     )
   );
 }

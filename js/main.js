@@ -16,10 +16,10 @@ const FALLBACK_SITE = {
   nav: [
     { id: "home", label: "Home", href: "index.html" },
     { id: "journey", label: "Journey", href: "journey.html" },
-    { id: "integration", label: "Integration", href: "integration.html" },
+    { id: "game", label: "Game", href: "game.html" },
+    { id: "summary", label: "Summary", href: "summary.html" },
     { id: "reflections", label: "Reflections", href: "reflections.html" },
     { id: "sources", label: "Sources", href: "sources.html" },
-    { id: "about", label: "About", href: "about.html" },
   ],
   pages: [],
 };
@@ -80,24 +80,24 @@ function renderHeader(site, pageNavId) {
     if (nav.classList.contains("is-open") && !nav.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
   });
 
-  const pips = CONFIG.MODULES.map((m) => h("span", { class: "progress-meter__pip", "data-m": m }));
+  // One pip: the site has one game (content/games/game1.json)
+  const pips = [h("span", { class: "progress-meter__pip", "data-m": "game1" })];
   const meterLong = h("span", { class: "pm-long" });
   const meterShort = h("span", { class: "pm-short" });
   const meterText = h("span", { class: "progress-meter__text" }, meterLong, meterShort);
   const meter = h(
     "a",
-    { class: "progress-meter", href: url("journey.html"), "aria-live": "polite" },
+    { class: "progress-meter", href: url("game.html"), "aria-live": "polite" },
     h("span", { class: "progress-meter__pips", "aria-hidden": "true" }, pips),
     meterText
   );
   const updateMeter = () => {
-    const done = CONFIG.MODULES.map((m) => !!progress.gameFor(m));
-    pips.forEach((p, i) => p.classList.toggle("is-done", done[i]));
-    const n = done.filter(Boolean).length;
-    meterLong.textContent = `${n} of 4 games`;
-    meterShort.textContent = `${n}/4 games`;
-    meter.href = url(n ? "profile.html" : "journey.html");
-    meter.setAttribute("aria-label", `Games played: ${n} of 4. ${n ? "Open your helix profile." : "Open the journey map."}`);
+    const n = progress.get().games.game1 ? 1 : 0;
+    pips[0].classList.toggle("is-done", !!n);
+    meterLong.textContent = `${n} of 1 game`;
+    meterShort.textContent = `${n}/1 game`;
+    meter.href = url(n ? "summary.html" : "game.html");
+    meter.setAttribute("aria-label", n ? "Game played. Open your summary." : "Game not played yet. Open the game.");
   };
   updateMeter();
   window.addEventListener("progress:change", updateMeter);
@@ -114,14 +114,20 @@ function renderHeader(site, pageNavId) {
   );
 }
 
-function renderFooter(site) {
+async function renderFooter(site) {
   const host = $("#site-footer");
   if (!host) return;
+  // Who built the site (team.json "builder") and the AI-use note (site.json "about.aiUse"), shown when filled in
+  const team = await tryJSON("content/team.json", {});
+  const ai = site.about?.aiUse;
+  const aiText = ai && !(ai.status === "draft" && ai.draftedBy === "builder") ? [ai.text].flat().filter((t) => t && String(t).trim()) : [];
   host.replaceChildren(
     h(
       "div",
       { class: "site-footer__inner" },
       h("p", {}, site.footer || "A creative output for STS 10, Ateneo de Manila University."),
+      team.builder?.text ? h("p", { class: "small" }, team.builder.text) : null,
+      aiText.map((t) => h("p", { class: "small" }, t)),
       h(
         "ul",
         {},

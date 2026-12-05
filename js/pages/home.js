@@ -7,7 +7,7 @@
 import { h, $ } from "../dom.js";
 import { createHelix } from "../helix-canvas.js";
 import { pointerParallax } from "../starfield.js";
-import { revealHeadline, reveal, skipAnimations, reducedMotion, hasGSAP } from "../motion.js";
+import { revealHeadline, skipAnimations, reducedMotion, hasGSAP } from "../motion.js";
 
 async function revealTitle(el) {
   if (!hasGSAP() || !window.SplitText) return;
@@ -26,9 +26,6 @@ async function revealTitle(el) {
 export default async function home({ site }) {
   $("#hero-question").textContent = site.guidingQuestion;
   $("#hero-desc").textContent = site.description;
-  $("#how-steps").replaceChildren(
-    ...(site.howItWorks || []).map((step) => h("li", {}, h("h3", {}, step.title), h("p", {}, step.text)))
-  );
   // Team names, large, in the first screen: "Aidan, Jayden and Rafa"
   const team = (site.team || []).filter(Boolean);
   if (team.length) {
@@ -89,5 +86,4 @@ export default async function home({ site }) {
       else skip.hidden = true;
     }, 3400);
   }
-  reveal(".how__steps li");
 }

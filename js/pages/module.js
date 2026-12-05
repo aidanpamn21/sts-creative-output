@@ -1,8 +1,9 @@
 /**
  * pages/module.js: one template for all four module rooms.
  * Reads content/modules/<data-module>.json and builds, in order:
- *   header, why it matters, key concepts, real-world example, extra blocks,
- *   triple helix lens, our work (+ Rafa's slot), mini-game, bridge to the next room.
+ *   header, why it matters, key concepts (up to 3), real-world example, extra blocks,
+ *   triple helix lens, and the Next/Back links. The team's papers are listed on the
+ *   Reflections page, and the game has its own page (game.html).
  * Sections with no content are hidden at launch (SHOW_PLACEHOLDERS = false).
  */
 import { CONFIG } from "../config.js";
@@ -13,6 +14,7 @@ import { conceptEntry, renderBlock } from "../blocks.js";
 import { motif } from "../motifs.js";
 import { reveal, revealHeadline } from "../motion.js";
 
+const MAX_CONCEPTS = 3;
 const SECTOR_LABEL = { academia: "Academia", industry: "Industry", government: "Government" };
 
 /** Build a section; returns null if it has nothing to show. */
@@ -61,10 +63,11 @@ function why(mod) {
 
 function concepts(mod) {
   const list = (mod.concepts || []).filter((c) => !isHiddenDraft(c));
-  const filled = list.filter((c) => !isMissing(c.term));
+  // At most 3 concepts per module are shown; any extra stay in the JSON file.
+  const filled = list.filter((c) => !isMissing(c.term)).slice(0, MAX_CONCEPTS);
   const items = filled.map((c) => conceptEntry(c, mod.owner));
   const need = Math.max(0, 3 - filled.length);
-  const ph = need ? placeholder(mod.owner, `${need} more key concept${need > 1 ? "s" : ""} (term, plain definition, source key, page). Aim for 3 to 5.`, { block: true }) : null;
+  const ph = need ? placeholder(mod.owner, `${need} more key concept${need > 1 ? "s" : ""} (term, plain definition, source key, page). The page shows 3.`, { block: true }) : null;
   return section(
     "concepts",
     "Key concepts",
@@ -118,62 +121,16 @@ function lens(mod) {
   return el;
 }
 
-function work(mod) {
-  const items = (mod.work || []).filter((w) => !isHiddenDraft(w) && !isMissing(w.title)).map((w) => {
-    const authors = (w.authors || []).filter((a) => !isMissing(a)).join(", ");
-    return h(
-      "li",
-      { class: "work-item" },
-      h("span", { class: "work-item__doc", "aria-hidden": "true" }),
-      h("h3", {}, w.title),
-      h("p", { class: "work-item__meta" }, `${w.type === "individual" ? "Individual paper" : "Group paper"}${authors ? `, by ${authors}` : ""}`),
-      !isMissing(w.blurb) ? h("p", {}, rich(w.blurb)) : null,
-      !isMissing(w.file)
-        ? h("p", {}, h("a", { href: url(w.file), target: "_blank", rel: "noopener" }, "Open the PDF"), h("span", { class: "visually-hidden" }, " (opens in a new tab)"))
-        : placeholder(mod.owner, "PDF file in assets/docs/")
-    );
-  });
-  const ph = !items.length ? placeholder(mod.owner, "our papers for this module: title, authors, short blurb, PDF in assets/docs/", { block: true }) : null;
 
-  // Reserved slot for Rafa (BRIEF.md 8.4, item 6)
-  const rafa = mod.rafa || {};
-  const rafaItems = (rafa.items || []).filter((r) => !isMissing(r.title) && !isHiddenDraft(r));
-  let rafaSlot = null;
-  if (rafaItems.length) {
-    rafaSlot = h(
-      "div",
-      { class: "rafa-slot" },
-      h("h3", {}, rafa.title || "Team contribution: Rafa"),
-      rafaItems.map((r) => h("div", { class: "rafa-slot__item" }, h("h4", {}, r.title), r.text ? h("p", {}, rich(r.text)) : null, r.link ? h("a", { href: url(r.link) }, r.linkLabel || "Open") : null))
-    );
-  } else if (CONFIG.SHOW_PLACEHOLDERS) {
-    rafaSlot = h(
-      "div",
-      { class: "rafa-slot rafa-slot--empty" },
-      h("h3", {}, rafa.title || "Team contribution: Rafa"),
-      placeholder("Rafa", 'module content or an extra piece. Add it to "rafa.items" in this module file. Hidden at launch while empty.')
-    );
-  }
-  return section("work", "Our work", annot([items.length ? h("ul", { class: "work-list" }, items) : null, ph]), rafaSlot);
-}
-
-function game(mod) {
-  if (isMissing(mod.game)) return null;
-  return h("section", { class: "room-section room-game band band--tint", id: "game", "aria-labelledby": "game-h" },
-    h("h2", { id: "game-h" }, "Play"),
-    h("div", { class: "game-mount", "data-game": mod.game, "data-module": mod.id })
-  );
-}
 
 function bridge(mod, nextMod) {
   const n = mod.number;
   const next = n < 4
     ? { href: `module-${n + 1}.html`, label: `Next: Module ${n + 1}`, name: nextMod?.title }
-    : { href: "integration.html", label: "Next: Integration Lab", name: "Threads across all four modules" };
+    : { href: "game.html", label: "Next: The game", name: "Triple Helix Budget" };
   return h(
     "nav",
     { class: "room-bridge band band--accent", "aria-label": "Next room" },
-    h("p", { class: "room-bridge__text" }, field(mod.bridge, mod.owner, "one sentence linking this module to the next")),
     h("a", { class: "room-bridge__next", href: next.href },
       h("span", { class: "room-bridge__label" }, next.label.split(": ")[0]),
       h("span", { class: "room-bridge__dest" }, next.label.split(": ")[1]),
@@ -206,15 +163,13 @@ export default async function modulePage() {
     h("div", { class: "room-body" },
       h("div", { class: "room-main" },
         sheet(why(mod), concepts(mod), example(mod), blocks(mod)),
-        lens(mod),
-        sheet(work(mod)),
-        game(mod))),
+        lens(mod))),
     bridge(mod, nextMod)
   );
   root.replaceChildren(article);
 
   // "In this room": a short list of the room's parts, so visitors see the structure and can jump.
-  const parts = [["why", "Why it matters"], ["concepts", "Key concepts"], ["example", "A real case"], ["lens", "Helix lens"], ["work", "Our work"], ["game", "Play the game"]]
+  const parts = [["why", "Why it matters"], ["concepts", "Key concepts"], ["example", "A real case"], ["lens", "Helix lens"]]
     .filter(([id]) => article.querySelector(`#${id}`));
   if (parts.length > 1) {
     const jump = h("nav", { class: "room-jump", "aria-label": "In this room" },
@@ -234,20 +189,6 @@ export default async function modulePage() {
     };
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
     spy();
-  }
-
-  // Games are mounted by the shared engine (phase 5). Missing engine or game file never breaks the room.
-  const mounts = article.querySelectorAll(".game-mount");
-  if (mounts.length) {
-    try {
-      const { mountGame } = await import("../game-engine.js");
-      for (const m of mounts) await mountGame(m, m.dataset.game, id);
-    } catch {
-      mounts.forEach((m) => {
-        const tag = placeholder("the builder", "mini-game (built in phase 5)", { block: true });
-        tag ? m.replaceChildren(tag) : m.closest(".room-game")?.remove();
-      });
-    }
   }
 
   revealHeadline($("#room-title"));

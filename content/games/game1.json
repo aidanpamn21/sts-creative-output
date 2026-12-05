@@ -1,6 +1,5 @@
 {
-  "status": "draft",
-  "draftedBy": "builder",
+  "status": "ready",
   "owner": "",
   "id": "game1",
   "module": "m1",
@@ -72,6 +71,26 @@
       }
     }
   ],
+  "closing": {
+    "label": "After round 3",
+    "title": "Who was not in the budget",
+    "text": "Your 100 points only ever went to three groups: academia, industry, and government. Some of the people this project was for never got a share or a say.",
+    "list": [
+      {
+        "who": "The families who would use the filter.",
+        "why": "They would drink the water, but no one asked how they store it, what they can pay, or whether the filter fits their homes."
+      },
+      {
+        "who": "Barangays and local health workers.",
+        "why": "They would see first whether the filter actually works, and they know which households need it most."
+      },
+      {
+        "who": "Community groups and NGOs.",
+        "why": "They often reach the places that companies and agencies do not."
+      }
+    ],
+    "after": "The triple helix is a useful model, but it has only three strands. Who decides also means asking who is missing from the table."
+  },
   "outcomes": {
     "academia": {
       "title": "You leaned on academia",
@@ -91,8 +110,7 @@
     }
   },
   "debrief": {
-    "status": "draft",
-    "draftedBy": "builder",
+    "status": "ready",
     "owner": "",
     "text": [
       "In this simplified model, progress depended on how the three sectors worked together. When one sector was cut, the others had to carry more, and how well they could do that depended on your earlier choices.",
