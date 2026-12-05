@@ -2,10 +2,9 @@
   "id": "m2",
   "number": 2,
   "title": "Social perspectives on science and technology",
-  "titleNote": "Short version of this module's topics. Team to confirm or rename.",
-  "theme": "TODO one sentence",
-  "owner": "",
-  "status": "draft",
+  "theme": "Technology and medicine take shape around the needs, interests, and power of the groups involved, so the question is who gets a say and who gets left out.",
+  "owner": "Rafa",
+  "status": "ready",
   "topics": [
     "Social shaping of technology",
     "Technology push and demand pull",
@@ -14,41 +13,59 @@
     "ICT and AI, the internet, smartphones, and social media logic"
   ],
   "whyItMatters": [
-    "TODO paragraph",
-    "TODO paragraph"
+    "Science and technology do not develop in a vacuum. Zuniga (2018, p. 1) says we should ask which social groups influence them and what our society values and prioritizes. Medicine shows how much is at stake. For most of history, life expectancy stayed between 20 and 40 years, and it rose sharply only in the last 150 years or so (Gellynck, 2018b, pp. 2–3). AI shows the same questions in the present. It quietly shapes how people interact with the world (Rodrigo & Coronel, n.d., p. 1), but its benefits are not shared equally (p. 10). The module's closing line says \"AI is not just a technological challenge—it is a social one\" (p. 12)."
   ],
   "concepts": [
     {
-      "term": "",
-      "definition": "",
-      "source": "",
-      "page": ""
+      "term": "Social construction of technology (SCOT)",
+      "definition": "Technology doesn't follow a straight line of progress. It changes in response to the problems that different social groups run into. The Penny-Farthing bicycle (1870s) was unsafe for the elderly and unusable for women in dresses. Those problems pushed designers toward brakes, smaller front wheels, tires, and springs, which became the safety bicycle.",
+      "source": "zuniga2018",
+      "page": "2, 4"
     },
     {
-      "term": "",
-      "definition": "",
-      "source": "",
-      "page": ""
+      "term": "Functionalism vs. conflict theory",
+      "definition": "Functionalism sees each technology as serving a function that keeps society running. Some functions are intended (manifest) and some are unintended (latent), like computers becoming gaming platforms. Conflict theory sees technology as a result of one group's power over others. It points to phone companies benefiting at the expense of factory labor and creating the \"need\" to upgrade to the latest model.",
+      "source": "zuniga2018",
+      "page": "6–7"
     },
     {
-      "term": "",
-      "definition": "",
-      "source": "",
-      "page": ""
+      "term": "AI: equity, misuse, and ethics",
+      "definition": "People and countries with more access to technology pull further ahead, which the module calls the \"Matthew Effect.\" AI also fails in costly ways. Microsoft's 2016 chatbot posted racist tweets within hours, and McDonald's shut down a drive-through AI agent in 2024. In response, UNESCO-based principles call for human supervision, transparency, and accountability.",
+      "source": "rodrigo",
+      "page": "10–11"
+    },
+    {
+      "term": "Technology push vs. demand pull",
+      "definition": "Technology push says innovation starts with science and research and development, so earlier technologies make new ones possible. Demand pull says innovation follows what the market wants and what is profitable. The reading treats them as complementary. The smartphone needed both the technology to build it and a public that wanted fast, convenient connection.",
+      "source": "zuniga2018",
+      "page": "5–6"
+    },
+    {
+      "term": "Longevity and modern medicine",
+      "definition": "Humans now live longer than ever, with life expectancy rising about three months a year over the past 160 years. The reading ties this mainly to controlling infection through vaccines, antibiotics, and hygiene. Heart disease replaced infections as the top cause of death by 2015. New technology brings new questions: how far gene editing should go, and how the poor can afford it.",
+      "source": "gellynck2018b",
+      "page": "4, 7–9, 11–13, 16"
     }
   ],
   "example": {
-    "title": "",
-    "story": "",
+    "title": "The 2023 Hollywood writers' strike over generative AI",
+    "story": [
+      "The 2023 Hollywood writers' strike over generative AI shows a technology being shaped by negotiation (Rodrigo & Coronel, n.d., p. 6).",
+      "**The technology:** Google's Veo 3 can turn a prompt into a high-definition video with sound. A single person can now produce in a day what once cost hundreds of thousands of dollars and dozens of creative workers (p. 6).",
+      "**The conflict:** One of the major issues in the strike was AI use. The writers did not want AI outlawed. They wanted the choice to use it placed in their hands (p. 6).",
+      "**The decision:** The new contracts set guardrails that prevent studios from using AI to generate full scripts or source material that writers must then refine (p. 6).",
+      "**Lesson:** The tool did not decide how it would be used. Workers and studios did, and they decided through negotiation."
+    ],
     "image": "",
     "imageAlt": "",
     "caption": "",
-    "source": ""
+    "source": "rodrigo",
+    "page": "6"
   },
   "helixLens": {
-    "academia": "",
-    "industry": "",
-    "government": ""
+    "academia": "Research drives technology push, since advances in science feed innovation (Zuniga, 2018, p. 5). In medicine, scientists like Pasteur, Koch, and Fleming produced the knowledge behind vaccines and antibiotics (Gellynck, 2018b, pp. 8–11). Philippine and international researchers studying student learning found that bored students tend to stay bored (Rodrigo & Coronel, n.d., p. 5). The University of Pittsburgh is also running a $10 million AI disease-detection project with the company Leidos (p. 7).",
+    "industry": "Companies respond to demand and profit (Zuniga, 2018, p. 5), and conflict theory says they also create demand through upgrade cycles (pp. 6–7). A team at the German company Bayer discovered Prontosil, the first safe and effective antibiotic (Gellynck, 2018b, p. 11). In AI, companies build the tools and also own the failures, such as Microsoft's chatbot and the McDonald's agent (Rodrigo & Coronel, n.d., p. 10).",
+    "government": "Governments set up mass vaccination programs, and the Philippine government provides a free set of vaccines to all children (Gellynck, 2018b, p. 9). The module's AI principles call for adaptive governance between governments that regulate data and multinational companies that must respect those laws, and for government, media, and academia to promote AI education (Rodrigo & Coronel, n.d., p. 11)."
   },
   "work": [
     {
@@ -67,5 +84,35 @@
     "items": []
   },
   "bridge": "",
-  "blocks": []
+  "blocks": [
+    {
+      "type": "callout",
+      "owner": "Rafa",
+      "status": "ready",
+      "data": {
+        "title": "More cases: the Penny-Farthing and the smallpox vaccine",
+        "text": [
+          "The Penny-Farthing bicycle shows how the groups affected decided what a better design looked like (Zuniga, 2018, p. 2).",
+          "The smallpox vaccine shows researchers, governments, and public health working together. Jenner tested cowpox as a safer protection, governments set up mass vaccination programs, and smallpox was eradicated by 1979 (Gellynck, 2018b, p. 9)."
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "owner": "Rafa",
+      "status": "ready",
+      "data": {
+        "title": "When one sector falls short",
+        "text": [
+          "The module notes that AI development far outpaces the reflection needed to govern it (Rodrigo & Coronel, n.d., p. 10). In the writers' strike, the guardrails came through contracts instead (p. 6).",
+          "Penicillin shows another case. Fleming's preliminary work needed scientists and chemists from the UK and US to produce it in useful amounts during World War II (Gellynck, 2018b, p. 11)."
+        ]
+      }
+    }
+  ],
+  "alsoCites": [
+    "zuniga2018",
+    "gellynck2018b",
+    "rodrigo"
+  ]
 }

@@ -2,10 +2,9 @@
   "id": "m4",
   "number": 4,
   "title": "Evolution, life, and the cosmos",
-  "titleNote": "Short version of this module's topics. Team to confirm or rename.",
-  "theme": "TODO one sentence",
-  "owner": "",
-  "status": "draft",
+  "theme": "Life and the universe have a long history of change, and what we learn about it gives us a responsibility for how we use that knowledge and care for our only known home.",
+  "owner": "Rafa",
+  "status": "ready",
   "topics": [
     "Evolution",
     "Origins of life",
@@ -14,41 +13,60 @@
     "Space exploration"
   ],
   "whyItMatters": [
-    "TODO paragraph",
-    "TODO paragraph"
+    "This module places people inside a much bigger story. The universe is estimated to be 13.7 billion years old (Guerrero, 2018, p. 8), and all life on Earth traces back to a common ancestral community (Cruz, 2018b, pp. 3–4). Humans arrived very late (Cruz, 2018b, p. 6), yet we can now affect how other species evolve (p. 5) and we drive major threats to ecosystems (Cruz, 2018a, pp. 5–6). Evolution itself does not say what is right or wrong, so ethics come in when we decide how to use that knowledge (Cruz, 2018b, p. 8). Rojas (2018, p. 13) adds that studying life's origins should remind us to value the living planet we were born on."
   ],
   "concepts": [
     {
-      "term": "",
-      "definition": "",
-      "source": "",
-      "page": ""
+      "term": "Evolution by natural selection",
+      "definition": "Evolution is gradual genetic change in a population over time. Individuals differ, and those with traits suited to their environment are more likely to survive and reproduce. It is not a climb toward perfection, and chance (genetic drift) also causes change. In England's peppered moths, black moths became more common after soot darkened the trees, because birds could spot them less easily.",
+      "source": "cruz2018b",
+      "page": "3, 5–6"
     },
     {
-      "term": "",
-      "definition": "",
-      "source": "",
-      "page": ""
+      "term": "Biodiversity and its loss",
+      "definition": "Biodiversity is the variety of life at three levels: genes, species, and ecosystems. The Philippines is one of 17 megabiodiversity countries but also a hotspot in need of protection. The main drivers of loss are habitat loss, invasive species, overexploitation, pollution, and climate change.",
+      "source": "cruz2018",
+      "page": "1, 3, 8"
     },
     {
-      "term": "",
-      "definition": "",
-      "source": "",
-      "page": ""
+      "term": "Space exploration connects science, technology, and society",
+      "definition": "Space exploration was pushed forward by Cold War rivalry and later shifted toward cooperation. It has contributed to communications, new materials, weather information, and medical research. It also raises problems such as space junk and the fair use of resources mined in space.",
+      "source": "indias2018",
+      "page": "2–4, 6, 11–12"
+    },
+    {
+      "term": "Approaching the origin of life",
+      "definition": "Living things separate themselves from their surroundings, metabolize, and reproduce. Scientists study how this began by simplifying living cells (top-down), building up from simple molecules (bottom-up), and running simulations. In 1953, Stanley Miller produced amino acids from simple gases and electricity, but going from non-life to life has not yet been shown in an experiment.",
+      "source": "rojas2018",
+      "page": "2–4, 6"
+    },
+    {
+      "term": "The Big Bang and an expanding universe",
+      "definition": "Most galaxies are moving away from us, which shows that the universe is expanding. Working backward points to a hot, dense beginning called the Big Bang. Leftover microwave radiation, found by Arno Penzias and Robert Wilson, gave strong evidence for it.",
+      "source": "guerrero2018",
+      "page": "4–6"
     }
   ],
   "example": {
-    "title": "",
-    "story": "",
+    "title": "The International Space Station (ISS)",
+    "story": [
+      "The International Space Station (ISS) shows governments choosing to cooperate in science.",
+      "**Rivalry:** The US and the Soviet Union competed to show technological and ideological superiority (Indias, 2018, p. 4).",
+      "**The decision to cooperate:** President Nixon and Premier Brezhnev signed an agreement that eased tensions. One result was the Apollo-Soyuz mission, where spacecraft from both countries docked in July 1975 (p. 6).",
+      "**Building together:** NASA and Russia's Roscosmos launched the first ISS module in 1998. The station is a joint project of five space agencies: those of the US, Russia, Japan, Canada, and Europe (p. 6).",
+      "**What it does:** It serves as a laboratory for research in areas such as life sciences and materials science (p. 6). Studies on bone and muscle loss may also help treat conditions on Earth (p. 11).",
+      "**Lesson:** Political decisions shaped whether space technology was used for competition or for shared work."
+    ],
     "image": "",
     "imageAlt": "",
     "caption": "",
-    "source": ""
+    "source": "indias2018",
+    "page": "4, 6, 11"
   },
   "helixLens": {
-    "academia": "",
-    "industry": "",
-    "government": ""
+    "academia": "Researchers test ideas about life's origins through experiments (Rojas, 2018, pp. 3–7). Ateneo students and faculty also discovered a new aquatic beetle on campus, *Hydraena ateneo* (Cruz, 2018a, p. 7). In cosmology, Dicke, Peebles, and their colleagues linked microwave radiation to the origin of the universe (Guerrero, 2018, p. 6).",
+    "industry": "Penzias and Wilson made their discovery while working at Bell Telephone Laboratories (Guerrero, 2018, p. 6). SpaceX developed reusable rockets, and Blue Origin has pursued space tourism (Indias, 2018, p. 12). Industry can also cause harm, as business waste pollutes the Pasig River and mining damages habitats (Cruz, 2018a, pp. 5, 8).",
+    "government": "Governments funded early observatories (Indias, 2018, p. 1) and later space programs (pp. 3–4). In the Philippines, the Indigenous Peoples Rights Act gives Indigenous peoples a legal framework for managing resources in their ancestral domains (Cruz, 2018a, p. 11). Protected areas have been declared, but enforcing environmental laws remains a problem (p. 11)."
   },
   "work": [
     {
@@ -78,5 +96,37 @@
     "items": []
   },
   "bridge": "",
-  "blocks": []
+  "blocks": [
+    {
+      "type": "callout",
+      "owner": "Rafa",
+      "status": "ready",
+      "data": {
+        "title": "More cases: NASA's SETI program and the Aytas of Bataan",
+        "text": [
+          "The US Congress canceled NASA's SETI program in 1993, partly because of competing budget priorities (Indias, 2018, p. 8).",
+          "The Aytas of the Kanawan Negrito Reservation in Bataan gather only the honey they need for the day, a sustainable practice (Cruz, 2018a, p. 11)."
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "owner": "Rafa",
+      "status": "ready",
+      "data": {
+        "title": "When one sector falls short",
+        "text": [
+          "After Congress canceled NASA's SETI program (Indias, 2018, p. 8), the search for extraterrestrial intelligence continued through a private foundation (Rojas, 2018, p. 9).",
+          "When scientists could not process all the space data alone, citizen science projects invited the public to help (Indias, 2018, pp. 12–13)."
+        ]
+      }
+    }
+  ],
+  "alsoCites": [
+    "guerrero2018",
+    "cruz2018",
+    "cruz2018b",
+    "rojas2018",
+    "indias2018"
+  ]
 }
